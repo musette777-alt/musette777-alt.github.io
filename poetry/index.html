@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poetry — The Martins Deep</title>
+  <meta name="description" content="Published poems by Martins Deep, with links to where they first appeared.">
+  <meta name="author" content="Martins Deep">
+
+  <!-- How the page looks when shared on social media and messaging apps -->
+  <meta property="og:site_name" content="The Martins Deep">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poetry — The Martins Deep">
+  <meta property="og:description" content="Published poems by Martins Deep, with links to where they first appeared.">
+  <meta property="og:image" content="../images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header: the same on every page ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../home/">The Martins Deep</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../poetry/" aria-current="page">Poetry</a></li>
+          <li><a href="../visual-art/">Visual Art</a></li>
+          <li><a href="../photography/">Photography</a></li>
+          <li><a href="../other-side-quests/">Other Side Quests</a></li>
+          <li><a href="../about/">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="page-top">
+      <h1>Poetry</h1>
+      <!-- EDIT: a sentence or two introducing your poems -->
+      <p class="lede">[A sentence or two introducing your poems.]</p>
+    </header>
+
+    <!-- Filled in from js/data/poetry.js, newest first, grouped by year -->
+    <div id="poetry-list"></div>
+  </main>
+
+  <!-- ===== Footer: contact links come from js/data/profile.js ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="back" href="../">The Martins Deep</a>
+      <ul id="footer-links"></ul>
+      <span class="small">&copy; <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="../js/data/profile.js"></script>
+  <script src="../js/data/poetry.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

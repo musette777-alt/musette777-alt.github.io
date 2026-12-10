@@ -1,0 +1,49 @@
+/* ==========================================================================
+   PROFILE — everything about you, in one place
+   Used by the homepage, the About page and the footer of every page.
+
+   Anything in [square brackets] is a placeholder. Replace it with your own
+   words, or leave a list empty ( [] ) and that section simply won't appear.
+   ========================================================================== */
+
+window.PROFILE = {
+
+  // Two or three sentences shown on the opening screen of the homepage
+  intro: "[Your introductory statement: two or three sentences, in your own voice, about the work you make.]",
+
+  // One line near the bottom of the homepage, leading to your biography
+  bioTeaser: "[One line pointing readers to your biography.]",
+
+  // Your portrait. Put the file in images/portrait/ and keep this name,
+  // or change the name here to match your file.
+  portrait: "portrait.jpg",
+  portraitAlt: "Portrait of Martins Deep",
+
+  // Full biography. Each item in quotes is one paragraph.
+  biography: [
+    "[First paragraph of your biography.]",
+    "[Second paragraph, if you want one. Delete this line if not.]"
+  ],
+
+  // Awards and distinctions, newest first.
+  // Example: { title: "Name of the prize", detail: "Shortlisted", year: "2026" },
+  awards: [
+    { title: "[Award or distinction]", detail: "[Winner / shortlisted / longlisted]", year: "[Year]" }
+  ],
+
+  // Education, newest first.
+  education: [
+    { title: "[Degree or programme]", detail: "[Institution]", year: "[Year]" }
+  ],
+
+  // Your CV. Put the PDF in the folder  files/  and write its name here.
+  // Leave it as "" until you have one; the download link will wait quietly.
+  cv: "",
+
+  // Contact. Leave any you don't use as "".
+  email: "",
+  socials: [
+    // { name: "Instagram", url: "https://instagram.com/yourname" },
+    // { name: "X", url: "https://x.com/yourname" },
+  ]
+};

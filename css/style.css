@@ -1,0 +1,262 @@
+/* ==========================================================================
+   THE MARTINS DEEP — main stylesheet
+
+   Clean and simple: white paper, everything written in blue pen.
+   Headings in a handwritten font (Caveat); reading text in EB Garamond,
+   both in the same blue ink.
+
+   Contents
+     1. Colours, fonts, sizes
+     2. Base
+     3. Header and menu
+     4. Shared pieces
+     5. Welcome page
+     6. Home page
+     7. Inner page headings
+     8. Writing lists (Poetry, Other Side Quests)
+     9. Galleries (Visual Art, Photography)
+    10. Lightbox
+    11. About page
+    12. Not-found page
+    13. Footer
+   ========================================================================== */
+
+/* ---------- 1. Colours, fonts, sizes ---------- */
+:root {
+  --paper: #FFFFFF;    /* white, everywhere */
+  --ink:   #1E2F97;    /* blue pen: all text */
+  --soft:  #5A659E;    /* lighter blue: dates, journals, small notes */
+  --wash:  #EEF0F7;    /* very pale blue: empty picture frames */
+
+  --hand:  "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --width: 70rem;
+  --space: clamp(4.5rem, 11vw, 8.5rem);   /* gap between sections */
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+img { max-width: 100%; display: block; }
+figure { margin: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--hand);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .005em;
+  margin: 0;
+}
+
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 99; background: var(--ink); color: var(--paper); padding: .5rem 1rem; }
+.skip-link:focus { left: 1rem; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { width: 100%; max-width: var(--width); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------- 3. Header and menu ---------- */
+.site-header { position: relative; z-index: 30; }
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-top: 1.5rem; padding-bottom: 1.5rem;
+}
+.site-name {
+  position: relative; z-index: 31;
+  font-family: var(--hand); font-weight: 600; font-size: 1.875rem; line-height: 1;
+  text-decoration: none;
+}
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1rem, 2.6vw, 2.25rem); }
+.site-nav a { font-family: var(--hand); font-size: 1.5rem; font-weight: 500; text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+
+.menu-toggle {
+  display: none; position: relative; z-index: 31;
+  background: none; border: 0; padding: .4rem 0; cursor: pointer;
+  font-family: var(--hand); font-size: 1.625rem; font-weight: 600; color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+  .site-nav {
+    position: fixed; inset: 0; z-index: 30; display: none;
+    padding: 6.5rem var(--gutter) 2rem;
+    background: var(--paper); overflow-y: auto;
+  }
+  .site-nav.is-open { display: block; }
+  .site-nav ul { flex-direction: column; gap: .4rem; }
+  .site-nav a { display: block; padding: .3rem 0; font-size: 2.75rem; font-weight: 600; }
+  body.menu-open { overflow: hidden; }
+  .no-js .site-nav { position: static; display: block; padding: 0; }
+  .no-js .site-nav a { font-size: 1.75rem; }
+  .no-js .menu-toggle { display: none; }
+}
+
+/* ---------- 4. Shared pieces ---------- */
+.small { font-size: 1rem; color: var(--soft); }
+.see-all {
+  display: inline-block; margin-top: 2rem;
+  font-family: var(--hand); font-size: 1.625rem; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em;
+}
+.see-all::after { content: " \2192"; }
+.placeholder { color: var(--soft); font-style: italic; }
+.empty-note { color: var(--soft); font-style: italic; margin: 0; }
+.example-tag {
+  display: inline-block; margin-left: .5rem; vertical-align: middle;
+  font-family: var(--serif); font-style: normal; font-weight: 400;
+  font-size: .75rem; letter-spacing: .06em; line-height: 1.4;
+  color: var(--soft); border: 1px solid currentColor; border-radius: 2px; padding: 0 .35rem;
+}
+
+/* ---------- 5. Welcome page ---------- */
+.welcome {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: var(--width); margin: 0 auto;
+  padding: 3rem var(--gutter);
+}
+.welcome-name {
+  font-size: clamp(5rem, 19vw, 13.5rem);
+  font-weight: 600;
+  line-height: .9;
+}
+.welcome-name span { display: block; }
+.welcome-name .deep { margin-left: .55em; }
+.welcome-text { max-width: 30rem; margin: clamp(2rem, 5vw, 3rem) 0 0; }
+.welcome-text p { margin: 0 0 1.75rem; font-size: 1.25rem; line-height: 1.55; }
+.welcome-enter {
+  font-family: var(--hand); font-size: 2.5rem; font-weight: 600; line-height: 1;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em;
+}
+.welcome-enter::after { content: " \2192"; }
+.welcome-doors { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-top: clamp(2.5rem, 6vw, 4rem); }
+.welcome-doors a { font-family: var(--hand); font-size: 1.625rem; font-weight: 500; text-decoration: none; }
+.welcome-doors a:hover { text-decoration: underline; }
+
+/* ---------- 6. Home page ---------- */
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  padding-top: clamp(2rem, 6vw, 4.5rem);
+}
+.home-intro .intro { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.5; max-width: 34rem; }
+
+.portrait-box { aspect-ratio: 4 / 5; background: var(--wash); overflow: hidden; display: grid; place-items: center; border-radius: 2px; }
+.portrait-box img { width: 100%; height: 100%; object-fit: cover; }
+.portrait-box .small { font-style: italic; }
+.portrait-box img + .small { display: none; }
+
+.section { padding-top: var(--space); }
+.section > h2 { font-size: clamp(3.25rem, 8vw, 5.5rem); margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+
+/* Image rows on the home page: tidy, same height, nothing hidden */
+.pic-row { display: grid; gap: clamp(.75rem, 2vw, 1.25rem); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pic-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pic-row a { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--wash); border-radius: 2px; }
+.pic-row img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 700px) {
+  .home-intro { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: end; }
+  .pic-row, .pic-row.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pic-row:not(.four) a:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+}
+
+/* ---------- 7. Inner page headings ---------- */
+.page-top { padding-top: clamp(2rem, 6vw, 4.5rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.page-top h1 { font-size: clamp(4rem, 12vw, 8rem); }
+.page-top .lede { margin: 1.25rem 0 0; max-width: 34rem; font-size: 1.25rem; line-height: 1.5; }
+.page-top .small { display: block; margin-top: .75rem; }
+
+/* ---------- 8. Writing lists ---------- */
+.works { list-style: none; margin: 0; padding: 0; }
+.works li { padding: .85rem 0; }
+.works h3 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); font-weight: 600; line-height: 1.1; }
+.works h3 a { text-decoration: none; }
+.works h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.works .small { display: block; margin-top: .2rem; }
+.works .desc { margin: .35rem 0 0; max-width: 36rem; }
+
+.year { font-family: var(--hand); font-weight: 500; font-size: 1.75rem; color: var(--soft); margin: 2.5rem 0 .25rem; line-height: 1; }
+.year:first-child { margin-top: 0; }
+
+/* ---------- 9. Galleries ---------- */
+.gallery { columns: 3 15rem; column-gap: clamp(1rem, 3vw, 2rem); }
+.piece { margin: 0 0 clamp(1.75rem, 4vw, 2.5rem); break-inside: avoid; }
+.piece-open { display: block; width: 100%; padding: 0; border: 0; background: var(--wash); cursor: zoom-in; border-radius: 2px; overflow: hidden; }
+.piece-open img { width: 100%; height: auto; }
+.piece figcaption { margin-top: .5rem; font-size: 1rem; color: var(--soft); }
+.piece figcaption .t { font-family: var(--hand); font-size: 1.5rem; font-weight: 600; color: var(--ink); line-height: 1.1; display: block; }
+
+/* ---------- 10. Lightbox ---------- */
+.lightbox { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.lightbox[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.lightbox::backdrop { background: var(--paper); }
+body.lightbox-open { overflow: hidden; }
+.lb-bar, .lb-nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--gutter); }
+.lb-btn {
+  background: none; border: 0; padding: .4rem 0; cursor: pointer;
+  font-family: var(--hand); font-size: 1.625rem; font-weight: 600; color: var(--ink);
+}
+.lb-btn:hover { text-decoration: underline; }
+.lb-prev::before { content: "\2190 "; }
+.lb-next::after { content: " \2192"; }
+.lb-count { font-size: 1rem; color: var(--soft); }
+.lb-figure { margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 0 var(--gutter); }
+.lb-img { max-width: 100%; max-height: calc(100svh - 14rem); width: auto; height: auto; object-fit: contain; }
+.lb-figure figcaption { text-align: center; max-width: 36rem; }
+.lb-cap { font-family: var(--hand); font-size: 1.625rem; font-weight: 600; line-height: 1.1; display: block; }
+.lb-desc { display: block; margin-top: .25rem; font-size: 1rem; color: var(--soft); }
+.lb-desc:empty { display: none; }
+
+/* ---------- 11. About page ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; padding-top: clamp(2rem, 6vw, 4.5rem); }
+.about-portrait { margin: 0; position: sticky; top: 1.5rem; }
+.about-text h1 { font-size: clamp(4rem, 11vw, 7rem); margin-bottom: 1.75rem; }
+.bio p { margin: 0 0 1.1em; max-width: 36rem; }
+.about-block { padding-top: clamp(2.5rem, 5vw, 3.25rem); }
+.about-block h2 { font-size: 2.25rem; margin-bottom: .6rem; }
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries li { padding: .45rem 0; }
+.entries .t { font-size: 1.1875rem; }
+.entries a.t { font-style: italic; }
+.entries .small { display: block; }
+.contact-list { list-style: none; margin: 0; padding: 0; }
+.contact-list li { padding: .3rem 0; }
+.contact-list .small { display: inline-block; min-width: 6.5rem; }
+@media (max-width: 760px) {
+  .about { grid-template-columns: 1fr; }
+  .about-portrait { position: static; width: 70%; }
+}
+
+/* ---------- 12. Not-found page ---------- */
+.not-found { min-height: 60svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.not-found h1 { font-size: clamp(4rem, 12vw, 7.5rem); margin-bottom: 1rem; }
+.not-found p { max-width: 28rem; margin: 0; }
+
+/* ---------- 13. Footer ---------- */
+.site-footer { padding: var(--space) 0 2.5rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer .back { font-family: var(--hand); font-weight: 600; font-size: 1.75rem; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
