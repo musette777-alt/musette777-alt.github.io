@@ -276,7 +276,7 @@
   if ((el = $("selected-pubs"))) renderPubs(el);
   renderEntries("awards", PROFILE.awards);
   renderEntries("education", PROFILE.education);
-  if ((el = $("cv"))) renderCV(el);
+  if ((el = $("cv"))) hideBlock(el);
   if ((el = $("contact"))) renderContact(el);
 
   Array.prototype.forEach.call(document.querySelectorAll("#intro, .lede"), function (t) {
