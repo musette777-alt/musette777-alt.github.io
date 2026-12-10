@@ -16,8 +16,7 @@
    ========================================================================== */
 
 window.ARTWORK = [
-  { file: "example-1.svg", title: "Example Artwork", year: "2026", medium: "Digital", description: "A sample entry to show how the gallery works.", alt: "Plain example placeholder", example: true },
-  { file: "example-2.svg", title: "Example Artwork", year: "2026", medium: "", description: "", alt: "Plain example placeholder", example: true },
-  { file: "example-3.svg", title: "Example Artwork", year: "2025", medium: "", description: "", alt: "Plain example placeholder", example: true },
-  { file: "example-4.svg", title: "Example Artwork", year: "2025", medium: "", description: "", alt: "Plain example placeholder", example: true }
+  { file: "Birdwatcher.jpg.JPEG", title: "Bird Watcher", year: "", medium: "", description: "", alt: "Bird Watcher, artwork by The Martins Deep" },
+  { file: "Mask.jpg.jpg", title: "Mask", year: "", medium: "", description: "", alt: "Mask, artwork by The Martins Deep" },
+  { file: "Nomad.jpg.JPEG", title: "Nomad", year: "", medium: "", description: "", alt: "Nomad, artwork by The Martins Deep" },
 ];
