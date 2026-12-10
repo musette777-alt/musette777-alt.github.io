@@ -132,7 +132,7 @@
       var y = year(p.date) || "Undated";
       if (y !== cur) {
         if (cur !== null) html += "</ul>";
-        html += '<h2 class="year">' + esc(y) + '</h2><ul class="works">';
+        html += '<ul class="works">';
         cur = y;
       }
       html += workItem(p, showType, true);
