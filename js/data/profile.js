@@ -16,7 +16,7 @@ window.PROFILE = {
 
   // Your portrait. Put the file in images/portrait/ and keep this name,
   // or change the name here to match your file.
-  portrait: "Portrait.jpg",
+  portrait: "Portrait.JPG",
   portraitAlt: "Portrait of Martins Deep",
 
   // Full biography. Each item in quotes is one paragraph.
