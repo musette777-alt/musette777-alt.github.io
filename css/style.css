@@ -24,7 +24,7 @@
 /* ---------- 1. Colours, fonts, sizes ---------- */
 :root {
   --paper: #FFFFFF;    /* white, everywhere */
-  --ink:   #1E2F97;    /* blue pen: all text */
+  --ink:   #000000;    /* blue pen: all text */
   --soft:  #5A659E;    /* lighter blue: dates, journals, small notes */
   --wash:  #EEF0F7;    /* very pale blue: empty picture frames */
 
