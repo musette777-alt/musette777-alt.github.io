@@ -9,7 +9,7 @@
 window.PROFILE = {
 
   // Two or three sentences shown on the opening screen of the homepage
-  intro: "My artistic practice is an act of inquiry into the human condition, the human experience and the world.",
+  intro: "My artistic practice is an act of inquiry into the human condition, experience and the world.",
 
   // One line near the bottom of the homepage, leading to your biography
   bioTeaser: "[One line pointing readers to your biography.]",
@@ -28,12 +28,12 @@ window.PROFILE = {
   // Awards and distinctions, newest first.
   // Example: { title: "Name of the prize", detail: "Shortlisted", year: "2026" },
   awards: [
-    { title: "[Award or distinction]", detail: "[Winner / shortlisted / longlisted]", year: "[Year]" }
+    { title: "Furious Flower Poetry Prize", detail: "[Winner", year: "[2025]" }
   ],
 
   // Education, newest first.
   education: [
-    { title: "[Degree or programme]", detail: "[Institution]", year: "[Year]" }
+    { title: "[MFA in Creative Writing]", detail: "[University of Memphis]", year: "[Expected 2027]" }
   ],
 
   // Your CV. Put the PDF in the folder  files/  and write its name here.
@@ -41,9 +41,9 @@ window.PROFILE = {
   cv: "",
 
   // Contact. Leave any you don't use as "".
-  email: "",
+  email: "themartinsdeep@gmail.com",
   socials: [
-    // { name: "Instagram", url: "https://instagram.com/yourname" },
-    // { name: "X", url: "https://x.com/yourname" },
+    { themartinsdeep: "Instagram", url: "https://instagram.com/yourname" },
+    { martinsdeep1: "X", url: "https://x.com/yourname" },
   ]
 };
