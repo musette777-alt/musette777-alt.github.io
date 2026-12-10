@@ -16,7 +16,7 @@
    ========================================================================== */
 
 window.ARTWORK = [
-  { file: "Birdwatcher.jpg.JPEG", title: "Bird Watcher", year: "", medium: "", description: "", alt: "Bird Watcher, artwork by The Martins Deep" },
+  { file: "Birdwatcher,jpg.JPEG", title: "Bird Watcher", year: "", medium: "", description: "", alt: "Bird Watcher, artwork by The Martins Deep" },
   { file: "Mask.jpg.jpg", title: "Mask", year: "", medium: "", description: "", alt: "Mask, artwork by The Martins Deep" },
   { file: "Nomad.jpg.JPEG", title: "Nomad", year: "", medium: "", description: "", alt: "Nomad, artwork by The Martins Deep" },
 ];
