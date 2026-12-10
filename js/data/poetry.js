@@ -13,31 +13,14 @@
    ========================================================================== */
 
 window.POETRY = [
-  {
-    title: "Example Poem Title",
-    publication: "Example Journal",
-    date: "2026-05",
-    description: "Replace this with your own poem.",
-    url: "https://example.com",
-    featured: true,
-    example: true
-  },
-  {
-    title: "Second Example Poem",
-    publication: "Example Review",
-    date: "2025-11",
-    description: "",
-    url: "https://example.com",
-    featured: true,
-    example: true
-  },
-  {
-    title: "Third Example Poem",
-    publication: "Example Quarterly",
-    date: "2025-06",
-    description: "",
-    url: "https://example.com",
-    featured: true,
-    example: true
-  }
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
+  // { title: "", publication: "", url: "" },
 ];
