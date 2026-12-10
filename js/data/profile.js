@@ -9,7 +9,7 @@
 window.PROFILE = {
 
   // Two or three sentences shown on the opening screen of the homepage
-  intro: "My poems function as a witness box for the testimony of the self, spanning my formative years to the present. These confessions oscillate between the familial, cultural, and psychological experiences that have shaped me. My artistic preoccupation is advancing the conversation around memory/postmemory, loss, and violence.",
+  intro: "My artistic practice is an act of inquiry into the human condition, the human experience and the world.",
 
   // One line near the bottom of the homepage, leading to your biography
   bioTeaser: "[One line pointing readers to your biography.]",
