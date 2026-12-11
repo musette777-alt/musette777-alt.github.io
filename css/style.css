@@ -404,3 +404,4 @@ body.lightbox-open { overflow: hidden; }
 .list, .carousel .track { border-top: 1px solid #E07A2E; }
 .site-footer a, .copyright { color: #B8561A; }
 .site-footer a:hover { color: #E07A2E; }
+#intro { font-style: italic; }
