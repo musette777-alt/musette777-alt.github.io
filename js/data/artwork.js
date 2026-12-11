@@ -18,7 +18,7 @@
 window.ARTWORK = [
    { file: "longneck-artwork.jpeg", title: "Longneck", year: "", medium: "", description: "", alt: "" },
 { file: "dazzled-art.jpeg", title: "Dazzled", year: "", medium: "", description: "", alt: "" },
-  { file: "birdwatcher.jpg", title: "Bird Watcher", year: "2023", medium: "Digital painting (Procreate and Autodesk Sketchbook)", description: "", alt: "Bird Watcher, artwork by Martins Deep" },
-  { file: "mask.jpg", title: "Mask", year: "2023", medium: "Digital painting (Procreate and Autodesk Sketchbook)", description: "", alt: "Mask, artwork by Martins Deep" },
-  { file: "nomad.jpg", title: "Nomad", year: "2022", medium: "Digital painting (Procreate and Autodesk Sketchbook)", description: "", alt: "Nomad, artwork by Martins Deep" },
+  { file: "birdwatcher.jpg", title: "Bird Watcher", year: "2023", medium: "", description: "", alt: "Bird Watcher, artwork by Martins Deep" },
+  { file: "mask.jpg", title: "Mask", year: "2023", medium: "", description: "", alt: "Mask, artwork by Martins Deep" },
+  { file: "nomad.jpg", title: "Nomad", year: "2022", medium: "", description: "", alt: "Nomad, artwork by Martins Deep" },
 ];
