@@ -283,6 +283,7 @@ var ICONS = {
   if ((el = $("portrait-carousel"))) {
     var pics = (PROFILE.portraits || (PROFILE.portrait ? [{ file: PROFILE.portrait, alt: PROFILE.portraitAlt }] : [])).filter(function (p) { return p && p.file; });
     if (pics.length) gallery(el, pics, "portrait", "", ""); else el.remove();
+     (function (box) { var t = box.querySelector(".track"), paused = false; if (!t || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; box.addEventListener("mouseenter", function () { paused = true; }); box.addEventListener("mouseleave", function () { paused = false; }); box.addEventListener("touchstart", function () { paused = true; }, { passive: true }); setInterval(function () { if (paused || document.hidden) return; var w = t.clientWidth, n = Math.round(t.scrollLeft / w) + 1; if (n * w >= t.scrollWidth - 1) n = 0; t.scrollTo({ left: n * w, behavior: "smooth" }); }, 4000); })(el);
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-forthcoming]"), forthcoming);
 
