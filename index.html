@@ -50,5 +50,6 @@
     </div>
     <a class="enter" href="home/index.html">Enter</a>
   </main>
+  <script>(function () { var box = document.querySelector(".welcome .label"); if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; var txt = box.textContent; box.style.minHeight = box.offsetHeight + "px"; box.setAttribute("aria-label", txt); box.textContent = ""; var i = 0; (function tick() { box.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, 60); })(); })();</script>
 </body>
 </html>
