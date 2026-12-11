@@ -393,3 +393,6 @@ body.lightbox-open { overflow: hidden; }
 .copyright { margin: 0; font-family: var(--sans); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
 .list .t:empty { display: none; }
 .list.small .row { padding: 12px 0; }
+.car-btn { border-color: #E07A2E; color: #E07A2E; }
+.car-btn:hover:not(:disabled) { background: #E07A2E; color: var(--paper); }
+.car-count { color: #E07A2E; }
