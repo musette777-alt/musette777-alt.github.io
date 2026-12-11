@@ -408,3 +408,4 @@ body.lightbox-open { overflow: hidden; }
 #portrait-carousel .track { border-top: 0; }
 .portfolio-note a { border-bottom-color: #E07A2E; }
 .contact .email { color: var(--ink); }
+.contact { border-top: 0; }
