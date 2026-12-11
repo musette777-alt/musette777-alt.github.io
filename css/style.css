@@ -406,3 +406,4 @@ body.lightbox-open { overflow: hidden; }
 .site-footer a:hover { color: #E07A2E; }
 #intro { font-style: italic; }
 #portrait-carousel .track { border-top: 0; }
+.portfolio-note a { border-bottom-color: #E07A2E; }
