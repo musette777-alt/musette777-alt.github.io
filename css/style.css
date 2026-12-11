@@ -401,3 +401,4 @@ body.lightbox-open { overflow: hidden; }
 .list, .list li:last-child, .portfolio-note, .tiles, .tile, #reading-books li, .fav-poem, .contact, .listen-card, .piece figcaption { border-color: var(--rule); }
 .site-nav a[aria-current="page"] { border-bottom-color: #E07A2E; }
 .contact .email { border-bottom: 0; }
+.list, .carousel .track { border-top: 1px solid var(--ink); }
