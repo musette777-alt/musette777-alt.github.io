@@ -255,7 +255,7 @@ var ICONS = {
   /* ---------- 8. About page ---------- */
   function renderBio(el) {
     el.innerHTML = (PROFILE.biography || []).filter(Boolean).map(function (p) {
-      return '<p' + (isPlaceholder(p) ? ' class="placeholder"' : "") + '>' + esc(p) + '</p>';
+      return '<p' + (isPlaceholder(p) ? ' class="placeholder"' : "") + '>' + esc(p).replace(/\*([^*]+)\*/g, "<em>$1</em>") + '</p>';
     }).join("");
   }
   function renderContact(el) {
