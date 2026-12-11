@@ -13,8 +13,8 @@
    ========================================================================== */
 
 window.OFF_THE_PAGE = [
-   { file: "waterwher.jpg", title: "Water Watcher", date: "", description: "", alt: "A person rests one hand against a tree as he looks toward a lake." },
-   { file: "lonetree.jpg", title: "Lonetree", date: "", description: "", alt: "A lone tree standing in the middle of a body of water." },
+   { file: "waterwatcher.jpeg", title: "Water Watcher", date: "", description: "", alt: "A person rests one hand against a tree as he looks toward a lake." },
+   { file: "lonetree.jpeg", title: "Lonetree", date: "", description: "", alt: "A lone tree standing in the middle of a body of water." },
   { file: "kickball.jpg", title: "", date: "", description: "", alt: "Martins Deep leaning on a chain-link fence in the sun, smiling down at a red kickball in his hands" },
   { file: "sunglasses.jpg", title: "", date: "", description: "", alt: "Black-and-white selfie of Martins Deep in sunglasses and a denim jacket under a cloudy sky" },
 
