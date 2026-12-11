@@ -399,3 +399,4 @@ body.lightbox-open { overflow: hidden; }
 .car-count { font-size: 0; color: transparent; min-width: 0; width: 120px; height: 3px; border-radius: 3px; background: linear-gradient(#E07A2E, #E07A2E) left / var(--p, 0%) 100% no-repeat, #E8E1D6; transition: background-size .3s; }
 .carousel .track { border-top: 0; border-bottom: 0; }
 .list, .list li:last-child, .portfolio-note, .tiles, .tile, #reading-books li, .fav-poem, .contact, .listen-card, .piece figcaption { border-color: var(--rule); }
+.site-nav a[aria-current="page"] { border-bottom-color: #E07A2E; }
