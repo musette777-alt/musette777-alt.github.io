@@ -160,11 +160,11 @@ var ICONS = {
     function update() {
       current = Math.max(0, Math.min(slides.length - 1, at()));
       if (count) { count.textContent = (current + 1) + " / " + slides.length; count.style.setProperty("--p", ((current + 1) / slides.length * 100) + "%"); }
-      if (prev) prev.disabled = current === 0;
-      if (next) next.disabled = current === slides.length - 1;
+      if (prev) prev.disabled = false;
+      if (next) next.disabled = false;
     }
     function goTo(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
+     i = (i + slides.length) % slides.length;
       track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
     }
     var tick = null;
