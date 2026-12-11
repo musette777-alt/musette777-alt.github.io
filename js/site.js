@@ -271,7 +271,7 @@ var ICONS = {
   /* ---------- 9. Start-up: run whatever this page has room for ---------- */
   var el;
   renderFooter();
-  if ((el = $("intro")) && PROFILE.intro) el.textContent = PROFILE.intro;
+  if ((el = $("intro")) && PROFILE.intro) { (function (box, txt) { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { box.textContent = txt; return; } box.textContent = txt; box.style.minHeight = box.offsetHeight + "px"; box.setAttribute("aria-label", txt); var i = 0; box.textContent = ""; (function tick() { box.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, 45); })(); })(el, PROFILE.intro); }
 
   if ((el = $("reading-books"))) readingBooks(el);
   if ((el = $("reading-poem"))) readingPoem(el);
