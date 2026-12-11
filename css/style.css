@@ -396,3 +396,4 @@ body.lightbox-open { overflow: hidden; }
 .car-btn { border-color: #E07A2E; color: #E07A2E; }
 .car-btn:hover:not(:disabled) { background: #E07A2E; color: var(--paper); }
 .car-count { color: #E07A2E; }
+.car-count { font-size: 0; color: transparent; min-width: 0; width: 120px; height: 3px; border-radius: 3px; background: linear-gradient(#E07A2E, #E07A2E) left / var(--p, 0%) 100% no-repeat, #E8E1D6; transition: background-size .3s; }
