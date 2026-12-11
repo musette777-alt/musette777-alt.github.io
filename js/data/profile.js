@@ -19,7 +19,7 @@ window.PROFILE = {
 
   // Full biography for the About page. Each item in quotes is one paragraph.
   biography: [
-    "Martins Deep is a multidisciplinary artist working across poetry, photography, and digital media, and winner of the 2025 Furious Flower Poetry Prize. His work appears or is forthcoming in Callaloo, AGNI, Magma, Washington Square Review, New Delta Review, Nimrod, Transition, New Ohio Review, Michigan Quarterly Review, and SmokeLong Quarterly, among others. He is currently pursuing an MFA in Creative Writing at the University of Memphis."
+    "Martins Deep is a multidisciplinary artist working across poetry, photography, and digital media, and winner of the 2025 Furious Flower Poetry Prize. His work appears or is forthcoming in *Callaloo*, *AGNI*, *Magma*, *Washington Square Review*, *New Delta Review*, *Nimrod*, *Transition*, *New Ohio Review*, *Michigan Quarterly Review*, and *SmokeLong Quarterly*, among others. He is currently pursuing an MFA in Creative Writing at the University of Memphis."
   ],
 
   // Contact. Shown on the About page and in the footer of every page.
