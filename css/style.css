@@ -407,3 +407,4 @@ body.lightbox-open { overflow: hidden; }
 #intro { font-style: italic; }
 #portrait-carousel .track { border-top: 0; }
 .portfolio-note a { border-bottom-color: #E07A2E; }
+.contact .email { color: var(--ink); }
