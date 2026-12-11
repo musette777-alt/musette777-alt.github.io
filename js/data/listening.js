@@ -11,6 +11,6 @@
 
 window.LISTENING = {
   title: "",
-  note: "My top 10 songs, podcasts and spoken word, refreshed every month.",
+  note: "",
   url: "https://open.spotify.com/playlist/6kI7Wi3nvVf1EH03j4ztrq"
 };
