@@ -14,7 +14,8 @@
    alt          A short description of what the photograph shows
    ========================================================================== */
 
-window.PHOTOGRAPHY = [{ file: "doorboy.jpg", title: "Doorboy", year: "", place: "", description: "", alt: "" },
+window.PHOTOGRAPHY = [
+   { file: "doorboy.jpg", title: "Doorboy", year: "", place: "", description: "", alt: "" },
 { file: "whisper-of-hope.jpg", title: "Whisper of Hope", year: "", place: "", description: "", alt: "" },
   { file: "draped-1.jpg", title: "", year: "", place: "", description: "", alt: "Sepia photograph of a man in profile, head tipped back toward the light, a dark cloth draped over his shoulder" },
   { file: "draped-2.jpg", title: "", year: "", place: "", description: "", alt: "Warm sepia photograph of a man leaning back against a wall, face lifted into soft light, cloth falling over one shoulder" },
