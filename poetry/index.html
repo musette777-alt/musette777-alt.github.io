@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poetry — Martins Deep</title>
+  <meta name="description" content="Published poems by Martins Deep.">
+  <meta name="author" content="Martins Deep">
+
+  <!-- How the page looks when shared on social media and messaging apps -->
+  <meta property="og:site_name" content="Martins Deep">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poetry — Martins Deep">
+  <meta property="og:description" content="Published poems by Martins Deep.">
+  <meta property="og:image" content="../images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header: the same on every page ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="mark" href="../home/index.html" aria-label="Home">M.</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../poetry/index.html" aria-current="page">Poetry</a></li>
+          <li><a href="../visual-art/index.html">Visual Art</a></li>
+          <li><a href="../photography/index.html">Photography</a></li>
+          <li><a href="../off-the-page/index.html">Off the Page</a></li>
+          <li><a href="../about/index.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="page-head">
+      <h1>Poetry</h1>
+      <p class="label">Published work</p>
+    </section>
+
+    <ul class="list" id="poetry-list"></ul>
+
+    <!-- Forthcoming: filled from js/data/forthcoming.js, hidden while empty -->
+    <section class="section" data-forthcoming="poetry" aria-labelledby="h-forth">
+      <div class="section-head"><h2 id="h-forth">Forthcoming</h2></div>
+      <ul class="list small"></ul>
+    </section>
+  </main>
+
+  <!-- ===== Footer: contact links come from js/data/profile.js ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul id="footer-links"></ul>
+    </div>
+  </footer>
+
+  <script src="../js/data/profile.js"></script>
+  <script src="../js/data/poetry.js"></script>
+  <script src="../js/data/forthcoming.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

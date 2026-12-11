@@ -1,0 +1,41 @@
+/* ==========================================================================
+   PROFILE — everything about you, in one place
+   Used by the home page, the About page and the footer of every page.
+   ========================================================================== */
+
+window.PROFILE = {
+
+  // Shown under the big headline on the home page
+  intro: "My artistic practice is an act of inquiry into the human condition, experience and the world.",
+
+  // Your portraits on the About page, flipped through like the galleries.
+  // The files live in images/portrait/. No limit: add as many as you like,
+  // in the order you want them shown.
+  portraits: [
+    { file: "Portrait.JPG", alt: "Portrait of Martins Deep" },
+    { file: "portrait-2.jpg", alt: "Martins Deep in a denim jacket and glasses, looking to the side in warm light" },
+    { file: "portrait-3.jpg", alt: "Martins Deep in a black beret, glasses and denim jacket, head tilted, against a white wall" }
+  ],
+
+  // Full biography for the About page. Each item in quotes is one paragraph.
+  biography: [
+    "Martins Deep is a multidisciplinary artist working across poetry, photography, and digital media, and winner of the 2025 Furious Flower Poetry Prize. His work appears or is forthcoming in Callaloo, AGNI, Magma, Washington Square Review, New Delta Review, Nimrod, Transition, New Ohio Review, Michigan Quarterly Review, and SmokeLong Quarterly, among others. He is currently pursuing an MFA in Creative Writing at the University of Memphis."
+  ],
+
+  // Contact. Shown on the About page and in the footer of every page.
+  email: "themartinsdeep@gmail.com",
+  socials: [
+    { name: "Instagram", url: "https://www.instagram.com/themartinsdeep" },
+    { name: "X", url: "https://x.com/martinsdeep1" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/martins-deep" }
+  ],
+
+  // Kept for later. These are not shown on the site at the moment.
+  awards: [
+    { title: "Furious Flower Poetry Prize", detail: "Winner", year: "2025" }
+  ],
+  education: [
+    { title: "MFA in Creative Writing", detail: "University of Memphis", year: "" }
+  ],
+  cv: ""
+};

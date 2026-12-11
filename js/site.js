@@ -1,0 +1,285 @@
+/* ==========================================================================
+   MARTINS DEEP — site behaviour
+   You shouldn't need to edit this file to add new work: it reads the lists
+   in js/data/ and places them on the pages.
+   (The welcome page doesn't use this file, so it opens instantly.)
+
+   Contents
+     1. Helpers
+     2. Footer and copyright
+     3. Home page (reading list, favourite poems) and the playlist card
+     4. Lists of writing (Poetry)
+     5. Swipeable galleries (Visual Art, Photography, Off the Page, portraits)
+     6. Forthcoming
+     7. Large image view (lightbox)
+     8. About page
+     9. Start-up
+   ========================================================================== */
+
+(function () {
+  "use strict";
+  document.documentElement.classList.remove("no-js");
+
+  var base = document.body.getAttribute("data-base") || "";
+  var PROFILE = window.PROFILE || {};
+  var POETRY = (window.POETRY || []).filter(Boolean);
+  var ARTWORK = (window.ARTWORK || []).filter(Boolean);
+  var PHOTOS = (window.PHOTOGRAPHY || []).filter(Boolean);
+  var OFFPAGE = (window.OFF_THE_PAGE || []).filter(Boolean);
+  var FORTHCOMING = window.FORTHCOMING || {};
+  var READING = window.READING || {};
+  var LISTENING = window.LISTENING || {};
+
+  /* ---------- 1. Helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function $(id) { return document.getElementById(id); }
+  function isPlaceholder(s) { return /^\s*\[.*\]\s*$/.test(String(s || "")); }
+  function src(folder, a) { return base + "images/" + folder + "/" + encodeURIComponent(a.file); }
+  function real(list) { return list.filter(function (x) { return x && !x.example && x.title; }); }
+
+  /* ---------- 2. Footer and copyright ---------- */
+  function contactLinks() {
+    var out = [];
+    if (PROFILE.email) out.push({ name: "Email", url: "mailto:" + PROFILE.email });
+    (PROFILE.socials || []).forEach(function (s) { if (s && s.name && s.url) out.push(s); });
+    return out;
+  }
+  function linkHtml(l) {
+    var mail = l.url.indexOf("mailto:") === 0;
+    return '<a href="' + esc(l.url) + '"' + (mail ? "" : ' target="_blank" rel="noopener"') + '>' + esc(l.name) + '</a>';
+  }
+  function renderFooter() {
+    var el = $("footer-links");
+    if (el) el.innerHTML = contactLinks().map(function (l) { return "<li>" + linkHtml(l) + "</li>"; }).join("");
+    var wrap = document.querySelector(".site-footer .wrap");
+    if (wrap && !wrap.querySelector(".copyright")) {
+      var c = document.createElement("p");
+      c.className = "copyright";
+      c.textContent = "© " + new Date().getFullYear() + " Martins Deep. All rights reserved.";
+      wrap.appendChild(c);
+    }
+  }
+
+
+  /* ---------- 3. Home page ---------- */
+  /* Reading: books on the desk, and a favourite recent poem */
+  function readingBooks(el) {
+    var books = (READING.books || []).filter(function (b) { return b && b.title; });
+    el.innerHTML = books.length ? books.map(function (b) {
+      var inner = '<span class="cover" aria-hidden="true"><span class="cover-text">' + esc(b.title) + '</span>' +
+          (b.cover ? '<img src="' + base + 'images/books/' + encodeURIComponent(b.cover) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
+        '<span class="book"><span class="t">' + esc(b.title) + '</span>' + (b.author ? '<span class="pub">' + esc(b.author) + '</span>' : '') + '</span>';
+      return '<li>' + (b.url ? '<a class="row" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="row">' + inner + '</div>') + '</li>';
+    }).join("") : '<li class="empty-note">Keep an eye out.</li>';
+  }
+  function readingPoem(el) {
+    var poems = (READING.poems || [READING.poem]).filter(function (p) { return p && p.title; });
+    if (!poems.length) { el.innerHTML = '<p class="empty-note">Keep an eye out.</p>'; return; }
+    el.innerHTML = poems.map(function (p) { return '<article class="fav-poem">' +
+      '<h3>' + esc(p.title) + '</h3>' +
+      (p.poet || p.source ? '<p class="by">' + esc([p.poet, p.source].filter(Boolean).join(" · ")) + '</p>' : '') +
+      (p.note ? '<p class="why">' + esc(p.note) + '</p>' : '') +
+      (p.url ? '<a class="more" href="' + esc(p.url) + '" target="_blank" rel="noopener">Read the poem</a>' : '') +
+    '</article>'; }).join("");
+  }
+
+  function listening(el) {
+    var l = LISTENING;
+    if (!l.url) { var sec = $("listening-section"); if (sec) sec.remove(); return; }
+    el.innerHTML = '<a class="listen-card" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+      '<span class="listen-disc" aria-hidden="true"><span></span></span>' +
+      '<span class="listen-text">' +
+        '<span class="listen-kicker">Playlist · Top 10, updated monthly</span>' +
+        '<span class="listen-title">' + esc(l.title || "My playlist") + '</span>' +
+        (l.note ? '<span class="listen-note">' + esc(l.note) + '</span>' : '') +
+      '</span>' +
+      '<span class="listen-btn">Listen on Spotify &#8599;</span>' +
+    '</a>';
+  }
+
+  /* ---------- 4. Lists of writing: title, then where it appeared ---------- */
+  function row(p, withWhen) {
+    var inner = '<span class="t">' + esc(p.title || p.publication) + '</span>' +
+      (p.title && p.publication ? '<span class="pub">' + esc(p.publication) + '</span>' : '') +
+      (withWhen && p.when ? '<span class="when">' + esc(p.when) + '</span>' : '');
+    return '<li>' + (p.url
+      ? '<a class="row" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+      : '<div class="row">' + inner + '</div>') + '</li>';
+  }
+  function writingList(el, list, emptyText) {
+    var items = real(list);
+    el.innerHTML = items.length
+      ? items.map(function (p) { return row(p, false); }).join("")
+      : '<li class="empty-note">' + esc(emptyText) + '</li>';
+  }
+
+  /* ---------- 5. Galleries: images never cropped ---------- */
+  function details(a, extra) { return [extra, a.year].filter(Boolean).join(" · "); }
+  function gallery(el, list, folder, extraKey, emptyText) {
+    list = list.filter(function (a) { return a.file && !a.example; });
+    if (!list.length) { el.innerHTML = '<p class="empty-note">' + esc(emptyText) + '</p>'; return; }
+    var many = list.length > 1;
+    el.innerHTML =
+      '<div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Gallery. Use the left and right arrow keys to move.">' +
+      list.map(function (a, i) {
+        var d = details(a, a[extraKey]);
+        return '<figure class="slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + list.length + '">' +
+          '<div class="slide-frame"><button class="piece-open" type="button" data-index="' + i + '" aria-label="View full screen: ' + esc(a.title || a.alt || "image " + (i + 1)) + '">' +
+            '<img src="' + src(folder, a) + '" alt="' + esc(a.alt || a.title || "") + '" loading="' + (i < 2 ? "eager" : "lazy") + '" decoding="async">' +
+          '</button></div>' +
+          (a.title || d || a.description ? '<figcaption>' +
+            (a.title ? '<span class="t">' + esc(a.title) + '</span>' : '') +
+            (d ? '<span class="d">' + esc(d) + '</span>' : '') +
+            (a.description ? '<p class="note">' + esc(a.description) + '</p>' : '') +
+          '</figcaption>' : '') +
+        '</figure>';
+      }).join("") + '</div>' +
+      (many ? '<div class="car-nav">' +
+        '<button type="button" class="car-btn car-prev" aria-label="Previous">&#8592;</button>' +
+        '<span class="car-count" aria-live="polite">1 / ' + list.length + '</span>' +
+        '<button type="button" class="car-btn car-next" aria-label="Next">&#8594;</button>' +
+      '</div>' : '');
+    el.classList.add("carousel");
+
+    var track = el.querySelector(".track");
+    var slides = el.querySelectorAll(".slide");
+    var count = el.querySelector(".car-count");
+    var prev = el.querySelector(".car-prev"), next = el.querySelector(".car-next");
+    var current = 0;
+    function at() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
+    function update() {
+      current = Math.max(0, Math.min(slides.length - 1, at()));
+      if (count) count.textContent = (current + 1) + " / " + slides.length;
+      if (prev) prev.disabled = current === 0;
+      if (next) next.disabled = current === slides.length - 1;
+    }
+    function goTo(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    }
+    var tick = null;
+    track.addEventListener("scroll", function () { if (tick) cancelAnimationFrame(tick); tick = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", function () { track.scrollLeft = current * track.clientWidth; });
+    if (prev) prev.addEventListener("click", function () { goTo(current - 1); });
+    if (next) next.addEventListener("click", function () { goTo(current + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (document.body.classList.contains("lightbox-open")) return;
+      var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (track.contains(t)) return;
+      if (e.key === "ArrowRight") goTo(current + 1);
+      if (e.key === "ArrowLeft") goTo(current - 1);
+    });
+    update();
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest(".piece-open");
+      if (b) Lightbox.open(list, folder, extraKey, +b.getAttribute("data-index"), b);
+    });
+  }
+
+  /* ---------- 6. Forthcoming: hidden until the list has something in it ---------- */
+  function forthcoming(section) {
+    var items = (FORTHCOMING[section.getAttribute("data-forthcoming")] || []).filter(function (p) { return p && (p.title || p.publication); });
+    if (!items.length) { section.hidden = true; return; }
+    section.querySelector(".list").innerHTML = items.map(function (p) { return row(p, true); }).join("");
+  }
+
+  /* ---------- 7. Large image view ---------- */
+  var Lightbox = (function () {
+    var dlg, im, cap, desc, count, prev, next, items, folder, key, index, back;
+    function build() {
+      dlg = document.createElement("dialog");
+      dlg.className = "lightbox";
+      dlg.setAttribute("aria-label", "Image viewer");
+      dlg.innerHTML =
+        '<div class="lb-bar"><span class="lb-count"></span><button type="button" class="lb-btn lb-close">Close</button></div>' +
+        '<figure class="lb-figure"><img class="lb-img" alt=""><figcaption><span class="lb-cap"></span><span class="lb-desc"></span></figcaption></figure>' +
+        '<div class="lb-nav"><button type="button" class="lb-btn lb-prev">Previous</button><button type="button" class="lb-btn lb-next">Next</button></div>';
+      document.body.appendChild(dlg);
+      im = dlg.querySelector(".lb-img"); cap = dlg.querySelector(".lb-cap");
+      desc = dlg.querySelector(".lb-desc"); count = dlg.querySelector(".lb-count");
+      prev = dlg.querySelector(".lb-prev"); next = dlg.querySelector(".lb-next");
+      dlg.querySelector(".lb-close").addEventListener("click", function () { dlg.close(); });
+      prev.addEventListener("click", function () { go(-1); });
+      next.addEventListener("click", function () { go(1); });
+      dlg.addEventListener("close", function () { document.body.classList.remove("lightbox-open"); if (back) back.focus(); });
+      dlg.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.classList.contains("lb-figure")) dlg.close(); });
+      var x0 = null;
+      dlg.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      dlg.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+        x0 = null;
+      });
+    }
+    function show() {
+      var a = items[index];
+      im.src = src(folder, a);
+      im.alt = a.alt || a.title || "";
+      cap.textContent = a.title || "";
+      desc.textContent = [details(a, a[key]), a.description].filter(Boolean).join(" — ");
+      count.textContent = (index + 1) + " of " + items.length;
+      prev.hidden = next.hidden = items.length < 2;
+    }
+    function go(d) { index = (index + d + items.length) % items.length; show(); }
+    return {
+      open: function (list, f, k, i, from) {
+        if (!dlg) build();
+        items = list; folder = f; key = k; index = i; back = from;
+        show();
+        document.body.classList.add("lightbox-open");
+        dlg.showModal();
+        (next.hidden ? dlg.querySelector(".lb-close") : next).focus();
+      }
+    };
+  })();
+
+  /* ---------- 8. About page ---------- */
+  function renderBio(el) {
+    el.innerHTML = (PROFILE.biography || []).filter(Boolean).map(function (p) {
+      return '<p' + (isPlaceholder(p) ? ' class="placeholder"' : "") + '>' + esc(p) + '</p>';
+    }).join("");
+  }
+  function renderContact(el) {
+    var html = "";
+    if (PROFILE.email) {
+      html += '<span class="label">Email</span><a class="email" href="mailto:' + esc(PROFILE.email) + '">' + esc(PROFILE.email) + '</a>';
+    }
+    var socials = (PROFILE.socials || []).filter(function (s) { return s && s.name && s.url; });
+    if (socials.length) html += '<ul>' + socials.map(function (s) { return "<li>" + linkHtml(s) + "</li>"; }).join("") + '</ul>';
+    el.innerHTML = html;
+  }
+
+  /* ---------- 9. Start-up: run whatever this page has room for ---------- */
+  var el;
+  renderFooter();
+  if ((el = $("intro")) && PROFILE.intro) el.textContent = PROFILE.intro;
+
+  if ((el = $("reading-books"))) readingBooks(el);
+  if ((el = $("reading-poem"))) readingPoem(el);
+  if ((el = $("listening"))) listening(el);
+  if ((el = $("poetry-list"))) writingList(el, POETRY, "Poems will appear here.");
+  if ((el = $("art-gallery"))) gallery(el, ARTWORK, "art", "medium", "New work will appear here.");
+  if ((el = $("photo-gallery"))) gallery(el, PHOTOS, "photography", "place", "Photographs will appear here.");
+  if ((el = $("off-gallery"))) gallery(el, OFFPAGE, "off-the-page", "date", "Keep an eye out.");
+  if ((el = $("portrait-carousel"))) {
+    var pics = (PROFILE.portraits || (PROFILE.portrait ? [{ file: PROFILE.portrait, alt: PROFILE.portraitAlt }] : [])).filter(function (p) { return p && p.file; });
+    if (pics.length) gallery(el, pics, "portrait", "", ""); else el.remove();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-forthcoming]"), forthcoming);
+
+  if ((el = $("biography"))) renderBio(el);
+  if ((el = $("contact"))) renderContact(el);
+})();
