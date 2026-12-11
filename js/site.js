@@ -100,7 +100,7 @@ var ICONS = {
       '<span class="listen-disc" aria-hidden="true"><span></span></span>' +
       '<span class="listen-text">' +
         '<span class="listen-kicker">Top 10, refreshed monthly</span>' +
-        '<span class="listen-title">' + esc(l.title || "My playlist") + '</span>' +
+        '<span class="listen-title">' + esc(l.title || "") + '</span>' +
         (l.note ? '<span class="listen-note">' + esc(l.note) + '</span>' : '') +
       '</span>' +
       '<span class="listen-btn">Listen on Spotify &#8599;</span>' +
