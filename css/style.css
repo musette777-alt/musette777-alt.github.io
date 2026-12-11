@@ -391,3 +391,5 @@ body.lightbox-open { overflow: hidden; }
 
 /* Footer copyright */
 .copyright { margin: 0; font-family: var(--sans); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+.list .t:empty { display: none; }
+.list.small .row { padding: 12px 0; }
