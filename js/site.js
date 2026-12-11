@@ -264,7 +264,7 @@ var ICONS = {
       html += '<span class="label">Email</span><a class="email" href="mailto:' + esc(PROFILE.email) + '">' + esc(PROFILE.email) + '</a>';
     }
     var socials = (PROFILE.socials || []).filter(function (s) { return s && s.name && s.url; });
-    if (socials.length) html += '<ul>' + socials.map(function (s) { return "<li>" + linkHtml(s) + "</li>"; }).join("") + '</ul>';
+    if (socials.length) html += '<ul>' + socials.map(function (s) { return ""; }).join("") + '</ul>';
     el.innerHTML = html;
   }
 
