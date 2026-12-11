@@ -10,7 +10,7 @@
    ========================================================================== */
 
 window.LISTENING = {
-  title: "With All My Love",
+  title: "",
   note: "My top 10 songs, podcasts and spoken word, refreshed every month.",
   url: "https://open.spotify.com/playlist/6kI7Wi3nvVf1EH03j4ztrq"
 };
