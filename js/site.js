@@ -99,7 +99,7 @@ var ICONS = {
     el.innerHTML = '<a class="listen-card" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
       '<span class="listen-disc" aria-hidden="true"><span></span></span>' +
       '<span class="listen-text">' +
-        '<span class="listen-kicker">Top 10, refreshed monthly</span>' +
+        '<span class="listen-kicker">Top 10 | refreshed monthly</span>' +
         '<span class="listen-title">' + esc(l.title || "") + '</span>' +
         (l.note ? '<span class="listen-note">' + esc(l.note) + '</span>' : '') +
       '</span>' +
