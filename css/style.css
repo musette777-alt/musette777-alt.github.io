@@ -414,3 +414,4 @@ body.lightbox-open { overflow: hidden; }
 #reading-books .t { font-style: italic; } #reading-books .pub { font-style: normal; }
 .pub-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; }
 .pub-split .list { border-top: 0; } .pub-split .list .row { display: block; padding: 10px 0; border: 0; } .pub-split .list .t { font-size: 18px; } .pub-split .list .pub { display: block; font-size: 14px; margin-top: 2px; }
+.pub-split .list .t, .pub-split .list.small .t { font-size: 22px; } .pub-split .list .pub { font-size: 17px; font-style: italic; } .pub-split [data-forthcoming] .pub { font-size: 22px; } .pub-split .list .row { padding: 14px 0; } .page-head + .pub-split { border-top: 1px solid #E07A2E; } .pub-split > .section { padding-top: 48px; }
