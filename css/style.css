@@ -411,3 +411,4 @@ body.lightbox-open { overflow: hidden; }
 .contact { border-top: 0; }
 .welcome .label { text-transform: none; letter-spacing: normal; font-style: italic; font-family: var(--serif); font-size: 20px; color: #C8892B; }
 .fav-poem { padding: 16px 28px; } .fav-poem h3 { font-size: 22px; } .fav-poem .by { font-size: 17px; } .fav-poem .why { font-size: 16px; }
+#reading-books .t { font-style: italic; } #reading-books .pub { font-style: normal; }
