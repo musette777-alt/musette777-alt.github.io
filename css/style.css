@@ -413,3 +413,4 @@ body.lightbox-open { overflow: hidden; }
 .fav-poem { padding: 16px 28px; } .fav-poem h3 { font-size: 22px; } .fav-poem .by { font-size: 17px; } .fav-poem .why { font-size: 16px; }
 #reading-books .t { font-style: italic; } #reading-books .pub { font-style: normal; }
 .pub-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; }
+.pub-split .list { border-top: 0; } .pub-split .list .row { display: block; padding: 10px 0; border: 0; } .pub-split .list .t { font-size: 18px; } .pub-split .list .pub { display: block; font-size: 14px; margin-top: 2px; }
