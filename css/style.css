@@ -428,3 +428,4 @@ body.lightbox-open { overflow: hidden; }
 @keyframes md-in { from { opacity: .15; color: #C9C4BC; font-weight: 400; } to { opacity: 1; color: var(--ink); font-weight: 500; } }
 @keyframes md-breathe { 0%, 50%, 100% { transform: scale(1); } 25%, 75% { transform: scale(1.04); } }
 @keyframes md-drop { 0% { transform: translateY(-1.4em); opacity: 0; } 15% { opacity: 1; } 50% { transform: translateY(0); } 68% { transform: translateY(-.3em); } 84% { transform: translateY(0); } 93% { transform: translateY(-.08em); } 100% { transform: translateY(0); opacity: 1; } }
+.site-nav a { display: inline-block; transition: transform .25s ease, color .25s ease; } .site-nav a:hover, .site-nav a:focus-visible { transform: translateY(-3px); color: #E07A2E; } @media (prefers-reduced-motion: reduce) { .site-nav a:hover, .site-nav a:focus-visible { transform: none; } }
