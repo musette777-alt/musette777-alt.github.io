@@ -45,12 +45,11 @@
       <ellipse cx="216" cy="94" rx="11" ry="14" fill="#C8892B"/>
     </svg>
     <div>
-      <h1>Martins Deep</h1>
-      <p class="label">You’re entering a personal archive</p>
+     <p class="label">You’re now entering the personal archive of</p>
+<h1 class="mdname" aria-label="Martins Deep">Mart<span class="i-wrap">ı<span class="i-dot"></span></span>ns Deep</h1>
     </div>
     <a class="enter" href="home/index.html">WELCOME</a>
   </main>
-  <script>(function () { var box = document.querySelector(".welcome .label"); if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; var txt = box.textContent; box.style.minHeight = box.offsetHeight + "px"; box.setAttribute("aria-label", txt); box.textContent = ""; var i = 0; (function tick() { box.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, 60); })(); })();</script>
-</body>
+<script>(function () { var box = document.querySelector(".welcome .label"), nm = document.querySelector(".welcome .mdname"); if (!box || !nm || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; nm.classList.add("wait"); var txt = box.textContent; box.style.minHeight = box.offsetHeight + "px"; box.setAttribute("aria-label", txt); box.textContent = ""; var i = 0; (function tick() { box.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, 55); else setTimeout(function () { nm.classList.remove("wait"); nm.classList.add("go"); }, 250); })(); })();</script></body>
 </html>
 <script data-goatcounter="https://themartinsdeep.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
