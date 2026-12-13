@@ -418,3 +418,13 @@ body.lightbox-open { overflow: hidden; }
 .tile { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; } .tile:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); border-color: #E07A2E; }
 .welcome .enter { transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .1s ease; } .welcome .enter:hover, .welcome .enter:focus-visible { background: #F2A65A; border-color: #F2A65A; color: var(--ink); } .welcome .enter:active { transform: scale(0.95); }
 .welcome .label { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); } .welcome .label::after { content: "|"; margin-left: 3px; animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+.welcome .label { margin: 0 0 16px; }
+.mdname { font-weight: 500; transform-origin: center; }
+.i-wrap { position: relative; }
+.i-dot { position: absolute; left: 50%; top: .378em; width: .12em; height: .12em; margin-left: -.06em; border-radius: 50%; background: currentColor; }
+.mdname.wait, .mdname.wait .i-dot { opacity: 0; }
+.mdname.go { animation: md-in 1s ease-out both, md-breathe 1.2s ease-in-out 1s both; }
+.mdname.go .i-dot { animation: md-drop .9s ease-in 2.3s both; }
+@keyframes md-in { from { opacity: .15; color: #C9C4BC; font-weight: 400; } to { opacity: 1; color: var(--ink); font-weight: 500; } }
+@keyframes md-breathe { 0%, 50%, 100% { transform: scale(1); } 25%, 75% { transform: scale(1.04); } }
+@keyframes md-drop { 0% { transform: translateY(-1.4em); opacity: 0; } 15% { opacity: 1; } 50% { transform: translateY(0); } 68% { transform: translateY(-.3em); } 84% { transform: translateY(0); } 93% { transform: translateY(-.08em); } 100% { transform: translateY(0); opacity: 1; } }
