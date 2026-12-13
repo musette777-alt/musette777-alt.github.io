@@ -435,3 +435,4 @@ body.lightbox-open { overflow: hidden; }
 .page-head h1 { padding-bottom: .15em; }
 #intro::after { content: "|"; content: "|" / ""; margin-left: 2px; font-style: normal; animation: intro-blink 1s steps(1) infinite; } @keyframes intro-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { #intro::after { animation: none; } }
 #intro::after { animation: intro-ob 1s steps(1) infinite; } @keyframes intro-ob { 0% { color: var(--ink); } 50% { color: #E07A2E; } } @media (prefers-reduced-motion: reduce) { #intro::after { animation: none; } }
+#intro::after { content: none; } #intro .cur { display: inline-block; width: 0; position: relative; left: 1px; font-style: normal; animation: intro-ob 1s steps(1) infinite; } @media (prefers-reduced-motion: reduce) { #intro .cur { animation: none; } }
