@@ -439,3 +439,4 @@ body.lightbox-open { overflow: hidden; }
 #intro::after { content: none !important; display: none !important; }
 .site-footer .wrap { max-width: none; margin: 128px 8px 32px; padding: 12px 24px; border: .5px solid var(--ink); flex-wrap: nowrap; gap: 16px; } .site-footer ul { flex-wrap: nowrap; } .site-footer .copyright { white-space: nowrap; text-align: right; } @media (max-width: 600px) { .site-footer .wrap { margin: 96px 6px 24px; padding: 8px 12px; gap: 10px; } .site-footer ul { gap: 10px; } .site-footer svg { width: 16px; height: 16px; } .site-footer .copyright { font-size: 9.5px; letter-spacing: 0; } }
 .portfolio-note { display: none; }
+.page-head h1 { position: relative; display: inline-block; } .page-head h1::after { content: ""; position: absolute; right: 0; bottom: .02em; width: 75%; height: .5px; background: #999; }
