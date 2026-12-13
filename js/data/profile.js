@@ -27,6 +27,7 @@ window.PROFILE = {
   socials: [
     { name: "Instagram", url: "https://www.instagram.com/themartinsdeep" },
     { name: "X", url: "https://x.com/martinsdeep1" },
+     { name: "Facebook", url: "https://www.facebook.com/share/1PVcWu55pb/" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/martins-deep" }
   ],
 
