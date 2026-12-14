@@ -441,3 +441,9 @@ body.lightbox-open { overflow: hidden; }
 .portfolio-note { display: none; }
 .site-header .wrap { padding-top: 42px; padding-bottom: 22px; }
 .listen-disc span { background: #E07A2E; box-shadow: inset 0 0 0 12px #E07A2E, inset 0 0 0 14px var(--paper); } .listen-btn { border-color: #E07A2E; color: #E07A2E; } .listen-card:hover .listen-btn { background: #E07A2E; color: var(--paper); }
+/* ---------- Responsive fixes: small screens only (desktop unchanged) ---------- */
+@media (max-width: 1127px) { .site-header .wrap::before { right: 0; } }
+@media (max-width: 1024px) { html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } @supports (min-height: 100svh) { .welcome { min-height: 100svh; } } }
+@media (max-width: 640px) { .reading, .pub-split { grid-template-columns: minmax(0, 1fr); } .about .text, .reading-col, .pub-split > .section { min-width: 0; } .contact .email { font-size: min(28px, 7.2vw); overflow-wrap: anywhere; } }
+@media (max-width: 359px) { .site-footer .copyright { white-space: normal; } }
+@media (pointer: coarse) { #footer-links a, [aria-label^="Show item"] { position: relative; } #footer-links a::after, [aria-label^="Show item"]::after { content: ""; position: absolute; inset: -8px; } }
