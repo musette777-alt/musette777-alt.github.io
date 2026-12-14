@@ -440,3 +440,4 @@ body.lightbox-open { overflow: hidden; }
 .site-footer .wrap { max-width: none; margin: 128px 8px 32px; padding: 12px 24px; border: .5px solid var(--ink); flex-wrap: nowrap; gap: 16px; } .site-footer ul { flex-wrap: nowrap; } .site-footer .copyright { white-space: nowrap; text-align: right; } @media (max-width: 600px) { .site-footer .wrap { margin: 96px 6px 24px; padding: 8px 12px; gap: 10px; } .site-footer ul { gap: 10px; } .site-footer svg { width: 16px; height: 16px; } .site-footer .copyright { font-size: 9.5px; letter-spacing: 0; } }
 .portfolio-note { display: none; }
 .site-header .wrap { padding-top: 42px; padding-bottom: 22px; }
+.listen-disc span { background: #E07A2E; box-shadow: inset 0 0 0 12px #E07A2E, inset 0 0 0 14px var(--paper); } .listen-btn { border-color: #E07A2E; color: #E07A2E; } .listen-card:hover .listen-btn { background: #E07A2E; color: var(--paper); }
