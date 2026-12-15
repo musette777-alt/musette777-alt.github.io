@@ -16,6 +16,7 @@
    ========================================================================== */
 
 window.ARTWORK = [
+   { file: "fallen.jpeg", title: "Fallen", year: "", medium: "", description: "", alt: "Fallen, artwork by Martins Deep" },
    { file: "guitarboi.jpeg", title: "Guitar Boi", year: "", medium: "", description: "", alt: "Guitar Boi, artwork by Martins Deep" },
    { file: "longneck-artwork.jpeg", title: "Longneck", year: "", medium: "", description: "", alt: "" },
 { file: "dazzled-art.jpeg", title: "Dazzled", year: "", medium: "", description: "", alt: "" },
