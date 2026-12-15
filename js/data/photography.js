@@ -15,6 +15,7 @@
    ========================================================================== */
 
 window.PHOTOGRAPHY = [
+   { file: "tule the great.jpeg", title: "Tule the Great", year: "", place: "", description: "", alt: "Tule the Great, photograph by Martins Deep" },
     { file: "draped-1.jpg", title: "", year: "", place: "", description: "", alt: "Sepia photograph of a man in profile, head tipped back toward the light, a dark cloth draped over his shoulder" },
     { file: "draped-2.jpg", title: "", year: "", place: "", description: "", alt: "Warm sepia photograph of a man leaning back against a wall, face lifted into soft light, cloth falling over one shoulder" },
     { file: "looking-up.jpg", title: "", year: "", place: "", description: "", alt: "A man in a black beret and shearling-collared corduroy jacket leans his head back against a textured wall, eyes closed" },
