@@ -538,3 +538,4 @@ body.lightbox-open { overflow: hidden; }
 .pub-split > .section { margin-top: 24px; padding: 30px 32px 22px; background: linear-gradient(176deg, #FFFEFA, #F6F1E7); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(60,40,20,.10), 0 12px 20px -10px rgba(60,40,20,.26), 0 28px 36px -24px rgba(60,40,20,.22); }
 @media (max-width: 640px) { .pub-split > .section { padding: 22px 20px 16px; } }
 .welcome .sankofa { filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(1px 2px 1.5px rgba(60,40,20,.22)) drop-shadow(3px 8px 8px rgba(60,40,20,.18)); }
+section[aria-labelledby="h-readings"] > div:not(.section-head) { margin: 12px; background: #111; box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 0 0 12px #FFFEFA, 0 1px 2px 12px rgba(60,40,20,.10), 0 14px 22px 4px rgba(60,40,20,.24), 0 30px 40px -8px rgba(60,40,20,.20); }
