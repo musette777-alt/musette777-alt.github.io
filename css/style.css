@@ -551,3 +551,4 @@ section[aria-labelledby="h-readings"] > div:not(.section-head) { margin: 12px; b
 @font-face { font-family: "EB Garamond Deep"; src: url("../EBGaramondDeep-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 :root { --serif: "EB Garamond Deep", "EB Garamond", Georgia, "Times New Roman", serif; }
 body { font-feature-settings: "dlig" 1, "onum" 1; } .site-nav, .label, .listen-kicker, .listen-btn, .car-count, .copyright, .enter, .more, figcaption .d, #footer-links, .skip-link { font-feature-settings: normal; }
+.pub-split { grid-template-columns: minmax(0, 1fr); } .pub-split > section[data-forthcoming] { display: none; }
