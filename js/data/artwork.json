@@ -6,6 +6,13 @@
     "year": "2023"
   },
   {
+    "file": "images/art/Freedom.jpeg",
+    "title": "Flyboi",
+    "year": "2022",
+    "medium": "Digital Artwork",
+    "description": "My first digital painting, and I’m grateful to see it featured in New Ohio Review."
+  },
+  {
     "file": "images/art/guitarboi.jpeg",
     "title": "Guitar Boi",
     "alt": "Guitar Boi, artwork by Martins Deep"
@@ -14,13 +21,6 @@
     "file": "images/art/fallen.jpeg",
     "title": "Fallen",
     "alt": "Fallen, artwork by Martins Deep"
-  },
-  {
-    "file": "images/art/Freedom.jpeg",
-    "title": "Flyboi",
-    "year": "2022",
-    "medium": "Digital Artwork",
-    "description": "My first digital painting, and I’m grateful to see it featured in New Ohio Review."
   },
   {
     "file": "images/art/longneck-artwork.jpeg",
@@ -38,8 +38,10 @@
   },
   {
     "file": "images/art/nomad.jpg",
-    "title": "Nomad",
-    "alt": "Nomad, artwork by Martins Deep",
-    "year": "2022"
+    "title": "The Weight of Leaving",
+    "alt": "The Weight of Leaving, artwork by Martins Deep",
+    "year": "2022",
+    "medium": "Digital Painting, Autodesk Sketchbook ",
+    "description": "“no one leaves home unless\nhome is the mouth of a shark\nyou only run for the border\nwhen you see the whole city running as well” —Warsan Shire"
   }
 ]
