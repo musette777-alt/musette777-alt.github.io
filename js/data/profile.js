@@ -14,7 +14,6 @@ window.PROFILE = {
   portraits: [
     { file: "Portrait.JPG", alt: "Portrait of Martins Deep" },
     { file: "portrait-2.jpg", alt: "Martins Deep in a denim jacket and glasses, looking to the side in warm light" },
-    { file: "author-shot.jpeg", alt: "Martins Deep portrait in a dark background with eyeglasses on" }
   ],
 
   // Full biography for the About page. Each item in quotes is one paragraph.
