@@ -1,10 +1,10 @@
 [
   {
-    "file": "images/portrait/headshot2.jpeg",
+    "file": "images/portrait/headshot1.jpeg",
     "alt": "Portrait of Martins Deep"
   },
   {
-    "file": "images/portrait/headshot1.jpeg",
+    "file": "images/portrait/headshot2.jpeg",
     "alt": "Portrait of Martins Deep"
   },
   {
@@ -16,11 +16,11 @@
     "alt": "Portrait of Martins Deep"
   },
   {
-    "file": "images/portrait/Portrait.JPG",
-    "alt": "Portrait of Martins Deep"
-  },
-  {
     "file": "images/portrait/portrait-2.jpg",
     "alt": "Martins Deep in a denim jacket and glasses, looking to the side in warm light"
+  },
+  {
+    "file": "images/portrait/Portrait.JPG",
+    "alt": "Portrait of Martins Deep"
   }
 ]
