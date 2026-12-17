@@ -12,6 +12,10 @@ window.PROFILE = {
   // The files live in images/portrait/. No limit: add as many as you like,
   // in the order you want them shown.
   portraits: [
+     { file: "headshot1.jpeg", alt: "Portrait of Martins Deep" },
+{ file: "headshot2.jpeg", alt: "Portrait of Martins Deep" },
+{ file: "headshot3.jpeg", alt: "Portrait of Martins Deep" },
+{ file: "headshot4.jpeg", alt: "Portrait of Martins Deep" },
     { file: "Portrait.JPG", alt: "Portrait of Martins Deep" },
     { file: "portrait-2.jpg", alt: "Martins Deep in a denim jacket and glasses, looking to the side in warm light" },
   ],
