@@ -555,3 +555,15 @@ body { font-feature-settings: "dlig" 1, "onum" 1; } .site-nav, .label, .listen-k
 @media (max-width: 640px) { .about { gap: 24px; } .portrait-carousel .slide-frame { height: auto; aspect-ratio: 1 / 1; } .portrait-carousel .slide { padding-bottom: 28px; } }
 /* "Read it here": light-black words, orange line, fast orange shimmer */
 .fav-poem .more { color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(100deg, #3A3A3A 0 40%, #F2A65A 46%, #E07A2E 50%, #F2A65A 54%, #3A3A3A 60% 100%) 0 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; border-bottom: 1px solid #E07A2E; animation: read-shimmer 3.2s linear infinite; } .fav-poem .more:hover { opacity: 1; } @keyframes read-shimmer { 0% { background-position: 100% 0; } 18%, 100% { background-position: 0 0; } } @media (prefers-reduced-motion: reduce) { .fav-poem .more { animation: none; } }
+/* About photo: paper caught by a breeze (in and out), instead of side to side */
+body #portrait-carousel .slide:first-child .slide-frame { transform-origin: 50% 50%; animation: rail-wind 2.8s cubic-bezier(.37,0,.35,1) .35s both; }
+@keyframes rail-wind {
+  0% { transform: perspective(900px) rotateY(0) rotateX(0); filter: brightness(1); }
+  14% { transform: perspective(900px) rotateY(9deg) rotateX(1.5deg); filter: brightness(.95); }
+  32% { transform: perspective(900px) rotateY(-6deg) rotateX(-1deg); filter: brightness(1.04); }
+  50% { transform: perspective(900px) rotateY(3.5deg) rotateX(.6deg); filter: brightness(.98); }
+  68% { transform: perspective(900px) rotateY(-1.8deg); filter: brightness(1.01); }
+  84% { transform: perspective(900px) rotateY(.7deg); }
+  100% { transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { body #portrait-carousel .slide:first-child .slide-frame { animation: none; } }
