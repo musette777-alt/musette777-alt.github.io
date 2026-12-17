@@ -569,3 +569,5 @@ body #portrait-carousel .slide:first-child .slide-frame { transform-origin: 50% 
 @media (prefers-reduced-motion: reduce) { body #portrait-carousel .slide:first-child .slide-frame { animation: none; } }
 /* About photo frame: let it fit the whole photo (fixes cut-off on phones) */
 body #portrait-carousel .slide-frame { height: auto; aspect-ratio: auto; }
+/* Current page in the menu: black with the orange line, not teal */
+.site-nav a[aria-current="page"], .site-nav a[aria-current="page"]:hover { color: var(--ink); border-bottom-color: #E07A2E; }
