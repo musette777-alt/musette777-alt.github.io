@@ -1,13 +1,9 @@
 [
   {
-    "file": "images/off-the-page/waterwatcher.jpeg",
-    "title": "Water Watcher",
-    "alt": "A person rests one hand against a tree as he looks toward a lake."
-  },
-  {
     "file": "images/off-the-page/lonetree.jpeg",
     "title": "Lonetree",
-    "alt": "A lone tree standing in the middle of a body of water."
+    "alt": "A lone tree standing in the middle of a body of water.",
+    "date": "2026"
   },
   {
     "file": "images/off-the-page/kickball.jpg",
