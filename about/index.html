@@ -64,6 +64,8 @@
   <script src="../js/data/profile.js"></script>
   <script src="../js/site.js"></script>
     <script src="../js/sheets.js"></script>
+  <style>@media (min-width:768px){body .about .text{align-self:center}}body #portrait-carousel .hook.t{top:-22px}body #portrait-carousel .hook.b{top:auto;bottom:-22px}body:not(.sway-go) #portrait-carousel .slide:first-child .slide-frame{animation-play-state:paused}</style>
+<script>(function(){function go(){window.dispatchEvent(new Event("resize"));setTimeout(function(){window.dispatchEvent(new Event("resize"));setTimeout(function(){document.body.classList.add("sway-go");},60);},180);var f=document.querySelector("#portrait-carousel .slide:first-child .slide-frame");if(f)f.addEventListener("animationend",function(){window.dispatchEvent(new Event("resize"));});}if(document.readyState==="complete")go();else window.addEventListener("load",go);})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap">
 <style>body #portrait-carousel .piece-open img{padding:14px 14px 50px}.pen{position:absolute;z-index:3;right:calc(16px + 30px);top:calc(var(--ib,0px) - 44px);font-family:"Homemade Apple",cursive;font-size:13px;line-height:1;color:#1d2540;opacity:.86;transform:rotate(-2.5deg);transform-origin:100% 50%;pointer-events:none;white-space:nowrap;text-shadow:0 0 .4px rgba(29,37,64,.6);filter:url(#pen-ink)}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pen-ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter></svg>
