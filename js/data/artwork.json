@@ -20,7 +20,9 @@
   {
     "file": "images/art/fallen.jpeg",
     "title": "Falling ",
-    "alt": "Falling, artwork by Martins Deep"
+    "alt": "Falling, artwork by Martins Deep",
+    "year": "2023",
+    "medium": "Digital painting, Autodesk Sketchbook "
   },
   {
     "file": "images/art/longneck-artwork.jpeg",
@@ -40,7 +42,8 @@
     "file": "images/art/mask.jpg",
     "title": "Mask",
     "alt": "Mask, artwork by Martins Deep",
-    "year": "2023"
+    "year": "2023",
+    "medium": "Digital painting, Autodesk Sketchbook "
   },
   {
     "file": "images/art/nomad.jpg",
