@@ -90,7 +90,7 @@ var ICONS = {
       '<h3>' + esc(p.title) + '</h3>' +
       (p.poet || p.source ? '<p class="by">' + [p.poet ? '<span style="font-style:normal">' + esc(p.poet) + '</span>' : '', p.source ? '<em>' + esc(p.source) + '</em>' : ''].filter(Boolean).join(" · ") + '</p>' : '') +
       (p.note ? '<p class="why">' + esc(p.note) + '</p>' : '') +
-      (p.url ? '<a class="more" href="' + esc(p.url) + '" target="_blank" rel="noopener">Read the poem</a>' : '') +
+      (p.url ? '<a class="more" href="' + esc(p.url) + '" target="_blank" rel="noopener">Read it here</a>' : '') +
     '</article>'; }).join("");
   }
 
