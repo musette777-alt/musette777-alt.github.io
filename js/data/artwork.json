@@ -1,58 +1,45 @@
 [
   {
-    "file": "images/art/fallen.jpeg",
-    "title": "Fallen",
-    "year": "",
-    "medium": "",
-    "description": "",
-    "alt": "Fallen, artwork by Martins Deep"
+    "file": "images/art/birdwatcher.jpg",
+    "title": "Bird Watcher",
+    "alt": "Bird Watcher, artwork by Martins Deep",
+    "year": "2023"
   },
   {
     "file": "images/art/guitarboi.jpeg",
     "title": "Guitar Boi",
-    "year": "",
-    "medium": "",
-    "description": "",
     "alt": "Guitar Boi, artwork by Martins Deep"
   },
   {
+    "file": "images/art/fallen.jpeg",
+    "title": "Fallen",
+    "alt": "Fallen, artwork by Martins Deep"
+  },
+  {
+    "file": "images/art/Freedom.jpeg",
+    "title": "Flyboi",
+    "year": "2022",
+    "medium": "Digital Artwork",
+    "description": "My first digital painting, and I’m grateful to see it featured in New Ohio Review."
+  },
+  {
     "file": "images/art/longneck-artwork.jpeg",
-    "title": "Longneck",
-    "year": "",
-    "medium": "",
-    "description": "",
-    "alt": ""
+    "title": "Longneck"
   },
   {
     "file": "images/art/dazzled-art.jpeg",
-    "title": "Dazzled",
-    "year": "",
-    "medium": "",
-    "description": "",
-    "alt": ""
-  },
-  {
-    "file": "images/art/birdwatcher.jpg",
-    "title": "Bird Watcher",
-    "year": "2023",
-    "medium": "",
-    "description": "",
-    "alt": "Bird Watcher, artwork by Martins Deep"
+    "title": "Dazzled"
   },
   {
     "file": "images/art/mask.jpg",
     "title": "Mask",
-    "year": "2023",
-    "medium": "",
-    "description": "",
-    "alt": "Mask, artwork by Martins Deep"
+    "alt": "Mask, artwork by Martins Deep",
+    "year": "2023"
   },
   {
     "file": "images/art/nomad.jpg",
     "title": "Nomad",
-    "year": "2022",
-    "medium": "",
-    "description": "",
-    "alt": "Nomad, artwork by Martins Deep"
+    "alt": "Nomad, artwork by Martins Deep",
+    "year": "2022"
   }
 ]
