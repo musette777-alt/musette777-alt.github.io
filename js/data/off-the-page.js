@@ -1,5 +1,30 @@
 /* ==========================================================================
    OFF THE PAGE
+   The list now lives in js/data/off-the-page.json and is edited in Pages CMS
+   (app.pagescms.org). This file reads it before the page is drawn.
+   If it can't be read, the list below is used instead.
+   ========================================================================== */
+(function () {
+  try {
+    var src = (document.currentScript && document.currentScript.src) || "";
+    var x = new XMLHttpRequest();
+    x.open("GET", new URL("off-the-page.json", src || location.href).href + "?t=" + Date.now(), false);
+    x.send();
+    if (x.status >= 200 && x.status < 300) {
+      var list = JSON.parse(x.responseText);
+      if (Array.isArray(list)) {
+        window.OFF_THE_PAGE = list.filter(Boolean).map(function (o) {
+          var f = String(o.file || "");
+          try { f = decodeURIComponent(f.split("/").pop()); } catch (e) { f = f.split("/").pop(); }
+          return Object.assign({}, o, { file: f });
+        });
+        return;
+      }
+    }
+  } catch (e) {}
+  /* ---- fallback: the old list ---- */
+/* ==========================================================================
+   OFF THE PAGE
    Everyday moments: classes, readings, friends, places.
    1. Put the photo in the folder  images/off-the-page/
    2. Add a line below with exactly the same file name.
@@ -21,3 +46,5 @@ window.OFF_THE_PAGE = [
   { file: "reading-at-novel.jpg", title: "", date: "", description: "", alt: "Martins Deep reading into a microphone in front of the novel. bookstore sign, with shelves and plants behind him" },
   
 ];
+
+})();

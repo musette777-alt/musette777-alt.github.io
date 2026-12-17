@@ -1,5 +1,30 @@
 /* ==========================================================================
    VISUAL ART
+   The list now lives in js/data/artwork.json and is edited in Pages CMS
+   (app.pagescms.org). This file reads it before the page is drawn.
+   If it can't be read, the list below is used instead.
+   ========================================================================== */
+(function () {
+  try {
+    var src = (document.currentScript && document.currentScript.src) || "";
+    var x = new XMLHttpRequest();
+    x.open("GET", new URL("artwork.json", src || location.href).href + "?t=" + Date.now(), false);
+    x.send();
+    if (x.status >= 200 && x.status < 300) {
+      var list = JSON.parse(x.responseText);
+      if (Array.isArray(list)) {
+        window.ARTWORK = list.filter(Boolean).map(function (o) {
+          var f = String(o.file || "");
+          try { f = decodeURIComponent(f.split("/").pop()); } catch (e) { f = f.split("/").pop(); }
+          return Object.assign({}, o, { file: f });
+        });
+        return;
+      }
+    }
+  } catch (e) {}
+  /* ---- fallback: the old list ---- */
+/* ==========================================================================
+   VISUAL ART
    1. Put the image in the folder  images/art/
    2. Add an entry below with the same file name.
    There is no limit: add as many as you like.
@@ -24,3 +49,5 @@ window.ARTWORK = [
   { file: "mask.jpg", title: "Mask", year: "2023", medium: "", description: "", alt: "Mask, artwork by Martins Deep" },
   { file: "nomad.jpg", title: "Nomad", year: "2022", medium: "", description: "", alt: "Nomad, artwork by Martins Deep" },
 ];
+
+})();

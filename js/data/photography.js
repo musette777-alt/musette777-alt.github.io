@@ -1,5 +1,30 @@
 /* ==========================================================================
    PHOTOGRAPHY
+   The list now lives in js/data/photography.json and is edited in Pages CMS
+   (app.pagescms.org). This file reads it before the page is drawn.
+   If it can't be read, the list below is used instead.
+   ========================================================================== */
+(function () {
+  try {
+    var src = (document.currentScript && document.currentScript.src) || "";
+    var x = new XMLHttpRequest();
+    x.open("GET", new URL("photography.json", src || location.href).href + "?t=" + Date.now(), false);
+    x.send();
+    if (x.status >= 200 && x.status < 300) {
+      var list = JSON.parse(x.responseText);
+      if (Array.isArray(list)) {
+        window.PHOTOGRAPHY = list.filter(Boolean).map(function (o) {
+          var f = String(o.file || "");
+          try { f = decodeURIComponent(f.split("/").pop()); } catch (e) { f = f.split("/").pop(); }
+          return Object.assign({}, o, { file: f });
+        });
+        return;
+      }
+    }
+  } catch (e) {}
+  /* ---- fallback: the old list ---- */
+/* ==========================================================================
+   PHOTOGRAPHY
    1. Put the photograph in the folder  images/photography/
    2. Add a line below with exactly the same file name (capitals included).
    There is no limit: add as many as you like.
@@ -29,3 +54,5 @@ window.PHOTOGRAPHY = [
   { file: "carried.jpg", title: "", year: "", place: "", description: "", alt: "Black-and-white photograph of a smiling boy carrying a younger boy on his back in tall grass, a telecom mast and cloudy sky behind them" },
   { file: "the-wire.jpg", title: "", year: "", place: "", description: "", alt: "Black-and-white photograph of a boy holding a bent wire fence, looking upward through it" },
 ];
+
+})();
