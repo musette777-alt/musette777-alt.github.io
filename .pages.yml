@@ -1,0 +1,61 @@
+media:
+  - name: art
+    input: images/art
+    output: images/art
+  - name: photography
+    input: images/photography
+    output: images/photography
+  - name: offpage
+    input: images/off-the-page
+    output: images/off-the-page
+  - name: portrait
+    input: images/portrait
+    output: images/portrait
+
+content:
+  - name: artwork
+    label: Visual Art
+    type: file
+    path: js/data/artwork.json
+    list: true
+    fields:
+      - { name: file, label: Picture, type: image, options: { media: art } }
+      - { name: title, label: Title, type: string }
+      - { name: alt, label: "Description for screen readers", type: string }
+      - { name: year, label: "Year (the Captions sheet wins if filled)", type: string }
+      - { name: medium, label: "Medium (the Captions sheet wins if filled)", type: string }
+      - { name: description, label: "Writing (the Captions sheet wins if filled)", type: text }
+
+  - name: photography
+    label: Photography
+    type: file
+    path: js/data/photography.json
+    list: true
+    fields:
+      - { name: file, label: Picture, type: image, options: { media: photography } }
+      - { name: title, label: Title, type: string }
+      - { name: alt, label: "Description for screen readers", type: string }
+      - { name: year, label: "Year (the Captions sheet wins if filled)", type: string }
+      - { name: place, label: "Place (the Captions sheet wins if filled)", type: string }
+      - { name: description, label: "Writing (the Captions sheet wins if filled)", type: text }
+
+  - name: offpage
+    label: Off the Page
+    type: file
+    path: js/data/off-the-page.json
+    list: true
+    fields:
+      - { name: file, label: Picture, type: image, options: { media: offpage } }
+      - { name: title, label: Title, type: string }
+      - { name: alt, label: "Description for screen readers", type: string }
+      - { name: date, label: "Date (the Captions sheet wins if filled)", type: string }
+      - { name: description, label: "Writing (the Captions sheet wins if filled)", type: text }
+
+  - name: portraits
+    label: Portraits (About page)
+    type: file
+    path: js/data/portraits.json
+    list: true
+    fields:
+      - { name: file, label: Picture, type: image, options: { media: portrait } }
+      - { name: alt, label: "Description for screen readers", type: string }
