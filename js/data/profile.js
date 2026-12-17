@@ -43,3 +43,5 @@ window.PROFILE = {
   ],
   cv: ""
 };
+/* Portraits now live in js/data/portraits.json, edited in Pages CMS. */
+(function(){if(!window.PROFILE||!/\/about(\/|$)/.test(location.pathname))return;try{var x=new XMLHttpRequest();x.open("GET",new URL("portraits.json",document.currentScript.src).href+"?t="+Date.now(),false);x.send();if(x.status>=200&&x.status<300){var l=JSON.parse(x.responseText);if(Array.isArray(l)&&l.length)PROFILE.portraits=l.filter(Boolean).map(function(o){var f=String(o.file||"").split("/").pop();try{f=decodeURIComponent(f)}catch(e){}return Object.assign({},o,{file:f})});}}catch(e){}})();
