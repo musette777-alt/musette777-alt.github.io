@@ -552,3 +552,4 @@ section[aria-labelledby="h-readings"] > div:not(.section-head) { margin: 12px; b
 :root { --serif: "EB Garamond Deep", "EB Garamond", Georgia, "Times New Roman", serif; }
 body { font-feature-settings: "dlig" 1, "onum" 1; } .site-nav, .label, .listen-kicker, .listen-btn, .car-count, .copyright, .enter, .more, figcaption .d, #footer-links, .skip-link { font-feature-settings: normal; }
 .pub-split { grid-template-columns: minmax(0, 1fr); } .pub-split > section[data-forthcoming] { display: none; }
+@media (max-width: 640px) { .about { gap: 24px; } .portrait-carousel .slide-frame { height: auto; aspect-ratio: 1 / 1; } .portrait-carousel .slide { padding-bottom: 28px; } }
