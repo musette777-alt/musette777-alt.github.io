@@ -64,6 +64,10 @@
   <script src="../js/data/profile.js"></script>
   <script src="../js/site.js"></script>
     <script src="../js/sheets.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap">
+<style>body #portrait-carousel .piece-open img{padding:14px 14px 50px}.pen{position:absolute;z-index:3;right:calc(16px + 30px);top:calc(var(--ib,0px) - 44px);font-family:"Homemade Apple",cursive;font-size:13px;line-height:1;color:#1d2540;opacity:.86;transform:rotate(-2.5deg);transform-origin:100% 50%;pointer-events:none;white-space:nowrap;text-shadow:0 0 .4px rgba(29,37,64,.6);filter:url(#pen-ink)}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pen-ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter></svg>
+<script>(function(){var c=document.getElementById("portrait-carousel");if(!c)return;[].forEach.call(c.querySelectorAll(".slide-frame"),function(f){if(f.querySelector(".pen"))return;var s=document.createElement("span");s.className="pen";s.textContent="December 2026";f.appendChild(s);});})();</script>
   <style>.about .portrait-carousel{animation:none!important;transform:none!important;position:relative;z-index:2}.about .portrait-carousel::before,.about .portrait-carousel::after{display:none!important}.about{position:relative}.carousel .track:focus,.carousel .track:focus-visible{outline:none}
 #portrait-carousel .slide{padding:30px 0 40px}#portrait-carousel .slide-frame{position:relative;height:auto;aspect-ratio:auto}#portrait-carousel .piece-open{height:auto}#portrait-carousel .piece-open img{width:calc(100% - 32px);max-width:calc(100% - 32px);height:auto;aspect-ratio:4/5;object-fit:contain;object-position:50% 42%;max-height:none;box-sizing:border-box;padding:14px;background:#FFFEFA}
 .rail{position:absolute;z-index:1;height:3px;border-radius:2px;pointer-events:none;background:linear-gradient(#6a6a6a,#111 55%,#2a2a2a);box-shadow:0 3px 3px -1px rgba(60,40,20,.22)}
