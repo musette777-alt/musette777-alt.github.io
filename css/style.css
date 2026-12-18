@@ -808,3 +808,8 @@ body .welcome .enter:is(:hover, :focus-visible, :active), body .welcome .enter.m
   body .tiles .tile { width: auto !important; min-width: 0; justify-content: center; text-align: center; margin: 0 !important; }
 }
 body .tiles .tile:is(:hover, :focus-visible, :active), body .tiles .tile:is(:hover, :focus-visible, :active) .name { color: #D06A22 !important; text-shadow: 0 0 5px rgba(240,140,60,.85), 0 0 12px rgba(224,122,46,.55), 0 0 22px rgba(224,122,46,.3); }
+/* Laptop: line Visual Art and Off the Page up with "Poems I can't put down" */
+@media (min-width: 641px) {
+  body .tiles { grid-template-columns: 1fr 1fr !important; column-gap: 48px !important; max-width: none !important; }
+  body .tiles .tile { justify-self: start; width: min(100%, 320px) !important; }
+}
