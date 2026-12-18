@@ -791,3 +791,14 @@ body #footer-links a:is(:hover, :focus-visible, :active) svg, body #footer-links
 body .latest-strip .lt-sep { display: inline-block; position: relative; top: -7px; width: 9px; height: 9px; font-size: 0; color: transparent; vertical-align: middle; transform: rotate(45deg); border-radius: 1.5px;
   background: linear-gradient(135deg, #FFC48A 0%, #F2A65A 28%, #E07A2E 58%, #A9500F 100%);
   box-shadow: inset 1px 1px 0 rgba(255,255,255,.75), inset -1px -1px 0 rgba(110,45,5,.45), 1px 1.5px 1.5px rgba(60,40,20,.35), 2px 3px 5px -1px rgba(60,40,20,.28); }
+/* Clean glass: no static streaks or haze over photos and art; only the passing light sweep remains */
+body .gcase, body .glass-case { background: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(120,165,152,.45), 0 2px 3px rgba(60,40,20,.10), 0 26px 44px -22px rgba(60,40,20,.38) !important; }
+body .slide-frame:hover .gcase, body .slide-frame:active .gcase, body #portrait-carousel:hover .glass-case, body #portrait-carousel:active .glass-case {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 1.5px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(224,122,46,.28), 0 0 22px rgba(224,122,46,.22), 0 26px 44px -22px rgba(60,40,20,.38) !important; }
+
+/* Welcome page: only the word WELCOME glows bright orange when clicked */
+body .welcome .enter.md-go { color: #FF8A2B !important;
+  text-shadow: 0 0 4px rgba(255,160,80,1), 0 0 10px rgba(255,138,43,.9), 0 0 20px rgba(255,138,43,.6), 0 0 32px rgba(224,122,46,.35) !important;
+  transition: color .12s, text-shadow .12s; }
+body .welcome .enter:is(:hover, :focus-visible, :active), body .welcome .enter.md-go { box-shadow: inset 0 1.5px 0 #fff, inset 1.5px 0 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(120,165,152,.6), inset -1px 0 0 rgba(120,165,152,.4), inset 0 -10px 16px -12px rgba(120,165,152,.5), 0 1px 1px rgba(60,40,20,.10), 0 14px 26px -14px rgba(60,40,20,.36) !important; }
