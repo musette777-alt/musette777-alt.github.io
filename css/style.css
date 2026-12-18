@@ -698,3 +698,15 @@ box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 2px 0 rgba(255,255,255,
 .gcase.sweep .sw{animation:case-sweep 1.4s cubic-bezier(.4,0,.2,1) both}
 @keyframes case-sweep{0%{opacity:0;background-position:140% 0}12%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:-40% 0}}
 @media (prefers-reduced-motion:reduce){.gcase.sweep .sw{animation:none}}
+/* Readings video in glass casing */
+section[aria-labelledby="h-readings"] > div:not(.section-head){z-index:0;box-shadow:none!important;background:transparent!important;margin:22px 16px 10px}
+section[aria-labelledby="h-readings"] > div:not(.section-head) iframe{border-radius:14px;clip-path:inset(0 round 14px);background:#111}
+section[aria-labelledby="h-readings"] > div:not(.section-head)::before{content:"";position:absolute;inset:-16px -16px -16px -16px;z-index:-1;border-radius:28px;transition:box-shadow .35s ease;
+background:linear-gradient(118deg,transparent 8%,rgba(255,255,255,.5) 14%,rgba(255,255,255,.12) 21%,transparent 27%),linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.30) 55%,rgba(206,230,223,.42));
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 2px 0 rgba(255,255,255,.95),inset 10px 0 16px -10px rgba(255,255,255,.85),inset -10px 0 16px -10px rgba(120,165,152,.35),inset 0 -12px 18px -12px rgba(120,165,152,.45),0 2px 3px rgba(60,40,20,.10),0 26px 44px -22px rgba(60,40,20,.38)}
+section[aria-labelledby="h-readings"] > div:not(.section-head):hover::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 2px 0 rgba(255,255,255,.95),inset 10px 0 16px -10px rgba(255,255,255,.85),inset 0 -12px 18px -12px rgba(120,165,152,.45),0 0 0 1px rgba(224,122,46,.28),0 0 22px rgba(224,122,46,.22),0 26px 44px -22px rgba(60,40,20,.38)}
+section[aria-labelledby="h-readings"] > div:not(.section-head)::after{content:"";position:absolute;inset:-16px;border-radius:28px;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.42) 46%,rgba(255,250,240,.14) 51%,transparent 60%) no-repeat;background-size:260% 100%;background-position:140% 0;animation:case-sweep 1.4s cubic-bezier(.4,0,.2,1) .8s both}
+@media (prefers-reduced-motion:reduce){section[aria-labelledby="h-readings"] > div:not(.section-head)::after{animation:none}}
+
+/* About: first photo no longer sways */
+body #portrait-carousel .slide .slide-frame{animation:none!important;transform:none!important}
