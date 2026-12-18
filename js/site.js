@@ -327,6 +327,10 @@ document.querySelectorAll(".mark").forEach(function (m) { if (m.children.length)
     var el = document.createElement("div"); el.className = "md-ant"; el.innerHTML = svg; box.appendChild(el);
     return { el: el, x: rnd(40, W * .45) + i * W * .45, y: rnd(16, H - 16), a: rnd(0, 6.28), v: 0, target: rnd(22, 40), turn: 0, wob: rnd(0, 6.28), pause: rnd(.2, 1.2), next: rnd(.4, 1.5), greet: 0 };
   });
+  /* a finger or cursor near an ant makes it scurry away */
+  var P = { x: -999, y: -999, t: 0 };
+  function poke(e) { var r = h.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; if (!pt) return; P.x = pt.clientX - r.left; P.y = pt.clientY - r.top; P.t = performance.now(); }
+  h.addEventListener("pointermove", poke, { passive: true }); h.addEventListener("pointerdown", poke, { passive: true }); h.addEventListener("touchstart", poke, { passive: true }); h.addEventListener("touchmove", poke, { passive: true });
   var last = performance.now(), T = 0;
   function step(now) {
     var dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
@@ -334,9 +338,18 @@ document.querySelectorAll(".mark").forEach(function (m) { if (m.children.length)
     ants.forEach(function (t, i) {
       var o = ants[1 - i];
       if (t.greet > 0) t.greet -= dt;
+      var px = t.x - P.x, py = t.y - P.y, pd = Math.hypot(px, py);
+      if (now - P.t < 160 && pd < 70) { var away = Math.atan2(px, -py); if (!(t.panic > 0)) t.a = away + rnd(-.5, .5); t.panic = rnd(.7, 1.3); t.pause = 0; t.greet = 3; t.target = rnd(120, 165); t.flee = away; }
+
       var dx = o.x - t.x, dy = o.y - t.y, d = Math.hypot(dx, dy);
       if (d < 26 && t.greet <= 0 && o.greet <= 0 && t.pause <= 0) { t.greet = o.greet = 6; t.pause = o.pause = rnd(.8, 1.6); t.a = Math.atan2(dx, -dy); o.a = t.a + Math.PI; }
-      if (t.pause > 0) {
+      if (t.panic > 0) {
+        t.panic -= dt; t.next = rnd(.3, .8);
+        if (t.x < 22 || t.x > W - 22) { t.flee = -t.flee; t.x = Math.max(23, Math.min(W - 23, t.x)); } if (t.y < 14 || t.y > H - 14) { t.flee = Math.PI - t.flee; t.y = Math.max(15, Math.min(H - 15, t.y)); }
+        var fd = ((t.flee - t.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI; t.a += fd * Math.min(1, dt * 4) + rnd(-7, 7) * dt;
+        t.v += (t.target - t.v) * Math.min(1, dt * 14);
+        if (t.panic <= 0) { t.target = rnd(14, 26); t.pause = Math.random() < .6 ? rnd(.4, 1.2) : 0; t.turn = rnd(-2, 2); }
+      } else if (t.pause > 0) {
         t.pause -= dt; t.v *= Math.pow(.02, dt);
         if (t.pause <= 0) { t.target = rnd(18, 48); t.turn = rnd(-2.5, 2.5); }
       } else {
