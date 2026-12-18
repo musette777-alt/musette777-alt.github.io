@@ -444,3 +444,8 @@ document.addEventListener("click", function (e) { var b = e.target.closest && e.
   if (document.querySelector(".tiles")) { var h = document.querySelector(".site-header"); if (h && !h.querySelector(".md-hsweep")) { var s = document.createElement("span"); s.className = "md-hsweep"; s.setAttribute("aria-hidden", "true"); h.appendChild(s); setTimeout(function () { s.remove(); }, 1400); } }
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("#footer-links a"); if (!a) return; a.classList.add("md-tap"); setTimeout(function () { a.classList.remove("md-tap"); }, 900); }, true);
 })();
+/* Count clicks on "Listen on Spotify" in GoatCounter (shows up as "spotify-playlist-click") */
+document.addEventListener("click", function (e) {
+  var c = e.target.closest && e.target.closest(".listen-card"); if (!c) return;
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "spotify-playlist-click", title: "Listen on Spotify", event: true }); } catch (err) {}
+}, true);
