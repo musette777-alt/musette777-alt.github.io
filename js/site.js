@@ -449,3 +449,35 @@ document.addEventListener("click", function (e) {
   var c = e.target.closest && e.target.closest(".listen-card"); if (!c) return;
   try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "spotify-playlist-click", title: "Listen on Spotify", event: true }); } catch (err) {}
 }, true);
+/* Sunset glass: follows the real sunset for the time of year on each visitor's own clock.
+   Golden hour (1 hour before sunset) the glass warms; it stays warm through the night and cools in the hour after sunrise. */
+(function () {
+  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var LAT = /^Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Maseru|Mbabane)/.test(tz) ? -26
+    : /^Africa\//.test(tz) ? 8
+    : /^Australia\//.test(tz) ? -32 : /^Pacific\/(Auckland|Chatham)/.test(tz) ? -40
+    : /^America\/(Sao_Paulo|Argentina|Buenos_Aires|Santiago|Montevideo|Asuncion)/.test(tz) ? -28
+    : /^America\/(Bogota|Caracas|Lima|Guayaquil|Panama|Costa_Rica|Managua|Tegucigalpa|El_Salvador|Guatemala|Belize)/.test(tz) ? 8
+    : /^Asia\/(Kolkata|Calcutta|Colombo|Dhaka|Bangkok|Ho_Chi_Minh|Saigon|Manila|Jakarta|Kuala_Lumpur|Singapore)/.test(tz) ? 14
+    : /^America\/(Anchorage|Juneau)|^Europe\/(Oslo|Stockholm|Helsinki|Reykjavik)|^Atlantic\/Reykjavik/.test(tz) ? 60
+    : /^Europe\//.test(tz) ? 50 : 35;
+  function sun(now) {
+    var y = now.getFullYear(), start = new Date(y, 0, 1), N = Math.floor((now - start) / 864e5) + 1;
+    var dec = -23.44 * Math.cos(2 * Math.PI / 365 * (N + 10)) * Math.PI / 180, lat = LAT * Math.PI / 180;
+    var c = -Math.tan(lat) * Math.tan(dec); c = Math.max(-1, Math.min(1, c));
+    var half = Math.acos(c) * 180 / Math.PI / 15;
+    var jan = new Date(y, 0, 1).getTimezoneOffset(), jul = new Date(y, 6, 1).getTimezoneOffset();
+    var dst = (Math.max(jan, jul) - now.getTimezoneOffset()) / 60;
+    var lon = /^Africa\/(Lagos|Porto-Novo|Douala|Libreville|Malabo|Niamey)/.test(tz) ? .75 : 0;
+    return { rise: 12 - half + dst + lon, set: 12 + half + dst + lon };
+  }
+  function level() {
+    var n = new Date(), h = n.getHours() + n.getMinutes() / 60, s = sun(n);
+    if (h >= s.set - 1 && h < s.set) return h - (s.set - 1);
+    if (h >= s.set || h < s.rise) return 1;
+    if (h >= s.rise && h < s.rise + 1) return 1 - (h - s.rise);
+    return 0;
+  }
+  function apply() { var d = level(), r = document.documentElement; r.style.setProperty("--d", d.toFixed(3)); r.classList.toggle("md-dusk", d > 0); }
+  apply(); setInterval(apply, 60000);
+})();
