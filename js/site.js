@@ -426,3 +426,8 @@ document.addEventListener("click", function (e) {
 
 /* Arrow buttons glow orange whenever touched */
 document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".car-btn"); if (!b || b.disabled) return; b.classList.remove("md-tap"); void b.offsetWidth; b.classList.add("md-tap"); }, true);
+/* Home: one quick shimmer across the header on arrival; footer icons glow when touched */
+(function () {
+  if (document.querySelector(".tiles")) { var h = document.querySelector(".site-header"); if (h && !h.querySelector(".md-hsweep")) { var s = document.createElement("span"); s.className = "md-hsweep"; s.setAttribute("aria-hidden", "true"); h.appendChild(s); setTimeout(function () { s.remove(); }, 1400); } }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("#footer-links a"); if (!a) return; a.classList.add("md-tap"); setTimeout(function () { a.classList.remove("md-tap"); }, 900); }, true);
+})();
