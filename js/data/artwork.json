@@ -1,17 +1,17 @@
 [
   {
-    "file": "images/art/birdwatcher.jpg",
-    "title": "Bird Watcher",
-    "alt": "Bird Watcher, artwork by Martins Deep",
-    "year": "2023",
-    "medium": "Digital painting, Autodesk Sketchbook "
-  },
-  {
     "file": "images/art/Freedom.jpeg",
     "title": "Flyboi",
     "year": "2022",
     "medium": "Digital Painting, Autodesk Sketchbook ",
     "description": "My first digital painting. I’m grateful to see it featured in New Ohio Review."
+  },
+  {
+    "file": "images/art/birdwatcher.jpg",
+    "title": "Bird Watcher",
+    "alt": "Bird Watcher, artwork by Martins Deep",
+    "year": "2023",
+    "medium": "Digital painting, Autodesk Sketchbook "
   },
   {
     "file": "images/art/guitarboi.jpeg",
