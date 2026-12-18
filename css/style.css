@@ -712,3 +712,7 @@ section[aria-labelledby="h-readings"] > div:not(.section-head)::after{content:""
 body #portrait-carousel .slide .slide-frame{animation:none!important;transform:none!important}
 /* Phone: email on its own line under "Write to me at:" */
 @media (max-width:640px){body .write-to a{display:block;margin-top:.3em}}
+/* Home key: house only (no M.D. flash), orange door glows once when tapped */
+body .site-header .mark{font-size:0!important;color:transparent;text-shadow:none!important;min-width:32px;min-height:32px;display:inline-flex;align-items:center}
+.site-header .mark.md-door svg rect{animation:md-door .9s ease-out both}
+@keyframes md-door{0%{fill:#E07A2E;filter:none}35%{fill:#FF8A2B;filter:drop-shadow(0 0 2px #FFB060) drop-shadow(0 0 5px rgba(255,138,43,.95)) drop-shadow(0 0 10px rgba(255,138,43,.6))}100%{fill:#E07A2E;filter:none}}
