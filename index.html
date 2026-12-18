@@ -52,4 +52,5 @@
   </main>
 <script>(function () { var box = document.querySelector(".welcome .label"), nm = document.querySelector(".welcome .mdname"); if (!box || !nm || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; nm.classList.add("wait"); var txt = box.textContent; box.style.minHeight = box.offsetHeight + "px"; box.setAttribute("aria-label", txt); box.textContent = ""; var i = 0; (function tick() { box.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, 55); else setTimeout(function () { nm.classList.remove("wait"); nm.classList.add("go"); }, 250); })(); })();</script></body>
 </html>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".welcome .enter");if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();a.classList.add("md-go");var go=a.href;setTimeout(function(){location.href=go},520)},true);</script>
 <script data-goatcounter="https://themartinsdeep.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
