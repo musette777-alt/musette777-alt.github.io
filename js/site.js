@@ -384,3 +384,10 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
     setTimeout(pos,600);setTimeout(pos,1800);setTimeout(function(){sweep(0)},700);
   }
 })();
+/* Home key: orange door glows once when tapped, then goes home */
+document.addEventListener("click", function (e) {
+  var m = e.target.closest && e.target.closest(".site-header .mark"); if (!m) return;
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); m.classList.remove("md-door"); void m.offsetWidth; m.classList.add("md-door");
+  var go = m.href; setTimeout(function () { location.href = go; }, 480);
+}, true);
