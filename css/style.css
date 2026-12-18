@@ -710,3 +710,5 @@ section[aria-labelledby="h-readings"] > div:not(.section-head)::after{content:""
 
 /* About: first photo no longer sways */
 body #portrait-carousel .slide .slide-frame{animation:none!important;transform:none!important}
+/* Phone: email on its own line under "Write to me at:" */
+@media (max-width:640px){body .write-to a{display:block;margin-top:.3em}}
