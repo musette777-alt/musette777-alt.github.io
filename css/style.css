@@ -716,3 +716,39 @@ body #portrait-carousel .slide .slide-frame{animation:none!important;transform:n
 body .site-header .mark{font-size:0!important;color:transparent;text-shadow:none!important;min-width:32px;min-height:32px;display:inline-flex;align-items:center}
 .site-header .mark.md-door svg rect{animation:md-door .9s ease-out both}
 @keyframes md-door{0%{fill:#E07A2E;filter:none}35%{fill:#FF8A2B;filter:drop-shadow(0 0 2px #FFB060) drop-shadow(0 0 5px rgba(255,138,43,.95)) drop-shadow(0 0 10px rgba(255,138,43,.6))}100%{fill:#E07A2E;filter:none}}
+/* Phone: home section buttons in an even 2 x 2 grid, only the text glows orange once when tapped */
+@media (max-width:640px){
+  body .tiles{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+  body .tiles .tile{width:auto!important;min-width:0;justify-content:center;text-align:center;margin:0!important}
+}
+body .tiles .tile:is(:hover,:focus-visible,:active){box-shadow:inset 0 1.5px 0 #fff,inset 1.5px 0 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(120,165,152,.55),inset -1px 0 0 rgba(120,165,152,.4),0 1px 1px rgba(60,40,20,.10),0 14px 24px -14px rgba(60,40,20,.32)!important}
+body .tiles .tile.md-tap .name{animation:md-tile-tap .9s ease-out both}
+@keyframes md-tile-tap{35%{color:#D06A22;text-shadow:0 0 5px rgba(240,140,60,.85),0 0 12px rgba(224,122,46,.55),0 0 22px rgba(224,122,46,.3)}}
+
+/* On my desk: soft shimmer of light across the book cover when it appears */
+#reading-books .cover::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 46%,rgba(255,250,240,.16) 52%,transparent 62%) no-repeat;background-size:280% 100%;background-position:150% 0}
+#reading-books .cover.md-shine::after{animation:md-book-shine 1.5s cubic-bezier(.4,0,.2,1) .25s both}
+@keyframes md-book-shine{0%{opacity:0;background-position:150% 0}15%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){#reading-books .cover.md-shine::after{animation:none}}
+
+/* Latest: glass label and ticker side share the same top and bottom edges */
+body .latest-strip .lt-label{box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.8)}
+body .latest-strip.md-glow .lt-label{animation-name:md-label-glow2}
+@keyframes md-label-glow2{0%,18%,45%,100%{text-shadow:none;box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.8)}10%,30%{text-shadow:0 0 6px rgba(255,170,90,.9),0 0 14px rgba(224,122,46,.55);box-shadow:inset 0 1px 0 #fff,inset 0 0 14px rgba(224,122,46,.35)}}
+
+/* Selected publications: same frosted glass as the header */
+body .pub-split > .section { border-radius: 18px; background: linear-gradient(112deg, transparent 12%, rgba(255,255,255,.75) 17%, rgba(255,255,255,.12) 23%, transparent 29%, transparent 60%, rgba(255,255,255,.45) 64%, rgba(255,255,255,.04) 68%, transparent 72%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"), linear-gradient(180deg, rgba(255,255,255,.66), rgba(255,255,255,.30) 58%, rgba(210,232,226,.42)); -webkit-backdrop-filter: blur(.8px) saturate(1.2); backdrop-filter: blur(.8px) saturate(1.2); box-shadow: inset 0 1.5px 0 #fff, inset 1.5px 0 0 rgba(255,255,255,.75), inset -1px 0 0 rgba(140,180,170,.45), inset 0 -1px 0 rgba(120,165,152,.6), inset 0 -14px 22px -16px rgba(120,165,152,.55), 0 1px 1px rgba(60,40,20,.10), 0 18px 34px -18px rgba(60,40,20,.38); }
+/* the list scrolls up beneath a pane of glass: clear in the middle, frosted at the top and bottom edges */
+body .pub-split > .section > div[style*="360px"] { position: relative; -webkit-mask-image: none !important; mask-image: none !important; border-radius: 12px; }
+body .pub-glass { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(251,248,241,.92), rgba(251,248,241,.25) 16%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 74%, rgba(251,248,241,.25) 84%, rgba(251,248,241,.92)),
+    linear-gradient(112deg, transparent 18%, rgba(255,255,255,.38) 23%, rgba(255,255,255,.06) 29%, transparent 35%, transparent 64%, rgba(255,255,255,.22) 68%, transparent 74%);
+  box-shadow: inset 0 1.5px 0 #fff, inset 1.5px 0 0 rgba(255,255,255,.7), inset -1px 0 0 rgba(140,180,170,.4), inset 0 -1px 0 rgba(120,165,152,.55), inset 0 10px 14px -12px rgba(120,165,152,.35), inset 0 -10px 14px -12px rgba(120,165,152,.35); }
+body .pub-glass::before, body .pub-glass::after { content: ""; position: absolute; left: 0; right: 0; height: 46px; border-radius: inherit; -webkit-backdrop-filter: blur(2.2px) saturate(1.1); backdrop-filter: blur(2.2px) saturate(1.1); }
+body .pub-glass::before { top: 0; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+body .pub-glass::after { bottom: 0; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+body .pub-split > .section > div[style*="360px"] > .list { padding-left: 16px; padding-right: 16px; }
+
+/* Arrow buttons: glow orange whenever touched */
+body .car-btn.md-tap{animation:md-arrow-tap .9s ease-out both}
+@keyframes md-arrow-tap{30%{color:#E07A2E;text-shadow:0 0 6px rgba(240,140,60,.85);box-shadow:inset 0 1.5px 0 #fff,inset 0 -1.5px 0 rgba(120,165,152,.6),0 0 0 1px rgba(224,122,46,.6),0 0 18px rgba(240,140,60,.6),0 0 34px rgba(224,122,46,.3),0 8px 16px -6px rgba(60,40,20,.32)}}
