@@ -391,3 +391,38 @@ document.addEventListener("click", function (e) {
   e.preventDefault(); m.classList.remove("md-door"); void m.offsetWidth; m.classList.add("md-door");
   var go = m.href; setTimeout(function () { location.href = go; }, 480);
 }, true);
+/* Home section buttons glow orange once when tapped, then open */
+document.addEventListener("click", function (e) {
+  var t = e.target.closest && e.target.closest(".tiles .tile"); if (!t || !t.href) return;
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); t.classList.remove("md-tap"); void t.offsetWidth; t.classList.add("md-tap");
+  var go = t.href; setTimeout(function () { location.href = go; }, 450);
+}, true);
+
+/* On my desk: soft shimmer across the book cover each time a book appears */
+(function () {
+  var tries = 0, t = setInterval(function () {
+    var box = document.getElementById("reading-books"); tries++;
+    if (!box || !box.querySelector(".cover")) { if (tries > 40) clearInterval(t); return; }
+    clearInterval(t);
+    function shine(li) { var c = li.querySelector(".cover"); if (!c) return; c.classList.remove("md-shine"); void c.offsetWidth; c.classList.add("md-shine"); }
+    var seen = false;
+    function first() { var li = [].filter.call(box.querySelectorAll("li"), function (l) { return l.style.display !== "none"; })[0]; if (li) shine(li); }
+    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !seen) { seen = true; first(); io.disconnect(); } }, { threshold: .4 }); io.observe(box); } else { seen = true; first(); }
+    new MutationObserver(function (ms) { if (!seen) return; ms.forEach(function (m) { var li = m.target; if (li.tagName === "LI" && li.style.display !== "none" && m.oldValue && m.oldValue.indexOf("display: none") > -1) shine(li); }); })
+      .observe(box, { subtree: true, attributes: true, attributeFilter: ["style"], attributeOldValue: true });
+  }, 250);
+})();
+
+/* Selected publications: lay a pane of glass over each scrolling list */
+(function () {
+  var n = 0, t = setInterval(function () {
+    var vps = document.querySelectorAll('.pub-split > .section > div[style*="360px"]'); n++;
+    if (!vps.length) { if (n > 40) clearInterval(t); return; }
+    clearInterval(t);
+    [].forEach.call(vps, function (vp) { if (vp.querySelector(".pub-glass")) return; var g = document.createElement("div"); g.className = "pub-glass"; g.setAttribute("aria-hidden", "true"); vp.appendChild(g); });
+  }, 250);
+})();
+
+/* Arrow buttons glow orange whenever touched */
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".car-btn"); if (!b || b.disabled) return; b.classList.remove("md-tap"); void b.offsetWidth; b.classList.add("md-tap"); }, true);
