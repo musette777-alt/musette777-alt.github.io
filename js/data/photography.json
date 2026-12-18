@@ -41,5 +41,17 @@
     "year": "2022",
     "place": "Zaria",
     "description": "Reference picture of my painting on the cover of SmokeLong Quarterly. "
+  },
+  {
+    "file": "images/photography/IMG_20240729_104406.png",
+    "title": "Heirloom",
+    "year": "2020",
+    "place": "Kaduna"
+  },
+  {
+    "file": "images/photography/IMG_20240724_134931.jpeg",
+    "title": "A Songbird’s POV",
+    "year": "2021",
+    "place": "Samaru, Zaria"
   }
 ]
