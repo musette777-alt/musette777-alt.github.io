@@ -509,3 +509,27 @@ setTimeout(function () {
     vp.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && p.classList.contains("on")) anim.pause(); });
   });
 }, 60);
+/* Latest: people can grab the moving line and pull it left or right; it carries on a second after they let go */
+(function () {
+  var tries = 0, t = setInterval(function () {
+    var strip = document.querySelector(".latest-strip"), run = strip && strip.querySelector(".lt-run"); tries++;
+    if (!run) { if (tries > 60) clearInterval(t); return; } clearInterval(t);
+    var view = strip.querySelector(".lt-view"), anim = run.getAnimations ? run.getAnimations()[0] : null; if (!anim) return;
+    var x0 = null, t0 = 0, moved = false, resume, over = false;
+    function setW() { var s = run.querySelector(".lt-set"); return s ? s.getBoundingClientRect().width : 1; }
+    function dur() { var d = anim.effect.getComputedTiming().duration; return typeof d === "number" ? d : 40000; }
+    function hold() { clearTimeout(resume); anim.pause(); }
+    function later() { clearTimeout(resume); resume = setTimeout(function () { if (!over && x0 === null) anim.play(); }, 1000); }
+    strip.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { over = true; hold(); } });
+    strip.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { over = false; if (x0 === null) later(); } });
+    view.addEventListener("pointerdown", function (e) { if (e.button) return; hold(); t0 = anim.currentTime || 0; x0 = e.clientX; moved = false; });
+    view.addEventListener("pointermove", function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 6) { moved = true; view.classList.add("md-drag"); try { view.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (moved) { var D = dur(), tm = t0 - dx * D / setW(); anim.currentTime = ((tm % D) + D) % D; }
+    });
+    function up() { if (x0 === null) return; x0 = null; view.classList.remove("md-drag"); later(); }
+    view.addEventListener("pointerup", up); view.addEventListener("pointercancel", up);
+    view.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }, 250);
+})();
