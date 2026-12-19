@@ -974,3 +974,7 @@ body::after {    /* extremely fine grain so the surface isn't digitally flat */
 .md-pull:is(:hover, .on) .grip { box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(150,112,76,.35), 0 0 0 1px rgba(224,122,46,.55), 0 0 10px rgba(240,140,60,.6), 0 0 22px rgba(224,122,46,.3), 0 6px 12px -5px rgba(80,55,30,.25); }
 .md-pull.on .grip { transition: box-shadow .25s; }
 @media (max-width: 640px) { .md-pull { right: 2px; } }
+/* Latest: drag the moving line left or right */
+.latest-strip .lt-view { touch-action: pan-y; cursor: grab; }
+.latest-strip .lt-view.md-drag { cursor: grabbing; }
+.latest-strip .lt-view.md-drag .lt-run { -webkit-user-select: none; user-select: none; }
