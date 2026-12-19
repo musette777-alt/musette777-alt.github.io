@@ -487,3 +487,25 @@ document.addEventListener("click", function (e) {
 })();
 /* Material: a light layer inside the header glass for its reflections */
 (function () { var h = document.querySelector(".site-header"); if (h && !h.querySelector(".md-glass-light")) { var l = document.createElement("span"); l.className = "md-glass-light"; l.setAttribute("aria-hidden", "true"); h.appendChild(l); } })();
+/* Selected publications: pull the slim handle to move the list up or down; it carries on scrolling a second after you let go */
+setTimeout(function () {
+  document.querySelectorAll(".pub-split > .section").forEach(function (sec) {
+    var list = sec.querySelector(".list"), vp = list && list.parentNode; if (!vp || vp === sec || sec.querySelector(".md-pull")) return;
+    var anim = list.getAnimations ? list.getAnimations()[0] : null; if (!anim) return;
+    var kf = anim.effect.getKeyframes(), from = new DOMMatrixReadOnly(kf[0].transform).m42, to = new DOMMatrixReadOnly(kf[kf.length - 1].transform).m42;
+    var dur = anim.effect.getTiming().duration, pxPerMs = (to - from) / dur;
+    var p = document.createElement("span"); p.className = "md-pull"; p.setAttribute("role", "slider"); p.setAttribute("aria-label", "Move the list up or down"); p.tabIndex = 0;
+    p.innerHTML = '<span class="rail"></span><span class="grip"></span>'; sec.appendChild(p);
+    function place() { p.style.top = (vp.offsetTop) + "px"; p.style.height = vp.offsetHeight + "px"; }
+    place(); window.addEventListener("resize", place);
+    var grip = p.querySelector(".grip"), y0 = null, t0 = 0, resume;
+    function shift(dy) { var t = t0 + dy / pxPerMs; anim.currentTime = ((t % dur) + dur) % dur; var lim = vp.offsetHeight / 2 - 30; grip.style.transform = "translateY(" + Math.max(-lim, Math.min(lim, dy)) + "px)"; }
+    function start(y) { clearTimeout(resume); clearTimeout(vp._r); anim.pause(); t0 = anim.currentTime || 0; y0 = y; p.classList.add("on"); }
+    function end() { if (y0 === null) return; y0 = null; p.classList.remove("on"); grip.style.transform = ""; resume = setTimeout(function () { anim.play(); }, 1000); }
+    p.addEventListener("pointerdown", function (e) { p.setPointerCapture(e.pointerId); start(e.clientY); e.preventDefault(); });
+    p.addEventListener("pointermove", function (e) { if (y0 !== null) shift(e.clientY - y0); });
+    p.addEventListener("pointerup", end); p.addEventListener("pointercancel", end);
+    p.addEventListener("keydown", function (e) { if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return; e.preventDefault(); start(0); shift(e.key === "ArrowUp" ? -40 : 40); setTimeout(end, 120); });
+    vp.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && p.classList.contains("on")) anim.pause(); });
+  });
+}, 60);
