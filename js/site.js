@@ -327,6 +327,10 @@ document.querySelectorAll(".mark").forEach(function (m) { if (m.children.length)
     var el = document.createElement("div"); el.className = "md-ant"; el.innerHTML = svg; box.appendChild(el);
     return { el: el, x: rnd(40, W * .45) + i * W * .45, y: rnd(16, H - 16), a: rnd(0, 6.28), v: 0, target: rnd(22, 40), turn: 0, wob: rnd(0, 6.28), pause: rnd(.2, 1.2), next: rnd(.4, 1.5), greet: 0 };
   });
+  /* remember where the ants are, so they carry on from the same spot on the next page */
+  try { var saved = JSON.parse(sessionStorage.getItem("md-ants") || "null"); if (saved && saved.length === 2) ants.forEach(function (t, i) { var s = saved[i]; if (s && isFinite(s.fx) && isFinite(s.fy)) { t.x = s.fx * W; t.y = s.fy * H; t.a = s.a || t.a; t.pause = s.p || 0; } }); } catch (e) {}
+  function remember() { try { sessionStorage.setItem("md-ants", JSON.stringify(ants.map(function (t) { return { fx: t.x / Math.max(1, W), fy: t.y / Math.max(1, H), a: +t.a.toFixed(3), p: t.pause > 0 ? +t.pause.toFixed(2) : 0 }; }))); } catch (e) {} }
+  window.addEventListener("pagehide", remember); document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) remember(); }, true); setInterval(remember, 400);
   /* a finger or cursor near an ant makes it scurry away */
   var P = { x: -999, y: -999, t: 0 };
   function poke(e) { var r = h.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; if (!pt) return; P.x = pt.clientX - r.left; P.y = pt.clientY - r.top; P.t = performance.now(); }
