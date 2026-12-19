@@ -837,3 +837,127 @@ html.md-dusk body .car-btn, html.md-dusk body [aria-label^="Show item"]:not([sty
 html.md-dusk body :is(.gcase, .glass-case) { box-shadow: inset 0 0 0 1px var(--hs), inset 0 1.5px 0 #fff, inset 0 -1px 0 var(--ed), 0 2px 3px rgba(90,50,20,.10), 0 26px 44px -22px var(--sh) !important; }
 html.md-dusk body section[aria-labelledby="h-readings"] > div:not(.section-head)::before { background: linear-gradient(160deg, var(--g1), var(--g2) 55%, var(--g3)) !important; }
 html.md-dusk body .tiles .tile:is(:hover,:focus-visible,:active) { box-shadow: inset 0 1.5px 0 #fff, inset 0 -1px 0 var(--ed), 0 14px 26px -14px var(--sh) !important; }
+/* =====================================================================
+   MATERIAL: real glass resting on a lit surface (day and sunset)
+   ===================================================================== */
+
+/* ---- Glass tints (day) — the sunset clock shifts these warmer ---- */
+:root {
+  --gl-a: rgba(255,255,255,.44);      /* top of the pane: most light */
+  --gl-b: rgba(255,253,249,.10);      /* middle: clearest */
+  --gl-c: rgba(214,232,226,.26);      /* bottom: faint cool body colour of the glass */
+  --gl-lo: rgba(132,112,92,.30);      /* darker lower edge */
+  --gl-caustic: rgba(255,226,190,.28);/* light bending through the bottom edge */
+  --cd-a: rgba(255,255,255,.62); --cd-b: rgba(255,253,248,.38); --cd-c: rgba(222,236,231,.42);
+}
+html.md-dusk {
+  --gl-a: color-mix(in srgb, rgba(255,240,222,.55) var(--dk), rgba(255,255,255,.44));
+  --gl-b: color-mix(in srgb, rgba(255,228,200,.18) var(--dk), rgba(255,253,249,.10));
+  --gl-c: color-mix(in srgb, rgba(246,192,146,.42) var(--dk), rgba(214,232,226,.26));
+  --gl-lo: color-mix(in srgb, rgba(196,128,78,.40) var(--dk), rgba(132,112,92,.30));
+  --gl-caustic: color-mix(in srgb, rgba(255,190,130,.45) var(--dk), rgba(255,226,190,.28));
+  --cd-a: color-mix(in srgb, rgba(255,246,236,.70) var(--dk), rgba(255,255,255,.62));
+  --cd-b: color-mix(in srgb, rgba(255,232,208,.42) var(--dk), rgba(255,253,248,.38));
+  --cd-c: color-mix(in srgb, rgba(246,196,152,.48) var(--dk), rgba(222,236,231,.42));
+}
+
+/* ---- 1. The surface: one continuous, fixed layer behind everything ---- */
+html { background: #F5EDE1; }
+:root:root body { background: transparent !important; }
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before {   /* warm ivory and champagne, lit from the upper left, peach light pooling in places */
+  background:
+    linear-gradient(112deg, rgba(255,252,246,0) 20%, rgba(255,252,246,.55) 34%, rgba(255,252,246,0) 48%),
+    radial-gradient(70% 55% at 6% 2%, rgba(255,241,216,.95), rgba(255,241,216,0) 70%),
+    radial-gradient(48% 40% at 94% 14%, rgba(246,204,176,.62), rgba(246,204,176,0) 70%),
+    radial-gradient(58% 48% at 80% 92%, rgba(239,210,178,.62), rgba(239,210,178,0) 72%),
+    radial-gradient(46% 38% at 14% 74%, rgba(252,230,210,.70), rgba(252,230,210,0) 70%),
+    linear-gradient(180deg, #FAF4EA 0%, #F5ECDF 55%, #F1E5D4 100%);
+}
+body::after {    /* extremely fine grain so the surface isn't digitally flat */
+  opacity: .55; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .52 0 0 0 0 .43 0 0 0 0 .33 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px;
+}
+
+/* ---- 2. The header: the heaviest piece of glass ---- */
+:root:root body .site-header { isolation: isolate; }
+:root:root body .site-header::before {
+  background:
+    linear-gradient(180deg, var(--gl-a) 0%, var(--gl-b) 46%, var(--gl-b) 62%, var(--gl-c) 100%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(1.6) brightness(1.04) !important;
+          backdrop-filter: blur(6px) saturate(1.6) brightness(1.04) !important;
+  border: 1px solid rgba(255,255,255,.55); border-bottom-color: var(--gl-lo); box-sizing: border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),                 /* bright upper edge */
+    inset 0 2px 3px -1px rgba(255,255,255,.55),
+    inset 1px 0 0 rgba(255,255,255,.45), inset -1px 0 0 rgba(255,255,255,.25),
+    inset 0 -12px 18px -12px var(--gl-lo),               /* thickness at the lower edge */
+    0 1px 2px rgba(80,55,30,.14),                        /* contact shadow */
+    0 10px 20px -10px rgba(80,55,30,.18),                /* directional */
+    0 32px 60px -28px rgba(80,55,30,.26) !important;     /* broad ambient */
+}
+:root:root body .md-ants { z-index: 1; }
+.md-glass-light { position: absolute; inset: 0; z-index: 2; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.md-glass-light::before {   /* soft reflection across the upper part of the pane */
+  content: ""; position: absolute; left: 1.5%; right: 1.5%; top: 1px; height: 52%;
+  border-radius: 14px 14px 50% 50% / 14px 14px 22px 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.10) 70%, rgba(255,255,255,0));
+}
+.md-glass-light::after {    /* light bending through the bottom edge, strongest where the sun comes from */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
+  background: radial-gradient(60% 100% at 22% 120%, var(--gl-caustic), rgba(255,255,255,0) 70%),
+              linear-gradient(90deg, rgba(255,255,255,.35), rgba(255,255,255,0) 6%, rgba(255,255,255,0) 94%, rgba(255,255,255,.2));
+  opacity: .9;
+}
+
+/* ---- 3. The section buttons: smaller, lighter pieces of glass ---- */
+:root:root body .tiles .tile {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(180deg, var(--gl-a) 0%, var(--gl-b) 52%, var(--gl-c) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(1.5) brightness(1.05);
+          backdrop-filter: blur(8px) saturate(1.5) brightness(1.05);
+  border: 1px solid rgba(255,255,255,.6) !important; border-bottom-color: var(--gl-lo) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -8px 12px -8px var(--gl-lo),
+    inset 0 0 0 .5px rgba(255,255,255,.25),
+    0 1px 1.5px rgba(80,55,30,.16),
+    0 6px 12px -6px rgba(80,55,30,.16),
+    0 16px 28px -14px rgba(80,55,30,.22) !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+:root:root body .tiles .tile::before {  /* curved highlight on the top of each button */
+  content: ""; position: absolute; z-index: -1; left: 5%; right: 5%; top: 1px; height: 50%;
+  border-radius: 999px 999px 45% 45% / 999px 999px 100% 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.08) 80%, rgba(255,255,255,0));
+  pointer-events: none;
+}
+:root:root body .tiles .tile::after {   /* warm light gathering in the lower edge */
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(55% 70% at 50% 125%, var(--gl-caustic), rgba(255,255,255,0) 70%);
+}
+:root:root body .tiles .tile:is(:hover, :focus-visible) { transform: translateY(-1.5px);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -8px 12px -8px var(--gl-lo), inset 0 0 0 .5px rgba(255,255,255,.25),
+    0 1px 1.5px rgba(80,55,30,.14), 0 10px 16px -8px rgba(80,55,30,.18), 0 24px 36px -16px rgba(80,55,30,.26) !important; }
+:root:root body .tiles .tile:active { transform: translateY(.5px);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -6px 10px -8px var(--gl-lo), 0 1px 1px rgba(80,55,30,.18), 0 4px 8px -5px rgba(80,55,30,.18) !important; }
+
+/* ---- 4. Cards and panels: thicker, more opaque glass (no live blur, easier on phones) ---- */
+:root:root body :is(.listen-card, #reading-books li, .fav-poem, .pub-split > .section, .site-footer .wrap, .latest-strip, .page-head h1, .write-to) {
+  background: linear-gradient(170deg, var(--cd-a) 0%, var(--cd-b) 55%, var(--cd-c) 100%) !important;
+  border-color: rgba(255,255,255,.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 var(--gl-lo), inset 0 -10px 16px -12px var(--gl-lo),
+    0 1px 2px rgba(80,55,30,.12), 0 8px 16px -8px rgba(80,55,30,.14), 0 24px 44px -22px rgba(80,55,30,.22) !important;
+}
+:root:root body .latest-strip .lt-label { background: linear-gradient(170deg, var(--gl-a), var(--gl-c)) !important; }
+
+/* ---- 5. Browsers without backdrop-filter: slightly more solid glass instead ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:root body .site-header::before { background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(252,248,242,.70) 60%, rgba(236,240,234,.78)) !important; }
+  :root:root body .tiles .tile { background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(252,248,242,.72) 55%, rgba(236,240,234,.8)) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root:root body .site-header::before, :root:root body .tiles .tile { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #FBF7F0 !important; }
+}
