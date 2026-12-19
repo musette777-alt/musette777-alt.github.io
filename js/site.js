@@ -481,3 +481,5 @@ document.addEventListener("click", function (e) {
   function apply() { var d = level(), r = document.documentElement; r.style.setProperty("--d", d.toFixed(3)); r.classList.toggle("md-dusk", d > 0); }
   apply(); setInterval(apply, 60000);
 })();
+/* Material: a light layer inside the header glass for its reflections */
+(function () { var h = document.querySelector(".site-header"); if (h && !h.querySelector(".md-glass-light")) { var l = document.createElement("span"); l.className = "md-glass-light"; l.setAttribute("aria-hidden", "true"); h.appendChild(l); } })();
