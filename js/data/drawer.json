@@ -1,5 +1,5 @@
 {
-  "posts": [
+  "home": [
     {
       "id": "welcome",
       "title": "A small note",
@@ -7,14 +7,11 @@
       "image": "",
       "link_text": "",
       "link_url": ""
-    },
-    {
-      "id": "second",
-      "title": "Another thing",
-      "message": "Posts can be words only, a picture only, or both.",
-      "image": "",
-      "link_text": "",
-      "link_url": ""
     }
-  ]
+  ],
+  "poetry": [],
+  "visual_art": [],
+  "photography": [],
+  "off_the_page": [],
+  "about": []
 }
