@@ -15,23 +15,26 @@
   },
   {
     "file": "images/art/guitarboi.jpeg",
-    "title": "Guitar Boi",
+    "title": "Guitarboi",
     "alt": "Guitar Boi, artwork by Martins Deep",
     "year": "2023",
-    "medium": "Digital painting, Autodesk Sketchbook "
+    "medium": "Digital painting, Autodesk Sketchbook",
+    "description": "Played Sir Victor Uwaifo's \"Guitar Boy\" as I painted this piece."
   },
   {
     "file": "images/art/birdwatcher.jpg",
     "title": "Bird Watcher",
     "alt": "Bird Watcher, artwork by Martins Deep",
-    "year": "2023",
-    "medium": "Digital painting, Autodesk Sketchbook "
+    "year": "2022",
+    "medium": "Digital painting, Autodesk Sketchbook",
+    "description": "Published in Anathema Issue 16, August 2022."
   },
   {
     "file": "images/art/fallen.jpeg",
-    "title": "Falling ",
+    "title": "Falling",
     "alt": "Falling, artwork by Martins Deep",
     "year": "2023",
-    "medium": "Digital painting, Autodesk Sketchbook "
+    "medium": "Digital painting, Autodesk Sketchbook",
+    "description": "“For if you surrendered to the air, you could ride it.” —Toni Morrison"
   }
 ]
