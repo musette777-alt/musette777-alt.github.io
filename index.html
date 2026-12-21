@@ -28,29 +28,42 @@
 <body>
   <!-- The welcome page: no scripts, so it opens almost instantly. -->
   <main class="welcome">
-    <svg class="sankofa" style="width:230px;max-width:55vw" role="img" aria-label="Sankofa bird, its head turned back to its tail, holding an egg" viewBox="0 0 320 300">
-      <g fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M96 176 C92 136 124 116 168 118 C214 120 244 148 246 178 C248 210 216 230 172 230 C128 230 100 212 96 176 Z" fill="#ffffff"/>
-        <path d="M244 170 L298 144 L282 176 L304 198 L246 194"/>
-        <path d="M132 182 C158 158 200 158 230 180"/>
-        <path d="M142 196 C164 180 196 180 218 196"/>
-        <path d="M104 160 C82 120 96 66 146 52"/>
-        <path d="M128 140 C114 112 122 88 150 84"/>
-        <circle cx="160" cy="68" r="20" fill="#ffffff"/>
-        <path d="M178 60 L206 78 L176 80"/>
-        <path d="M150 230 L144 270 M136 270 L156 270"/>
-        <path d="M188 230 L188 270 M180 270 L200 270"/>
-      </g>
-      <circle cx="164" cy="64" r="3" fill="#111111"/>
-      <ellipse cx="216" cy="94" rx="11" ry="14" fill="#C8892B"/>
-    </svg>
+    <svg class="sankofa" style="width:170px;max-width:46vw" role="img" aria-label="Sankofa bird, its head turned back toward its tail, an egg beneath its open beak" viewBox="0 0 1300 1180">
+  <g fill="none" stroke="#111111" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M625 275 C640 205 565 163 470 163 C320 163 183 285 183 455 C183 660 345 850 520 850 L640 846 C760 842 850 790 872 742"/>
+    <path d="M625 275 C628 330 603 400 590 465"/>
+    <path d="M525 465 C495 340 465 272 400 273 C335 275 300 335 335 405 C385 500 470 570 560 588 C690 602 790 540 810 430 C818 360 840 305 880 285"/>
+    <path d="M525 465 L545 420 L562 382 L578 412 L590 465"/>
+    <circle cx="545" cy="268" r="42"/>
+    <circle cx="545" cy="268" r="15" stroke-width="12"/>
+    <path d="M197 412 C250 380 300 385 325 392"/>
+    <path d="M205 528 C240 470 300 455 360 470"/>
+    <path d="M228 598 C270 520 340 510 408 515"/>
+    <path d="M287 690 C305 600 390 563 487 568"/>
+    <path d="M487 568 L760 635 C830 650 850 710 790 755 C740 790 700 810 650 822"/>
+    <path d="M530 607 C610 602 700 625 785 650" stroke-width="15"/>
+    <path d="M440 652 C560 652 690 680 758 698" stroke-width="15"/>
+    <path d="M387 697 C500 700 620 726 673 747" stroke-width="15"/>
+    <path d="M995 255 C930 265 878 310 876 375 C876 420 882 450 890 470"/>
+    <path d="M1130 365 C1060 335 960 360 925 440 L905 525"/>
+    <path d="M1180 438 C1090 400 990 430 945 480 L935 505"/>
+    <path d="M800 565 L862 495 L878 488 L835 535 C860 555 900 565 925 572"/>
+    <path d="M968 508 C1030 510 1062 545 1040 570 C1010 560 985 562 960 575 C1005 580 1035 600 1040 640 C1005 625 975 625 945 632 C985 650 1000 680 978 720 C960 705 935 695 918 685 C940 710 932 745 918 782 C895 745 880 745 862 742"/>
+    <path d="M508 850 L508 972 M625 846 L625 972"/>
+    <path d="M508 972 C478 985 462 1005 456 1026 C482 1006 500 996 513 1002 L513 1030"/>
+    <path d="M530 972 C560 985 575 1005 576 1026 C552 1006 535 996 523 1002"/>
+    <path d="M625 972 C595 985 580 1005 574 1026 C600 1006 618 996 631 1002 L631 1030"/>
+    <path d="M647 972 C677 985 692 1005 694 1026 C670 1006 653 996 641 1002"/>
+  </g>
+  <circle cx="560" cy="507" r="24" fill="#C8892B"/>
+</svg>
     <div>
      <p class="label">You’re now entering the personal archive of</p>
-<h1 class="mdname" aria-label="Martins Deep">Mart<span class="i-wrap">ı<span class="i-dot"></span></span>ns Deep</h1>
+<h1 class="mdname" aria-label="Martins Deep"><span class="nm">MARTINS DEEP</span></h1>
     </div>
     <a class="enter" href="home/index.html">WELCOME</a>
   </main>
-<script>(function () { var box = document.querySelector(".welcome .label"), nm = document.querySelector(".welcome .mdname"); if (!box || !nm || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; nm.classList.add("wait"); var txt = box.textContent; box.style.minHeight = box.offsetHeight + "px"; box.setAttribute("aria-label", txt); box.textContent = ""; (function () { if (!window.MutationObserver) return; var prev = 0, mo = new MutationObserver(function () { if (box.childNodes.length !== 1 || box.firstChild.nodeType !== 3) return; var s = box.firstChild.data, n = s.length, ok = n === prev + 1 && /\S/.test(s.slice(-1)); prev = n; if (!ok) return; var sp = document.createElement("span"); sp.className = "md-key"; sp.textContent = s.slice(-1); sp.style.setProperty("--r", (Math.random() * 3 - 1.5).toFixed(2) + "deg"); sp.style.setProperty("--y", (Math.random() * 0.8).toFixed(2) + "px"); box.firstChild.data = s.slice(0, -1); box.appendChild(sp); mo.takeRecords(); }); mo.observe(box, { childList: true, characterData: true }); })(); var i = 0; (function tick() { box.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, 55); else setTimeout(function () { nm.classList.remove("wait"); nm.classList.add("go"); }, 250); })(); })();</script></body>
+<script>(function () { var box = document.querySelector(".welcome .label"), nm = document.querySelector(".welcome .mdname .nm"); if (!box || !nm || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; var full = nm.textContent; nm.textContent = ""; var txt = box.textContent; box.style.minHeight = box.offsetHeight + "px"; box.setAttribute("aria-label", txt); box.textContent = ""; (function () { if (!window.MutationObserver) return; var prev = 0, mo = new MutationObserver(function () { if (box.childNodes.length !== 1 || box.firstChild.nodeType !== 3) return; var s = box.firstChild.data, n = s.length, ok = n === prev + 1 && /\S/.test(s.slice(-1)); prev = n; if (!ok) return; var sp = document.createElement("span"); sp.className = "md-key"; sp.textContent = s.slice(-1); sp.style.setProperty("--r", (Math.random() * 3 - 1.5).toFixed(2) + "deg"); sp.style.setProperty("--y", (Math.random() * 0.8).toFixed(2) + "px"); box.firstChild.data = s.slice(0, -1); box.appendChild(sp); mo.takeRecords(); }); mo.observe(box, { childList: true, characterData: true }); })(); function typeName() { var seq = "MARTINS O<DEEP", k = 0, last = null, dot = null; (function t() { var c = seq.charAt(k++), d = 85 + Math.random() * 60; if (c === "<") { last.classList.add("x"); setTimeout(function () { last.remove(); setTimeout(t, 180); }, 320); return; } var sp = document.createElement("span"); sp.className = "md-key"; sp.textContent = c; sp.style.setProperty("--r", (Math.random() * 3 - 1.5).toFixed(2) + "deg"); sp.style.setProperty("--y", (Math.random() * 0.8).toFixed(2) + "px"); if (c === "I") { sp.classList.add("has-dot"); dot = document.createElement("span"); dot.className = "md-dot"; sp.appendChild(dot); } nm.appendChild(sp); last = sp; if (c === "O") d = 650; if (k < seq.length) setTimeout(t, d); else setTimeout(function () { if (dot) dot.classList.add("drop"); }, 380); })(); } var i = 0; (function tick() { box.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, 55); else setTimeout(typeName, 350); })(); })();</script></body>
 </html>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".welcome .enter");if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();a.classList.add("md-go");var go=a.href;setTimeout(function(){location.href=go},520)},true);</script>
 <script data-goatcounter="https://themartinsdeep.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
