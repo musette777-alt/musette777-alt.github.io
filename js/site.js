@@ -550,3 +550,22 @@ setTimeout(function () {
     view.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }, 250);
 })();
+/* ===== Step 29: the gallery is only as tall as the picture on show ===== */
+(function () {
+  function fit(track) {
+    var slides = track.children, w = Math.max(1, track.clientWidth);
+    var s = slides[Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / w)))];
+    if (s) track.style.height = s.offsetHeight + 2 + "px";
+  }
+  function start() {
+    [].forEach.call(document.querySelectorAll(".gallery .track"), function (track) {
+      var f = function () { fit(track); };
+      track.addEventListener("scroll", f, { passive: true });
+      window.addEventListener("resize", f);
+      if (window.ResizeObserver) { var ro = new ResizeObserver(f); [].forEach.call(track.children, function (c) { ro.observe(c); }); }
+      [].forEach.call(track.querySelectorAll("img"), function (i) { i.addEventListener("load", f); });
+      f(); setTimeout(f, 600); setTimeout(f, 2000);
+    });
+  }
+  if (document.readyState === "complete") setTimeout(start, 400); else window.addEventListener("load", function () { setTimeout(start, 400); });
+})();
