@@ -1100,3 +1100,14 @@ main.md-away { overflow: hidden; opacity: 0; max-height: 0 !important; padding-t
 .md-one-sep.in { opacity: 1; transform: none; }
 .md-one.out .md-one-frame { transition: transform .5s cubic-bezier(.6,0,.8,.4), opacity .4s ease; }
 @media (prefers-reduced-motion: reduce) { .md-one-frame, .md-one-sep { transition: none; opacity: 1; transform: none; } }
+/* ===== Step 36: swipe or drag to turn between pages ===== */
+html { overscroll-behavior-x: none; }
+.md-flip-shade { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+.md-flip-shade.r { background: linear-gradient(to left, rgba(70,45,25,.24), rgba(70,45,25,0) 40%); }
+.md-flip-shade.l { background: linear-gradient(to right, rgba(70,45,25,.24), rgba(70,45,25,0) 40%); }
+body.md-flipping { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+html.md-in-r main, html.md-in-r .site-footer { animation: md-in-r .6s cubic-bezier(.2,.9,.25,1) both; transform-origin: 100% 50%; }
+html.md-in-l main, html.md-in-l .site-footer { animation: md-in-l .6s cubic-bezier(.2,.9,.25,1) both; transform-origin: 0% 50%; }
+@keyframes md-in-r { from { opacity: 0; transform: perspective(1400px) translateX(34%) rotateY(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes md-in-l { from { opacity: 0; transform: perspective(1400px) translateX(-34%) rotateY(12deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html.md-in-r main, html.md-in-r .site-footer, html.md-in-l main, html.md-in-l .site-footer { animation: none; } }
