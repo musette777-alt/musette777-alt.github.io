@@ -2,16 +2,8 @@
   "home": [
     {
       "id": "welcome",
-      "title": "A small note",
-      "message": "Something new is on the way. Check back soon.",
-      "image": "",
-      "link_text": "",
-      "link_url": ""
+      "title": "Welcome!",
+      "message": "My ants are bored, and they’ve also got calories to burn. Make them run around before you leave? Thanks!\n🥹"
     }
-  ],
-  "poetry": [],
-  "visual_art": [],
-  "photography": [],
-  "off_the_page": [],
-  "about": []
+  ]
 }
