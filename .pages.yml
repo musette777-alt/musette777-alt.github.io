@@ -22,9 +22,9 @@ content:
       - { name: file, label: Picture, type: image, options: { media: art } }
       - { name: title, label: Title, type: string }
       - { name: alt, label: "Description for screen readers", type: string }
-      - { name: year, label: "Year (the Captions sheet wins if filled)", type: string }
-      - { name: medium, label: "Medium (the Captions sheet wins if filled)", type: string }
-      - { name: description, label: "Writing (the Captions sheet wins if filled)", type: text }
+      - { name: year, label: Year, type: string }
+      - { name: medium, label: Medium, type: string }
+      - { name: description, label: Writing, type: text }
 
   - name: photography
     label: Photography
@@ -35,9 +35,9 @@ content:
       - { name: file, label: Picture, type: image, options: { media: photography } }
       - { name: title, label: Title, type: string }
       - { name: alt, label: "Description for screen readers", type: string }
-      - { name: year, label: "Year (the Captions sheet wins if filled)", type: string }
-      - { name: place, label: "Place (the Captions sheet wins if filled)", type: string }
-      - { name: description, label: "Writing (the Captions sheet wins if filled)", type: text }
+      - { name: year, label: Year, type: string }
+      - { name: place, label: Place, type: string }
+      - { name: description, label: Writing, type: text }
 
   - name: offpage
     label: Off the Page
@@ -48,8 +48,9 @@ content:
       - { name: file, label: Picture, type: image, options: { media: offpage } }
       - { name: title, label: Title, type: string }
       - { name: alt, label: "Description for screen readers", type: string }
-      - { name: date, label: "Date (the Captions sheet wins if filled)", type: string }
-      - { name: description, label: "Writing (the Captions sheet wins if filled)", type: text }
+      - { name: date, label: "Year", type: string }
+      - { name: place, label: "Place (optional)", type: string }
+      - { name: description, label: Writing, type: text }
 
   - name: portraits
     label: Portraits (About page)
