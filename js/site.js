@@ -569,3 +569,25 @@ setTimeout(function () {
   }
   if (document.readyState === "complete") setTimeout(start, 400); else window.addEventListener("load", function () { setTimeout(start, 400); });
 })();
+/* ===== Step 32: every typed letter lands like a typewriter key ===== */
+(function () {
+  function fx(box, sel) {
+    if (!box || !window.MutationObserver) return;
+    var prev = 0;
+    var mo = new MutationObserver(function () {
+      var t = sel ? box.querySelector(sel) : box;
+      if (!t || t.childNodes.length !== 1 || t.firstChild.nodeType !== 3) return;
+      var s = t.firstChild.data, n = s.length, ok = n === prev + 1 && /\S/.test(s.slice(-1));
+      prev = n;
+      if (!ok) return;
+      var sp = document.createElement("span");
+      sp.className = "md-key"; sp.textContent = s.slice(-1);
+      sp.style.setProperty("--r", (Math.random() * 3 - 1.5).toFixed(2) + "deg");
+      sp.style.setProperty("--y", (Math.random() * 0.8).toFixed(2) + "px");
+      t.firstChild.data = s.slice(0, -1); t.appendChild(sp); mo.takeRecords();
+    });
+    mo.observe(box, { childList: true, characterData: true, subtree: true });
+  }
+  window.mdKeyFx = fx;
+  fx(document.getElementById("intro"), ".a");
+})();
