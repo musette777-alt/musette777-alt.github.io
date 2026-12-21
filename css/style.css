@@ -1137,3 +1137,7 @@ html.md-in-l main, html.md-in-l .site-footer { animation: md-in-l .6s cubic-bezi
 
 :root:root body #reading-books li, :root:root body .fav-poem { position: relative; z-index: 1; }
 :root:root body .reading-col #reading-books > div, :root:root body .reading-col #reading-poem > div:not(.fav-poem) { z-index: 3; }
+/* Step 39: the home buttons are gone, so close the gap under the intro */
+:root:root body .home-hero { padding-bottom: 8px; }
+:root:root body .reading { padding-top: 24px; }
+@media (min-width: 900px) { :root:root body .home-hero { padding-bottom: 24px; } :root:root body .reading { padding-top: 28px; } }
