@@ -66,8 +66,63 @@ content:
     type: file
     path: js/data/drawer.json
     fields:
-      - name: posts
-        label: Posts (newest first)
+      - name: home
+        label: "Home page posts"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Short name, different for every post (a new name makes the light blink)", type: string }
+          - { name: title, label: Title, type: string }
+          - { name: message, label: "Words (optional)", type: text }
+          - { name: image, label: "Picture (optional)", type: image, options: { path: images/drawer } }
+          - { name: link_text, label: "Button words (optional)", type: string }
+          - { name: link_url, label: "Button link (optional)", type: string }
+      - name: poetry
+        label: "Poetry page posts"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Short name, different for every post (a new name makes the light blink)", type: string }
+          - { name: title, label: Title, type: string }
+          - { name: message, label: "Words (optional)", type: text }
+          - { name: image, label: "Picture (optional)", type: image, options: { path: images/drawer } }
+          - { name: link_text, label: "Button words (optional)", type: string }
+          - { name: link_url, label: "Button link (optional)", type: string }
+      - name: visual_art
+        label: "Visual Art page posts"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Short name, different for every post (a new name makes the light blink)", type: string }
+          - { name: title, label: Title, type: string }
+          - { name: message, label: "Words (optional)", type: text }
+          - { name: image, label: "Picture (optional)", type: image, options: { path: images/drawer } }
+          - { name: link_text, label: "Button words (optional)", type: string }
+          - { name: link_url, label: "Button link (optional)", type: string }
+      - name: photography
+        label: "Photography page posts"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Short name, different for every post (a new name makes the light blink)", type: string }
+          - { name: title, label: Title, type: string }
+          - { name: message, label: "Words (optional)", type: text }
+          - { name: image, label: "Picture (optional)", type: image, options: { path: images/drawer } }
+          - { name: link_text, label: "Button words (optional)", type: string }
+          - { name: link_url, label: "Button link (optional)", type: string }
+      - name: off_the_page
+        label: "Off the Page posts"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Short name, different for every post (a new name makes the light blink)", type: string }
+          - { name: title, label: Title, type: string }
+          - { name: message, label: "Words (optional)", type: text }
+          - { name: image, label: "Picture (optional)", type: image, options: { path: images/drawer } }
+          - { name: link_text, label: "Button words (optional)", type: string }
+          - { name: link_url, label: "Button link (optional)", type: string }
+      - name: about
+        label: "About page posts"
         type: object
         list: true
         fields:
