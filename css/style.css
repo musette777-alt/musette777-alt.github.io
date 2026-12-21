@@ -1183,3 +1183,6 @@ html body .welcome .enter.fill::before { clip-path: circle(75% at 50% 50%); }
 html body .welcome .enter.fill, html body .welcome .enter.fill:is(:hover, :focus-visible, :active) { color: #1c1a17 !important; text-shadow: none; }
 html body .welcome .enter.swell { animation: md-swell .85s ease-in-out 2; }
 @keyframes md-swell { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+/* ===== Step 49: the original thin orange lines between the selected poems are back ===== */
+:root:root body .pub-split .list li, :root:root body .pub-split .list li:last-child { position: static; padding-bottom: 0; border-bottom: 1px solid rgba(224,122,46,.62); box-shadow: 0 3px 5px -4px rgba(224,122,46,.75); }
+:root:root body .pub-split .list li::after { content: none; }
