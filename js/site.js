@@ -591,3 +591,79 @@ setTimeout(function () {
   window.mdKeyFx = fx;
   fx(document.getElementById("intro"), ".a");
 })();
+/* ===== Step 35: the Sankofa tray and the one-page reading mode ===== */
+(function () {
+  if (window.self !== window.top) return;                       // not inside the long page itself
+  var wrap = document.querySelector(".site-footer .wrap"), main = document.querySelector("main"), base = document.body.getAttribute("data-base") || "";
+  if (!wrap || !main) return;
+  var PAGES = ["home", "poetry", "visual-art", "photography", "off-the-page", "about"], on = false, started = false, box = null, frames = [], seen = false;
+  try { seen = sessionStorage.getItem("md-sk-seen") === "1"; } catch (e) {}
+  var sk = document.createElement("div");
+  sk.className = "md-sk";
+  var BIRD = '<svg viewBox="0 0 320 300" aria-hidden="true"><g fill="none" stroke="#E07A2E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M96 176 C92 136 124 116 168 118 C214 120 244 148 246 178 C248 210 216 230 172 230 C128 230 100 212 96 176 Z" fill="#FFF3E4"/><path d="M244 170 L298 144 L282 176 L304 198 L246 194"/>' +
+    '<path d="M132 182 C158 158 200 158 230 180"/><path d="M142 196 C164 180 196 180 218 196"/><path d="M104 160 C82 120 96 66 146 52"/><path d="M128 140 C114 112 122 88 150 84"/>' +
+    '<circle cx="160" cy="68" r="20" fill="#FFF3E4"/><path d="M178 60 L206 78 L176 80"/><path d="M150 230 L144 270 M136 270 L156 270"/><path d="M188 230 L188 270 M180 270 L200 270"/></g>' +
+    '<ellipse cx="216" cy="94" rx="11" ry="14" fill="#E07A2E"/></svg>';
+  sk.innerHTML =
+    '<div class="md-sk-tray" id="md-sk-tray" role="region" aria-label="Reading options">' +
+    '<button class="md-sk-go" type="button"><span class="md-sk-pg" aria-hidden="true"></span><span class="md-sk-t">Read as one page</span></button></div>' +
+    '<button class="md-sk-btn" type="button" aria-expanded="false" aria-controls="md-sk-tray" aria-label="Reading options">' + BIRD + '</button>';
+  wrap.appendChild(sk);
+  // it shows itself when the reader scrolls down to the footer, and tucks away again when they leave
+  function shown(v) {
+    if (v) { sk.classList.add("show"); if (!seen) { seen = true; sk.classList.add("pulse"); try { sessionStorage.setItem("md-sk-seen", "1"); } catch (e) {} } }
+    else { sk.classList.remove("show"); sk.classList.remove("open"); }
+  }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { shown(es[0].isIntersecting); }, { threshold: 0.4 }).observe(wrap);
+  else shown(true);
+  var btn = sk.querySelector(".md-sk-btn"), go = sk.querySelector(".md-sk-go"), lab = sk.querySelector(".md-sk-t");
+  function tray(o) { sk.classList.toggle("open", o); btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); btn.classList.remove("glow"); void btn.offsetWidth; btn.classList.add("glow"); tray(!sk.classList.contains("open")); });
+  document.addEventListener("click", function (e) { if (!sk.contains(e.target)) tray(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") tray(false); });
+
+  function total() { var h = 0; frames.forEach(function (f) { h += f.offsetHeight + 57; }); return h; }
+  function size(f) { try { var d = f.contentDocument, h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight); if (h) f.style.height = h + "px"; } catch (e) {} if (box && on) box.style.maxHeight = total() + 400 + "px"; }
+  function prep(f) {
+    try {
+      var d = f.contentDocument, st = d.createElement("style"), bs = d.createElement("base");
+      st.textContent = "html,body{background:transparent!important;overflow:hidden!important}body::before,body::after{display:none!important}.site-header,.site-footer,.skip-link,.md-sk{display:none!important}body{padding-top:0!important;margin-top:0!important}";
+      bs.target = "_top"; d.head.appendChild(st); d.head.appendChild(bs);
+      if (window.ResizeObserver) new ResizeObserver(function () { size(f); }).observe(d.body);
+      [].forEach.call(d.images, function (i) { i.addEventListener("load", function () { size(f); }); });
+    } catch (e) {}
+    size(f); setTimeout(function () { size(f); }, 700); setTimeout(function () { size(f); }, 2200);
+  }
+  function enter() {
+    on = true; started = false; sk.classList.add("md-one-on"); document.body.classList.add("md-one-on"); lab.textContent = "Back to pages";
+    box = document.createElement("section"); box.className = "md-one"; box.setAttribute("aria-label", "All pages as one");
+    PAGES.forEach(function (p, i) {
+      if (i) { var s = document.createElement("div"); s.className = "md-one-sep"; s.setAttribute("aria-hidden", "true"); box.appendChild(s); }
+      var f = document.createElement("iframe"); f.className = "md-one-frame"; f.title = p.replace(/-/g, " "); f.setAttribute("scrolling", "no");
+      f.style.setProperty("--rot", (i % 2 ? 1.4 : -1.4) + "deg"); f.addEventListener("load", function () { prep(f); begin(); setTimeout(function () { if (!on) return; f.classList.add("in"); if (f.previousSibling && f.previousSibling.classList) f.previousSibling.classList.add("in"); }, 250 + i * 170); }); f.src = base + p + "/index.html"; frames.push(f); box.appendChild(f);
+    });
+    main.parentNode.insertBefore(box, main.nextSibling);
+    setTimeout(begin, 2600);                                     // safety: start even if a page is slow
+  }
+  function begin() {
+    if (started || !on) return; started = true;
+    main.style.maxHeight = main.offsetHeight + "px"; void main.offsetHeight;
+    main.classList.add("md-away"); box.style.maxHeight = "2400px"; void box.offsetHeight; box.classList.add("open");
+    setTimeout(function () { if (!on || !box) return; var top = box.getBoundingClientRect().top + window.pageYOffset - 90; window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); }, 450);
+  }
+  function leave() {
+    on = false; sk.classList.remove("md-one-on"); document.body.classList.remove("md-one-on"); lab.textContent = "Read as one page";
+    var b = box; box = null; frames = [];
+    var items = [].slice.call(b.children).reverse(), n = items.length;
+    b.classList.add("out");
+    items.forEach(function (el, k) { setTimeout(function () { el.classList.remove("in"); }, k * 90); });
+    setTimeout(function () {
+      b.classList.remove("open"); b.style.maxHeight = "0px";
+      main.classList.remove("md-away"); main.style.maxHeight = main.scrollHeight + "px";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, n * 90 + 250);
+    setTimeout(function () { main.style.maxHeight = ""; if (b.parentNode) b.parentNode.removeChild(b); }, n * 90 + 1350);
+  }
+  go.addEventListener("click", function () { tray(false); if (on) leave(); else enter(); });
+})();
