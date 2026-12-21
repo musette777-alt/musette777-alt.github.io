@@ -1168,3 +1168,18 @@ html body .welcome .mdname .md-key.has-dot { position: relative; }
 html body .welcome .mdname .md-dot { position: absolute; left: 50%; top: .3em; width: .2em; height: .2em; margin-left: -.1em; border-radius: 50%; background: #1c1a17; opacity: 0; }
 html body .welcome .mdname .md-dot.drop { animation: md-drop .6s ease-in both; }
 html body .welcome .mdname .md-key.x { text-decoration: line-through; text-decoration-thickness: 2px; }
+/* ===== Step 48: Welcome name line draws in after "of", cursor follows the typing, no dot ===== */
+html body .welcome .mdname { border-bottom: 0; text-align: left; position: relative; }
+html body .welcome .mdname .nm { padding-left: 1.2ch; }
+html body .welcome .mdname::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(28,26,23,.88); transform: scaleX(1); transform-origin: left; transition: transform .55s cubic-bezier(.3,.7,.2,1); }
+html body .welcome .mdname.pre::after { transform: scaleX(0); }
+html body .welcome .label.done::after { content: none; }
+html body .welcome .mdname .ncur { display: inline-block; width: 0; position: relative; left: 2px; font-weight: 400; -webkit-text-stroke: 0; text-shadow: none; }
+html body .welcome .mdname .ncur.blink2 { animation: md-cur2 1s steps(1) 2 forwards; }
+@keyframes md-cur2 { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+html body .welcome .enter { isolation: isolate; }
+html body .welcome .enter::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(180deg, #E8AE52, #C8892B); clip-path: circle(0% at 50% 50%); transition: clip-path .28s ease-out; pointer-events: none; }
+html body .welcome .enter.fill::before { clip-path: circle(75% at 50% 50%); }
+html body .welcome .enter.fill, html body .welcome .enter.fill:is(:hover, :focus-visible, :active) { color: #1c1a17 !important; text-shadow: none; }
+html body .welcome .enter.swell { animation: md-swell .85s ease-in-out 2; }
+@keyframes md-swell { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
