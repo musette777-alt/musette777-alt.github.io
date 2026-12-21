@@ -59,3 +59,19 @@ content:
     fields:
       - { name: file, label: Picture, type: image, options: { media: portrait } }
       - { name: alt, label: "Description for screen readers", type: string }
+- name: drawer
+    label: Side drawer (news)
+    type: file
+    path: js/data/drawer.json
+    fields:
+      - name: posts
+        label: Posts (newest first)
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Short name, different for every post (a new name makes the light blink)", type: string }
+          - { name: title, label: Title, type: string }
+          - { name: message, label: "Words (optional)", type: text }
+          - { name: image, label: "Picture (optional)", type: image, options: { path: images/drawer } }
+          - { name: link_text, label: "Button words (optional)", type: string }
+          - { name: link_url, label: "Button link (optional)", type: string }
