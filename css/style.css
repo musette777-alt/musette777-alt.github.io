@@ -1023,3 +1023,28 @@ html body .slide:nth-child(even) .an-paper {
     radial-gradient(ellipse 2.4px 2px at 62% 94%, rgba(188,112,38,.34) 0 65%, transparent 100%),
     repeating-linear-gradient(0deg, rgba(120,90,60,.03) 0 1px, transparent 1px 3px);
 }
+/* ===== Step 31: typed text looks like old typewriter ink (Welcome, Home intro, About biography) ===== */
+@font-face { font-family: "Courier Prime Deep"; src: url("../CourierPrime-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+.welcome .label, #intro, #biography p {
+  font-family: "Courier Prime Deep", "Courier New", monospace; font-style: normal; font-weight: 400; font-size: .9em; letter-spacing: .01em;
+  color: #1c1a17;
+  text-shadow: .3px 0 0 rgba(28,26,23,.32), 0 0 .7px rgba(28,26,23,.38);
+}
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .welcome .label, #intro, #biography p {
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .96  0 0 0 0 .93  0 0 0 0 .88  0 0 0 1.5 -.7'/></filter><filter id='b' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 .96  0 0 0 0 .93  0 0 0 0 .88  0 0 0 1.1 -.5'/></filter><rect width='240' height='240' filter='url(%23n)'/><rect width='240' height='240' filter='url(%23b)'/></svg>") 0 0 / 240px 240px repeat, linear-gradient(#262421, #262421);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+  .welcome .label { letter-spacing: .1em; font-size: 13px; }
+  .welcome .label, #intro, #biography p { filter: drop-shadow(0 0 .45px rgba(26,24,21,.75)) drop-shadow(0 0 1.5px rgba(26,24,21,.22)); }
+  #intro .cur, #biography a, #biography .dropm, #biography p > span { -webkit-text-fill-color: currentColor; }
+}
+
+/* each new letter is struck: a little darker and heavier, then settles */
+.md-key { display: inline-block; -webkit-text-fill-color: currentColor; color: #262421; animation: md-strike .17s ease-out both; }
+@keyframes md-strike {
+  0% { transform: translateY(var(--y, .4px)) rotate(var(--r, 0deg)) scale(1.05); color: #000; text-shadow: 0 0 1.4px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.28); }
+  100% { transform: none; color: #262421; text-shadow: 0 0 .4px rgba(26,24,21,.5); }
+}
