@@ -1141,3 +1141,14 @@ html.md-in-l main, html.md-in-l .site-footer { animation: md-in-l .6s cubic-bezi
 :root:root body .home-hero { padding-bottom: 8px; }
 :root:root body .reading { padding-top: 24px; }
 @media (min-width: 900px) { :root:root body .home-hero { padding-bottom: 24px; } :root:root body .reading { padding-top: 28px; } }
+/* Step 40: page title tags removed (kept for screen readers); content lifted to About's header gap */
+:root:root body .page-head { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:root:root body .page-head + :is(.gallery, .pub-split) { margin-top: 48px; }
+:root:root body .page-head + .gallery { margin-top: 26px; }
+@media (min-width: 641px) { :root:root body .page-head + :is(.gallery, .pub-split) { margin-top: 96px; } :root:root body .page-head + .gallery { margin-top: 78px; } }
+
+/* Raised orange rules between the selected poems */
+:root:root body .pub-split .list li, :root:root body .pub-split .list li:last-child { position: relative; border-bottom: 0; box-shadow: none; padding-bottom: 6px; }
+:root:root body .pub-split .list li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 3px;
+  background: linear-gradient(180deg, #FFD9B4 0, #F2A261 30%, #E07A2E 62%, #B8561A 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 1px 0 rgba(255,255,255,.7), 0 3px 4px -1px rgba(90,45,15,.38), 0 6px 8px -4px rgba(90,45,15,.25); }
