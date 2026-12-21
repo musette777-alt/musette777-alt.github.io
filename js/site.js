@@ -788,7 +788,7 @@ setTimeout(function () {
   document.head.appendChild(css);
 
   fetch("/js/data/drawer.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    var posts = d && (d.posts || (d.message ? [d] : [])) || [];
+    var PG = { "home": "home", "poetry": "poetry", "visual-art": "visual_art", "photography": "photography", "off-the-page": "off_the_page", "about": "about" }, seg = location.pathname.split("/").filter(Boolean)[0] || "", posts = (d && PG[seg] && d[PG[seg]]) || [];
     posts = posts.filter(function (q) { return q && (q.message || q.image || q.title); });
     if (!posts.length) return;
     function pid(q) { return String(q.id || q.title || q.message || q.image); }
