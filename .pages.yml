@@ -76,3 +76,17 @@ content:
           - { name: image, label: "Picture (optional)", type: image, options: { path: images/drawer } }
           - { name: link_text, label: "Button words (optional)", type: string }
           - { name: link_url, label: "Button link (optional)", type: string }
+
+  - name: latest
+    label: Latest strip (home page)
+    type: file
+    path: js/data/latest.json
+    fields:
+      - name: items
+        label: "Updates (top one shows first)"
+        type: object
+        list: true
+        fields:
+          - { name: text, label: "Update (use *stars* around a title to italicize it)", type: string }
+          - { name: date, label: "Date (optional)", type: string }
+          - { name: link, label: "Link (optional)", type: string }
