@@ -120,3 +120,41 @@ content:
           - { name: poet, label: Poet, type: string }
           - { name: journal, label: "Where it appeared", type: string }
           - { name: link, label: "Link to read it", type: string }
+
+  - name: selected
+    label: Selected publications (Poetry page)
+    type: file
+    path: js/data/selected.json
+    fields:
+      - name: items
+        label: "Poems (top one shows first)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Poem title", type: string }
+          - { name: journal, label: "Where it appeared", type: string }
+          - { name: link, label: "Link", type: string }
+
+  - name: bio
+    label: Biography (About page)
+    type: file
+    path: js/data/bio.json
+    fields:
+      - name: items
+        label: "Paragraphs (use *stars* around a title to italicize it)"
+        type: object
+        list: true
+        fields:
+          - { name: paragraph, label: Paragraph, type: text }
+
+  - name: intro
+    label: Home page typed line
+    type: file
+    path: js/data/intro.json
+    fields:
+      - name: items
+        label: "The line (one only)"
+        type: object
+        list: true
+        fields:
+          - { name: intro, label: "Typed line (no quote marks)", type: text }
