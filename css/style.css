@@ -1201,3 +1201,127 @@ html body .welcome .enter.swell { animation: md-swell .85s ease-in-out 2; }
 @media (min-width: 641px) { :root:root body .pub-split.pub-one { grid-template-columns: minmax(0, 560px); } }
 /* ===== Step 51: more room between Selected publications and Reading ===== */
 :root:root body .pub-split.pub-one { margin-top: 54px; }
+/* ===== Step 52: real glass. Nearly clear body, polished edges, thickness, crisp reflections ===== */
+:root {
+  /* body: almost no milk. A trace of warmth at the foot, where light gathers */
+  --g-body: linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.015) 38%, rgba(255,222,180,.07) 100%);
+  /* one broad, edgeless glow of light at the upper left: no beams, no stripes */
+  --g-streak: radial-gradient(95% 75% at 5% 0%, rgba(255,255,255,.13), rgba(255,255,255,0) 62%);
+  /* polished edge: bright upper-left, amber lower-right, a thin band of thickness inside */
+  --g-rim:
+    inset 0 0 0 1px rgba(255,255,255,.72),
+    inset 1.5px 1.5px 0 rgba(255,255,255,.98),
+    inset -1.5px -1.5px 0 var(--gl-caustic, rgba(255,203,140,.55)),
+    inset 0 0 0 5px rgba(255,255,255,.06),
+    inset 6px 6px 9px -7px rgba(255,255,255,.75),
+    inset -7px -7px 11px -9px rgba(214,140,70,.5);
+  --g-drop: 0 1px 1px rgba(60,40,20,.16), 0 14px 22px -14px rgba(60,40,20,.30), 0 36px 52px -30px rgba(60,40,20,.32);
+}
+
+/* 1. Header: a clear pane. The ants walk beneath it. */
+:root:root body .md-ants { z-index: 0; opacity: .96; }
+:root:root body .site-header::before {
+  background: var(--g-streak), var(--g-body) !important;
+  -webkit-backdrop-filter: blur(.5px) saturate(1.3) contrast(1.03) !important;
+          backdrop-filter: blur(.5px) saturate(1.3) contrast(1.03) !important;
+  border: 0 !important;
+  box-shadow: var(--g-rim), var(--g-drop) !important;
+}
+:root:root body .md-glass-light::before { opacity: .55; }
+
+/* 3. Cards and panels: clear glass lying on the paper beneath */
+:root:root body :is(.listen-card, #reading-books li, .fav-poem, .pub-split > .section, .site-footer .wrap, .latest-strip, .write-to) {
+  background: var(--g-streak), var(--g-body) !important;
+  border-color: transparent !important;
+  box-shadow: var(--g-rim), var(--g-drop) !important;
+}
+:root:root body :is(#reading-books li, .fav-poem) { border-radius: 4px 12px 12px 12px; }
+:root:root body .latest-strip .lt-label { background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,226,190,.30)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 -6px 8px -6px rgba(214,140,70,.4); }
+
+/* 4. Artwork and photographs: clear protective glass. Only an edge and two faint reflections; never a veil. */
+:root:root body .gcase {
+  border-radius: 6px;
+  background: radial-gradient(95% 70% at 4% 0%, rgba(255,255,255,.05), rgba(255,255,255,0) 60%) !important;
+  box-shadow: var(--g-rim), 0 1px 1px rgba(60,40,20,.18), 0 20px 34px -20px rgba(60,40,20,.42) !important;
+}
+
+/* 4b. The scrolling list in Selected publications: a clear inner pane, text only fades at the very ends */
+:root:root body .pub-glass {
+  background:
+    linear-gradient(180deg, rgba(251,246,238,.80), rgba(251,246,238,.10) 14%, rgba(255,255,255,0) 24%, rgba(255,255,255,0) 78%, rgba(251,246,238,.12) 88%, rgba(251,246,238,.80))  !important;
+  border-radius: 6px; box-shadow: var(--g-rim) !important;
+}
+:root:root body .pub-split > .section > div[style*="360px"] { border-radius: 6px; }
+
+/* 5. Caption papers: a narrow strip of clear glass lies across the top, the paper grain shows through it */
+:root:root body .gallery .an-slot { position: relative; }
+:root:root body .gallery .an-slot::after {
+  content: ""; position: absolute; z-index: 4; left: -8px; right: -8px; top: -4px; height: 20px; pointer-events: none; border-radius: 3px;
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.02) 60%, rgba(255,214,170,.12));
+  -webkit-backdrop-filter: blur(.4px) saturate(1.2); backdrop-filter: blur(.4px) saturate(1.2);
+  box-shadow: var(--g-rim), 0 6px 10px -6px rgba(60,40,20,.34);
+}
+
+/* 6. Gallery buttons: small clear lenses */
+:root:root body .gallery .car-btn {
+  background: radial-gradient(70% 55% at 35% 22%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%), var(--g-body) !important;
+  -webkit-backdrop-filter: blur(.5px) saturate(1.3); backdrop-filter: blur(.5px) saturate(1.3);
+  border: 0 !important;
+  box-shadow: var(--g-rim), 0 1px 1px rgba(60,40,20,.2), 0 8px 12px -6px rgba(60,40,20,.3) !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+:root:root body .gallery .car-btn:hover:not(:disabled) { transform: translateY(-1px); }
+
+/* 8. Drawer: a clear tab and a thicker pane (it carries text, so a little more body) */
+:root:root body .md-dw-tab {
+  background: radial-gradient(70% 40% at 40% 18%, rgba(255,255,255,.5), rgba(255,255,255,0) 70%), var(--g-body) !important;
+  -webkit-backdrop-filter: blur(.5px) saturate(1.3); backdrop-filter: blur(.5px) saturate(1.3);
+  border: 0; border-radius: 6px 0 0 6px;
+  box-shadow: var(--g-rim), -4px 8px 14px -8px rgba(60,40,20,.34) !important;
+}
+:root:root body .md-dw {
+  background: var(--g-streak), linear-gradient(180deg, rgba(255,251,245,.66), rgba(250,238,222,.52)) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(1.3); backdrop-filter: blur(5px) saturate(1.3);
+  border: 0; border-radius: 6px 0 0 6px;
+  box-shadow: var(--g-rim), -12px 18px 34px -16px rgba(60,40,20,.4) !important;
+}
+
+/* 9. Section tabs keep their paper; they only gain a polished upper edge */
+:root:root body .pub-split > .section > .section-head h2, :root:root body .reading-col .section-head h2 {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 8px -7px rgba(214,140,70,.35), 0 -3px 8px -5px rgba(60,40,20,.18);
+}
+
+@media (prefers-reduced-motion: reduce) { :root:root body .gallery .car-btn { transition: none; } }
+
+/* Evening: same clear glass, still tinted by the sunset colours through the rim and caustic variables */
+html.md-dusk:root body :is(.listen-card, #reading-books li, .fav-poem, .pub-split > .section, .site-footer .wrap, .latest-strip, .write-to) {
+  background: var(--g-streak), var(--g-body) !important; box-shadow: var(--g-rim), var(--g-drop) !important;
+}
+html.md-dusk:root body .site-header::before {
+  background: var(--g-streak), linear-gradient(180deg, rgba(255,226,196,.16), rgba(255,200,150,.10) 60%, rgba(255,176,120,.16)) !important;
+  box-shadow: var(--g-rim), var(--g-drop) !important;
+}
+
+/* ===== Step 53: clearer, richer, finer background; crisp type ===== */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-kerning: normal; }
+img { image-rendering: auto; }
+
+/* A luminous room, not a wash: warm light falls from the upper left, amber deepens toward the lower right.
+   Fewer white overlays, so the ivory keeps its colour. */
+:root:root body::before {
+  background:
+    radial-gradient(62% 50% at 4% 0%, rgba(255,244,222,.92), rgba(255,244,222,0) 72%),
+    radial-gradient(44% 38% at 96% 10%, rgba(244,198,166,.55), rgba(244,198,166,0) 74%),
+    radial-gradient(60% 50% at 86% 96%, rgba(232,196,158,.62), rgba(232,196,158,0) 74%),
+    radial-gradient(48% 40% at 10% 78%, rgba(250,224,200,.60), rgba(250,224,200,0) 72%),
+    linear-gradient(112deg, rgba(255,250,240,0) 24%, rgba(255,250,240,.26) 36%, rgba(255,250,240,0) 46%),
+    linear-gradient(180deg, #F9F1E4 0%, #F3E8D7 55%, #EDDfCB 100%);
+}
+/* The grain exists only to stop gradient banding: it is nearly invisible now */
+:root:root body::after { opacity: .16; }
+
+/* Only the glass blurs, never the page: keep every blurred pane small and local */
+:root:root body .gallery .car-btn { -webkit-backdrop-filter: blur(.5px) saturate(1.3); backdrop-filter: blur(.5px) saturate(1.3); }
+
+/* Typewriter text: a crisp double-strike instead of a blurred ink halo */
+:root:root body :is(.welcome .label, #intro) { text-shadow: .25px 0 0 rgba(28,26,23,.6) !important; filter: none !important; }
