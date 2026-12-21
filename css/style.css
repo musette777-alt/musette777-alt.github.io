@@ -989,3 +989,37 @@ html body .gallery .piece-open img { max-height: clamp(300px, 68vh, 760px); }
 html body .gallery .car-nav { padding-top: 6px; }
 @media (max-width: 600px) { html body .gallery .piece-open img { max-height: min(62vh, 480px); } }
 @media (prefers-reduced-motion: reduce) { html body .gallery .track { transition: none; } }
+/* ===== Step 30: wax seal and a few paint traces on the caption papers ===== */
+html body .an-paper .s {
+  position: absolute; right: 8px; bottom: 11px; width: 42px; height: 42px; border: 0; border-radius: 0; box-shadow: none; transform: rotate(-9deg);
+  display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 15px; letter-spacing: 0;
+  color: #A84C17; text-shadow: -.5px -.6px 0 rgba(255,205,160,.8), .7px .9px .7px rgba(45,15,0,.8); padding-bottom: 1px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>%0A<defs>%0A<radialGradient id='w' cx='34%25' cy='28%25' r='85%25'><stop offset='0' stop-color='%23E0803A'/><stop offset='.38' stop-color='%23B8561A'/><stop offset='.75' stop-color='%238A3A11'/><stop offset='1' stop-color='%235E2509'/></radialGradient>%0A<linearGradient id='e' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFC58E' stop-opacity='.85'/><stop offset='.5' stop-color='%23FFC58E' stop-opacity='0'/><stop offset='1' stop-color='%232E0F00' stop-opacity='.7'/></linearGradient>%0A<linearGradient id='f' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235A2208'/><stop offset='1' stop-color='%23C0631F'/></linearGradient>%0A<linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23F0A163' stop-opacity='.9'/><stop offset='1' stop-color='%233C1500' stop-opacity='.8'/></linearGradient>%0A</defs>%0A<path d='M50.0 11.0 C56.9 11.3 65.9 9.1 72.5 11.0 C79.1 12.9 85.6 17.6 89.3 22.5 C93.1 27.4 95.6 34.3 95.0 40.4 C94.4 46.6 88.6 52.5 85.7 59.6 C82.8 66.7 82.0 77.0 77.6 82.9 C73.3 88.8 66.2 94.1 59.6 95.0 C52.9 95.8 45.3 90.8 37.6 88.0 C30.0 85.3 17.8 83.8 13.8 78.3 C9.7 72.8 13.2 63.3 13.4 55.1 C13.5 47.0 11.6 37.2 14.5 29.5 C17.4 21.8 25.1 12.3 31.0 9.2 C36.9 6.1 43.1 10.7 50.0 11.0Z' fill='url(%23w)'/>%0A<ellipse cx='80' cy='83' rx='9' ry='6.5' transform='rotate(35 80 83)' fill='url(%23w)'/>%0A<ellipse cx='80' cy='83' rx='9' ry='6.5' transform='rotate(35 80 83)' fill='none' stroke='url(%23e)' stroke-width='1' opacity='.6'/>%0A<path d='M49.4 14.3 C55.6 14.6 63.8 12.6 69.7 14.3 C75.5 16.0 81.4 20.2 84.8 24.6 C88.2 29.0 90.4 35.2 89.9 40.8 C89.4 46.4 84.2 51.6 81.6 58.0 C79.0 64.4 78.2 73.7 74.3 79.0 C70.3 84.4 64.0 89.1 58.0 89.9 C52.0 90.7 45.1 86.1 38.3 83.6 C31.4 81.1 20.4 79.8 16.8 74.9 C13.1 70.0 16.3 61.4 16.4 54.0 C16.5 46.7 14.8 37.8 17.4 30.9 C20.1 24.1 27.0 15.5 32.3 12.7 C37.6 9.9 43.2 14.0 49.4 14.3Z' fill='none' stroke='url(%23e)' stroke-width='2.6'/>%0A<path d='M50.0 11.0 C56.9 11.3 65.9 9.1 72.5 11.0 C79.1 12.9 85.6 17.6 89.3 22.5 C93.1 27.4 95.6 34.3 95.0 40.4 C94.4 46.6 88.6 52.5 85.7 59.6 C82.8 66.7 82.0 77.0 77.6 82.9 C73.3 88.8 66.2 94.1 59.6 95.0 C52.9 95.8 45.3 90.8 37.6 88.0 C30.0 85.3 17.8 83.8 13.8 78.3 C9.7 72.8 13.2 63.3 13.4 55.1 C13.5 47.0 11.6 37.2 14.5 29.5 C17.4 21.8 25.1 12.3 31.0 9.2 C36.9 6.1 43.1 10.7 50.0 11.0Z' fill='none' stroke='url(%23e)' stroke-width='1.1' opacity='.7'/>%0A<circle cx='50' cy='50' r='31' fill='url(%23f)'/>%0A<circle cx='50' cy='50' r='31' fill='none' stroke='url(%23g)' stroke-width='2.2'/>%0A<ellipse cx='54' cy='55' rx='24' ry='22' fill='%23B8561A' opacity='.18'/>%0A</svg>") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(50,20,5,.5)) drop-shadow(0 3px 3px rgba(50,20,5,.2));
+}
+html body .an-paper .s::before, html body .an-paper .s::after { content: none; }
+html body .an-card .s { right: 7px; bottom: 11px; width: 33px; height: 33px; font-size: 11.5px; }
+html body .an-slot .s { right: 10px; bottom: 12px; width: 46px; height: 46px; font-size: 16px; }
+html body .an-paper { padding-bottom: 50px; }
+html body .an-slot .an-paper { padding-bottom: 58px; }
+html body .an-paper.short, html body .an-slot .an-paper.short { padding-bottom: 50px; }
+/* on the laptop the paper sits beside the glass case, not under its edge */
+html body .an-card { margin-left: 28px; }
+/* small accidental traces of paint */
+html body .an-paper {
+  background-image:
+    radial-gradient(ellipse 4.5px 3px at 93% 7%, rgba(188,112,38,.42) 0 55%, rgba(188,112,38,.14) 80%, transparent 100%),
+    radial-gradient(ellipse 1.6px 1.4px at 88% 11%, rgba(188,112,38,.38) 0 70%, transparent 100%),
+    radial-gradient(ellipse 7px 3px at 5% 61%, rgba(70,98,112,.2) 0 50%, rgba(70,98,112,.07) 85%, transparent 100%),
+    radial-gradient(ellipse 2px 1.6px at 3% 55%, rgba(70,98,112,.3) 0 70%, transparent 100%),
+    radial-gradient(ellipse 3px 2.2px at 38% 96%, rgba(150,52,34,.3) 0 60%, transparent 100%),
+    repeating-linear-gradient(0deg, rgba(120,90,60,.03) 0 1px, transparent 1px 3px);
+}
+html body .slide:nth-child(even) .an-paper {
+  background-image:
+    radial-gradient(ellipse 5px 3.2px at 7% 9%, rgba(120,96,60,.3) 0 55%, rgba(120,96,60,.1) 82%, transparent 100%),
+    radial-gradient(ellipse 1.5px 1.3px at 12% 5%, rgba(120,96,60,.34) 0 70%, transparent 100%),
+    radial-gradient(ellipse 6px 2.6px at 95% 52%, rgba(176,64,38,.24) 0 50%, rgba(176,64,38,.08) 85%, transparent 100%),
+    radial-gradient(ellipse 2.4px 2px at 62% 94%, rgba(188,112,38,.34) 0 65%, transparent 100%),
+    repeating-linear-gradient(0deg, rgba(120,90,60,.03) 0 1px, transparent 1px 3px);
+}
