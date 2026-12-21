@@ -1111,3 +1111,29 @@ html.md-in-l main, html.md-in-l .site-footer { animation: md-in-l .6s cubic-bezi
 @keyframes md-in-r { from { opacity: 0; transform: perspective(1400px) translateX(34%) rotateY(-12deg); } to { opacity: 1; transform: none; } }
 @keyframes md-in-l { from { opacity: 0; transform: perspective(1400px) translateX(-34%) rotateY(12deg); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html.md-in-r main, html.md-in-r .site-footer, html.md-in-l main, html.md-in-l .site-footer { animation: none; } }
+/* ===== Step 37: section headings become glass folder tabs on their cards ===== */
+:root:root body .reading { gap: 30px 34px; padding-top: 44px; }
+:root:root body .reading-col { position: relative; --tab: #F6E9DA; --panel-a: #F6E8D8; --panel-b: #EFD9C2; }
+/* the back sheet of glass, seen as a strip above the card and to the right of the tab */
+:root:root body .reading-col::before { content: ""; position: absolute; z-index: 0; left: 22px; right: 0; top: 22px; bottom: 0; border-radius: 22px;
+  background: linear-gradient(180deg, var(--panel-a), var(--panel-b)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.35), 0 10px 18px -12px rgba(60,40,20,.28); }
+:root:root body .reading-col .section-head { position: relative; z-index: 2; display: block; height: 36px; margin: 0; padding: 0 0 0 22px; border: 0; }
+:root:root body .reading-col .section-head h2 { position: relative; display: inline-block; height: 37px; margin: 0; padding: 0 26px 0 46px; border-radius: 18px 18px 0 0; white-space: nowrap; max-width: 100%;
+  font-size: 21px; font-weight: 500; line-height: 37px; letter-spacing: .005em; color: #B34E14; background: linear-gradient(180deg, #FCF4EA, var(--tab));
+  box-shadow: inset 0 1.5px 0 #fff, inset 1.5px 0 0 rgba(255,255,255,.7), -1px 0 0 rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+:root:root body .reading-col .section-head h2::before { content: ""; position: absolute; left: 12px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #B34E14 0 4px, rgba(179,78,20,0) 4.6px), radial-gradient(circle at 35% 30%, #fff, #F9E3CD 70%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(184,86,26,.22), 0 1px 2px rgba(120,70,30,.22); }
+/* the curve where the tab meets the sheet behind it */
+:root:root body .reading-col .section-head h2::after { content: ""; position: absolute; left: 100%; top: 12px; width: 10px; height: 10px; background: radial-gradient(circle at 100% 0, transparent 9.5px, var(--panel-a) 10px); }
+/* the front card */
+:root:root body .reading-col #reading-books, :root:root body .reading-col #reading-poem { position: relative; z-index: 2; margin: 0; }
+:root:root body #reading-books li, :root:root body .fav-poem { border-radius: 4px 22px 22px 22px; padding-left: 34px; padding-right: 34px; }
+:root:root body #reading-books .row { padding: 24px 0; }
+:root:root body .fav-poem { padding-top: 26px; padding-bottom: 26px; gap: 12px; }
+/* the beads sit in a little glass pill on the card's left edge */
+:root:root body .reading-col #reading-books::before, :root:root body .reading-col #reading-poem::before { content: ""; position: absolute; z-index: 0; left: 0; top: 50%; width: 27px; height: 92px; margin-top: -46px; border-radius: 22px 0 0 22px;
+  background: linear-gradient(180deg, var(--panel-a), var(--panel-b)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.9), 0 8px 14px -10px rgba(60,40,20,.3); }
+
+:root:root body #reading-books li, :root:root body .fav-poem { position: relative; z-index: 1; }
+:root:root body .reading-col #reading-books > div, :root:root body .reading-col #reading-poem > div:not(.fav-poem) { z-index: 3; }
