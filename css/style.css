@@ -1325,3 +1325,17 @@ img { image-rendering: auto; }
 
 /* Typewriter text: a crisp double-strike instead of a blurred ink halo */
 :root:root body :is(.welcome .label, #intro) { text-shadow: .25px 0 0 rgba(28,26,23,.6) !important; filter: none !important; }
+/* ===== Step 54: take the soft light patches off the glass ===== */
+/* header: no hazy reflection or caustic patches; the edge highlights stay */
+:root:root body .md-glass-light::before, :root:root body .md-glass-light::after { content: none; }
+/* the scrolling list: no blurred bands (they smear on iPhones), only a clean fade at the ends */
+:root:root body .pub-glass::before, :root:root body .pub-glass::after { content: none; }
+/* the one broad glow becomes smaller and fainter */
+:root { --g-streak: radial-gradient(60% 45% at 4% 0%, rgba(255,255,255,.07), rgba(255,255,255,0) 70%); }
+/* the quick shimmers that cross the glass on arrival or touch: far fainter */
+:root:root body .gcase .sw { background: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.12) 46%, rgba(255,250,240,.04) 51%, transparent 60%) no-repeat !important; background-size: 260% 100% !important; }
+section[aria-labelledby="h-readings"] > div:not(.section-head)::after { background: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.12) 46%, rgba(255,250,240,.04) 51%, transparent 60%) no-repeat !important; background-size: 260% 100% !important; }
+:root:root body .md-hsweep { opacity: .35 !important; }
+
+/* the back sheet behind Selected publications ran only part way down and left a line across the card: let it run the full height */
+:root:root body .pub-split > .section::before { bottom: 0; border-radius: 22px; }
