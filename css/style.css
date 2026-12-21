@@ -1186,3 +1186,16 @@ html body .welcome .enter.swell { animation: md-swell .85s ease-in-out 2; }
 /* ===== Step 49: the original thin orange lines between the selected poems are back ===== */
 :root:root body .pub-split .list li, :root:root body .pub-split .list li:last-child { position: static; padding-bottom: 0; border-bottom: 1px solid rgba(224,122,46,.62); box-shadow: 0 3px 5px -4px rgba(224,122,46,.75); }
 :root:root body .pub-split .list li::after { content: none; }
+/* ===== Step 50: folder-tab headings on the Poetry page cards (Selected, Forthcoming, Reading) ===== */
+:root:root body .pub-split > .section { --tab: #F6E9DA; --panel-a: #F6E8D8; --panel-b: #EFD9C2; margin-top: 38px; padding-top: 30px; }
+:root:root body .pub-split > .section::before { content: ""; position: absolute; z-index: -1; left: 22px; right: 0; top: -22px; bottom: 40%; border-radius: 22px 22px 0 0;
+  background: linear-gradient(180deg, var(--panel-a), var(--panel-b)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.35), 0 -6px 14px -10px rgba(60,40,20,.25); }
+:root:root body .pub-split > .section > .section-head { position: static; height: 0; margin: 0; padding: 0; border: 0; }
+:root:root body .pub-split > .section > .section-head h2 { position: absolute; top: -36px; left: 22px; z-index: 2; display: block; height: 37px; margin: 0; padding: 0 26px 0 46px; border-radius: 18px 18px 0 0; white-space: nowrap; max-width: calc(100% - 22px);
+  font-size: 21px; font-weight: 500; line-height: 37px; letter-spacing: .005em; color: #B34E14; background: linear-gradient(180deg, #FCF4EA, var(--tab));
+  box-shadow: inset 0 1.5px 0 #fff, inset 1.5px 0 0 rgba(255,255,255,.7); text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+:root:root body .pub-split > .section > .section-head h2::before { content: ""; position: absolute; left: 12px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #B34E14 0 4px, rgba(179,78,20,0) 4.6px), radial-gradient(circle at 35% 30%, #fff, #F9E3CD 70%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(184,86,26,.22), 0 1px 2px rgba(120,70,30,.22); }
+@media (max-width: 640px) { :root:root body .pub-split > .section { padding-top: 22px; } }
+@media (min-width: 641px) { :root:root body .pub-split.pub-one { grid-template-columns: minmax(0, 560px); } }
