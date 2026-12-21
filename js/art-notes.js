@@ -6,7 +6,7 @@
    If the sheet can't be reached, the details in js/data/artwork.js are used.
    ========================================================================== */
 (function () {
-  var SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxaEQEV7IGQ2kM_ZenHYDS_6Rf8-7giq6KaCMxeCTno-XxQfsIy9XqHGpnbBAneIRllpT7pOvK-adf/pub?gid=0&single=true&output=csv";
+  var SHEET = "";
   var PAGES = [["art-gallery", "ARTWORK"], ["photo-gallery", "PHOTOGRAPHY"], ["off-gallery", "OFF_THE_PAGE"]];
   var gal = null, data = null;
   PAGES.forEach(function (p) { var el = document.getElementById(p[0]); if (el && !gal && window[p[1]]) { gal = el; data = window[p[1]]; } });
