@@ -59,7 +59,8 @@ content:
     fields:
       - { name: file, label: Picture, type: image, options: { media: portrait } }
       - { name: alt, label: "Description for screen readers", type: string }
-- name: drawer
+
+  - name: drawer
     label: Side drawer (news)
     type: file
     path: js/data/drawer.json
