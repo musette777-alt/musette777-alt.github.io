@@ -1053,3 +1053,5 @@ html body .slide:nth-child(even) .an-paper {
 
 /* the typewriter face on "Write to me at" */
 html body .write-to, html body .write-to a, html body .write-to .w { font-family: "Courier Prime Deep", "Courier New", monospace; font-style: normal; font-size: 17px; letter-spacing: 0; }
+/* ===== Step 34: the Sankofa bird on the welcome page, a little smaller ===== */
+html body .welcome .sankofa { width: 190px !important; max-width: 46vw !important; }
