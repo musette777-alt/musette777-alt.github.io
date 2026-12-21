@@ -37,6 +37,18 @@
   }
 
   function get(key) {
+    return fetch("/js/data/" + key + ".json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var it = d && d.items;
+        if (!it || !it.length) return getSheet(key);
+        return it.map(function (o) { var x = {}; Object.keys(o).forEach(function (k) { x[k.toLowerCase()] = String(o[k] == null ? "" : o[k]).trim(); }); return x; })
+          .filter(function (o) { return Object.keys(o).some(function (k) { return o[k]; }); });
+      })
+      .catch(function () { return getSheet(key); });
+  }
+
+  function getSheet(key) {
     var url = SHEETS[key];
     if (!url || url.indexOf("http") !== 0) return Promise.resolve(null);
     return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
