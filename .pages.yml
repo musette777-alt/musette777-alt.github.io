@@ -90,3 +90,33 @@ content:
           - { name: text, label: "Update (use *stars* around a title to italicize it)", type: string }
           - { name: date, label: "Date (optional)", type: string }
           - { name: link, label: "Link (optional)", type: string }
+
+  - name: desk
+    label: On my desk (home page)
+    type: file
+    path: js/data/desk.json
+    fields:
+      - name: items
+        label: "Books (top one shows first)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: author, label: Author, type: string }
+          - { name: cover, label: "Cover (file name in images/books, or a web link; optional)", type: string }
+          - { name: link, label: "Link (optional)", type: string }
+
+  - name: poems
+    label: Poems I can't put down (home page)
+    type: file
+    path: js/data/poems.json
+    fields:
+      - name: items
+        label: "Poems (top one shows first)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Poem title", type: string }
+          - { name: poet, label: Poet, type: string }
+          - { name: journal, label: "Where it appeared", type: string }
+          - { name: link, label: "Link to read it", type: string }
