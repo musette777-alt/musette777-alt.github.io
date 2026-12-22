@@ -1,28 +1,9 @@
 [
   {
-    "file": "images/photography/IMG_20240728_210426.jpeg",
-    "title": "Empty chair",
-    "alt": "An empty chair in an empty, dim room with a stream of light",
-    "year": "2023",
-    "place": "Ungwan Boro, Kaduna"
-  },
-  {
     "file": "images/photography/IMG_20240729_103550.png",
     "title": "How to Bury Your Face: A Self portrait",
     "year": "2021",
     "place": "Zaria"
-  },
-  {
-    "file": "images/photography/IMG_20240727_205628.jpeg",
-    "title": "Calabash",
-    "year": "2019",
-    "place": "Kaduna"
-  },
-  {
-    "file": "images/photography/IMG_20240724_135622.jpeg",
-    "title": "Earthen Pots",
-    "year": "2019",
-    "place": "Kaduna"
   },
   {
     "file": "images/photography/IMG_20240727_204353.jpeg",
@@ -31,27 +12,24 @@
     "place": "Kaduna"
   },
   {
-    "file": "images/photography/IMG_20240724_215313.jpeg",
-    "title": "How to carry water",
-    "year": "2023"
-  },
-  {
-    "file": "images/photography/IMG_20240724_135402.jpeg",
-    "title": "Gaku404",
-    "year": "2022",
-    "place": "Zaria",
-    "description": "Reference picture of my painting on the cover of SmokeLong Quarterly. "
-  },
-  {
-    "file": "images/photography/IMG_20240729_104406.png",
-    "title": "Heirloom",
-    "year": "2020",
-    "place": "Kaduna"
+    "file": "images/photography/IMG_20240728_210426.jpeg",
+    "title": "Empty chair",
+    "alt": "An empty chair in an empty, dim room with a stream of light",
+    "year": "2023",
+    "place": "Ungwan Boro, Kaduna"
   },
   {
     "file": "images/photography/IMG_20240724_134931.jpeg",
     "title": "A Songbird’s POV",
     "year": "2021",
     "place": "Samaru, Zaria"
+  },
+  {
+    "file": "images/photography/1687941672014.jpeg",
+    "title": "Lamplight",
+    "alt": "A bright kerosene lantern set on a cement floor. ",
+    "year": "2020",
+    "place": "Eku, Delta State. ",
+    "description": "I wrote a poem in its light, and burned it after reading it aloud. It was a week before my father’s interment. "
   }
 ]
