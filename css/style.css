@@ -1426,3 +1426,19 @@ html:not(.md-dusk):root body::before {
     radial-gradient(48% 40% at 10% 78%, rgba(246,240,230,.60), rgba(255,255,255,0) 72%),
     linear-gradient(180deg, #F8F5EE 0%, #F1EDE4 55%, #E9E4D8 100%);
 }
+/* ===== Step 59: headings become floating glass pills that straddle the top edge of each card (the extra back sheet is gone; card and beads stay), plus an amber ribbon bookmark hanging from each card ===== */
+html:root:root body .reading-col .section-head { height: 22px; padding: 0 0 0 26px; z-index: 6; }
+html:root:root body .reading-col::before { display: none; }
+html:root:root body .reading-col .section-head h2 {
+  height: 38px; line-height: 38px; padding: 0 28px 0 48px; font-size: 20px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(250,244,236,.90) 60%, rgba(244,234,222,.88));
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(176,140,104,.30), 0 1px 2px rgba(80,55,30,.16), 0 10px 16px -8px rgba(80,55,30,.30);
+  text-shadow: none;
+}
+html:root:root body .reading-col .section-head h2::before { left: 14px; }
+html:root:root body .reading-col .section-head h2::after { display: none; }
+html:root:root body .reading-col :is(#reading-books li, .fav-poem) { padding-top: 38px; }
+html:root:root body .reading-col #reading-books .row { padding-top: 20px; }
+/* the amber ribbon bookmark hanging from the top-right edge of the card */
+html:root:root body .reading-col .section-head::after { content: ""; position: absolute; z-index: 7; right: 18px; top: 22px; width: 16px; height: 46px;
+  background: linear-gradient(90deg, #EE8F40, #D4691F 55%, #B9561A); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); filter: drop-shadow(0 3px 2px rgba(90,45,15,.35)); pointer-events: none; }
