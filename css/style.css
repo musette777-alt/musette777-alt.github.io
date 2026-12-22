@@ -1472,3 +1472,58 @@ html body .welcome .enter.fill::before { clip-path: polygon(0 100%,0.0% -16.0%,4
   100% { clip-path: polygon(0 100%,0.0% -16.0%,4.2% -16.0%,8.3% -16.0%,12.5% -16.0%,16.7% -16.0%,20.8% -16.0%,25.0% -16.0%,29.2% -16.0%,33.3% -16.0%,37.5% -16.0%,41.7% -16.0%,45.8% -16.0%,50.0% -16.0%,54.2% -16.0%,58.3% -16.0%,62.5% -16.0%,66.7% -16.0%,70.8% -16.0%,75.0% -16.0%,79.2% -16.0%,83.3% -16.0%,87.5% -16.0%,91.7% -16.0%,95.8% -16.0%,100.0% -16.0%,100% 100%); }
 }
 @media (prefers-reduced-motion: reduce) { html body .welcome .enter.fill::before { animation: none; } }
+/* ===== Step 62: header and footer become raised glass tubes. The ants live beneath the glass; at sunset a soft orange glow comes from inside ===== */
+
+/* ---- the ants: seen THROUGH glass, not walking on it (no cast shadow, slightly softened, tinted by the glass above) ---- */
+html:root:root body .md-ants { z-index: 0; opacity: .9; }
+html:root:root body .md-ant { filter: blur(.22px) saturate(.9) contrast(.95); }
+
+/* ---- header: the tube. Layers above the ants: inner glow, top specular, lower refraction ---- */
+html:root:root body .site-header::before {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.04) 30%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.14) 100%) !important;
+  -webkit-backdrop-filter: blur(.9px) saturate(1.35) contrast(1.04) !important; backdrop-filter: blur(.9px) saturate(1.35) contrast(1.04) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 0 5px 7px -3px rgba(255,255,255,.55),
+    inset 1.5px 0 0 rgba(255,255,255,.6), inset -1.5px 0 0 rgba(255,255,255,.3),
+    inset 0 -2px 0 rgba(255,255,255,.65),
+    inset 0 -3.5px 2.5px -1px var(--gl-lo),
+    inset 0 -18px 24px -16px var(--gl-lo),
+    0 1px 1px rgba(60,40,20,.16), 0 12px 18px -10px rgba(60,40,20,.28), 0 30px 46px -26px rgba(60,40,20,.34) !important;
+}
+html:root:root body .site-header::after { border-bottom-color: rgba(70,48,28,.5); }
+html:root:root body .md-glass-light {
+  /* warm glow that lives inside the glass: nothing by day, rises with the sunset */
+  background:
+    radial-gradient(75% 130% at 50% 118%, color-mix(in srgb, rgba(255,146,58,.62) var(--dk), transparent), transparent 70%),
+    radial-gradient(40% 90% at 8% 115%, color-mix(in srgb, rgba(255,170,90,.32) var(--dk), transparent), transparent 70%);
+}
+html:root:root body .md-glass-light::before {
+  content: ""; position: absolute; left: 3.5%; right: 3.5%; top: 5px; height: 24%; border-radius: 999px; opacity: 1;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.14) 72%, rgba(255,255,255,0));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+html:root:root body .md-glass-light::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; opacity: 1; background: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(120,96,72,.07) 55%, rgba(255,255,255,.30) 88%, rgba(255,255,255,.55) 100%);
+}
+
+/* ---- footer: the same tube ---- */
+html:root:root body .site-footer .wrap { isolation: isolate; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.04) 32%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.14)) !important;
+  -webkit-backdrop-filter: blur(.9px) saturate(1.35); backdrop-filter: blur(.9px) saturate(1.35);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.98), inset 0 5px 7px -3px rgba(255,255,255,.55), inset 1.5px 0 0 rgba(255,255,255,.6), inset -1.5px 0 0 rgba(255,255,255,.3),
+    inset 0 -2px 0 rgba(255,255,255,.65), inset 0 -3.5px 2.5px -1px var(--gl-lo), inset 0 -16px 22px -16px var(--gl-lo),
+    0 1px 1px rgba(60,40,20,.16), 0 12px 18px -10px rgba(60,40,20,.26), 0 26px 40px -24px rgba(60,40,20,.30) !important; }
+html:root:root body .site-footer .wrap::before {
+  content: ""; position: absolute; z-index: -1; left: 3.5%; right: 3.5%; top: 4px; height: 24%; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.14) 72%, rgba(255,255,255,0));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+html:root:root body .site-footer .wrap::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(75% 130% at 50% 118%, color-mix(in srgb, rgba(255,146,58,.62) var(--dk), transparent), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,0) 70%, rgba(255,255,255,.30) 90%, rgba(255,255,255,.55));
+}
