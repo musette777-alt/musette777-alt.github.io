@@ -34,7 +34,7 @@
   var parts = slides.map(function (fig, i) {
     var h = document.createElement("div");
     h.className = "an-hanger";
-    h.innerHTML = '<div class="an-cord"></div><button class="an-tag" type="button" aria-expanded="false"><span class="g"></span><span class="b"></span><span class="e"></span><span class="x">About<br>this piece</span></button>';
+    h.innerHTML = '<div class="an-cord"></div><button class="an-tag" type="button" aria-expanded="false"><span class="g"></span><span class="b"></span><span class="e"></span><span class="x">' + (/\/(photography|off-the-page)\//.test(location.pathname) ? 'About<br>this<br>photograph' : 'About<br>this piece') + '</span></button>';
     var c = document.createElement("div");
     c.className = "an-card";
     c.setAttribute("role", "region");
@@ -53,7 +53,7 @@
   function fill() {
     parts.forEach(function (p, i) {
       var n = info[i] || { title: "" };
-      p.card.setAttribute("aria-label", "About " + (n.title || "this piece"));
+      p.card.setAttribute("aria-label", "About " + (n.title || (/\/(photography|off-the-page)\//.test(location.pathname) ? "this photograph" : "this piece")));
       p.card.innerHTML = '<span class="an-pin"></span><button class="an-close" type="button" aria-label="Close">&times;</button><div class="an-paper">' + inner(n) + '</div>';
       p.slot.innerHTML = '<div class="an-paper' + (n.text ? '' : ' short') + '">' + inner(n) + '</div>';
       p.has = has(n); p.title = n.title;
