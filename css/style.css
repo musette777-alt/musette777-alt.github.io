@@ -1527,3 +1527,5 @@ html:root:root body .site-footer .wrap::after {
     radial-gradient(75% 130% at 50% 118%, color-mix(in srgb, rgba(255,146,58,.62) var(--dk), transparent), transparent 70%),
     linear-gradient(180deg, rgba(255,255,255,0) 70%, rgba(255,255,255,.30) 90%, rgba(255,255,255,.55));
 }
+/* ===== Step 64: remove the Sankofa bird and the "Read as one page" button ===== */
+.md-sk { display: none !important; }
