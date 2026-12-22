@@ -1371,3 +1371,44 @@ html body .an-slot p { font-size: 14.5px; }
 html body .an-card p { font-size: 12.5px; line-height: 1.55; }
 html body .an-slot .t { font-size: 22px; }
 @media (max-width: 640px) { html body .an-slot .t { font-size: 20px; } html body .an-slot .m { font-size: 11px; } }
+/* ===== Step 55: "About this piece". Caption papers keep their size but get paper grain and old uneven typewriter ink; the tag you click gets smaller, with cardstock texture ===== */
+@media (min-width: 641px) {
+  /* ---- the caption paper (opened card and the sheet under the frame): same size as before ---- */
+  html body .an-paper::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .85;
+    background-image:
+      radial-gradient(130% 120% at 50% 35%, rgba(255,255,255,0) 58%, rgba(160,118,66,.16) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.02 .7' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .27  0 0 0 .22 -.03'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .20  0 0 0 .20 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  }
+  html body .an-paper .t {
+    font-family: "Courier Prime Deep", ui-monospace, "Courier New", monospace; font-style: normal; font-weight: 400;
+    font-size: 22px; line-height: 1.15; letter-spacing: .01em; margin: 0 0 6px; color: #231b15;
+    text-shadow: .3px 0 0 rgba(35,27,21,.75), -.25px .2px .5px rgba(35,27,21,.4);
+    filter: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='i' x='-4%' y='-12%' width='108%' height='124%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='5' result='n'/><feDisplacementMap in='SourceGraphic' in2='n' scale='1.6' xChannelSelector='R' yChannelSelector='G' result='d'/><feTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='2' seed='11' result='b'/><feColorMatrix in='b' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 .12' result='m'/><feComposite in='d' in2='m' operator='in'/></filter></svg>#i");
+  }
+  html body .an-paper .m {
+    font-family: "Courier Prime Deep", ui-monospace, "Courier New", monospace; font-variant: normal; text-transform: uppercase;
+    font-size: 12px; letter-spacing: .14em; color: #5f5246; text-shadow: .25px 0 0 rgba(95,82,70,.6);
+  }
+  html body .an-card .an-paper .t { font-size: 18px; }
+  html body .an-card .an-paper .m { font-size: 10.5px; letter-spacing: .1em; }
+
+  /* ---- the tag you click: smaller, cardstock, typewriter ink ---- */
+  html body .an-tag { width: 72px; height: 96px; left: -36px; }
+  html body .an-tag .e { top: 8px; width: 14px; height: 14px; margin-left: -7px; }
+  html body .an-tag .b {
+    background-color: #E5D0AA;
+    background-image:
+      radial-gradient(115% 100% at 50% 40%, rgba(255,255,255,0) 48%, rgba(120,80,40,.34) 100%),
+      radial-gradient(circle at 26% 16%, rgba(255,255,255,.30), rgba(255,255,255,0) 55%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .30  0 0 0 0 .17  0 0 0 6 -3.9'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='.9 .05' numOctaves='3' seed='6' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .40  0 0 0 0 .28  0 0 0 0 .15  0 0 0 .32 -.04'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+  }
+  html body .an-tag .x {
+    top: 35px; font-family: "Courier Prime Deep", ui-monospace, "Courier New", monospace; font-style: normal; font-weight: 400;
+    font-size: 9.6px; line-height: 1.45; letter-spacing: 0; color: #1f1710; transform: rotate(-1.6deg);
+    text-shadow: .3px 0 0 rgba(37,28,21,.75), -.25px .2px .5px rgba(37,28,21,.4);
+    filter: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='i' x='-6%' y='-10%' width='112%' height='120%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='5' result='n'/><feDisplacementMap in='SourceGraphic' in2='n' scale='1.5' xChannelSelector='R' yChannelSelector='G' result='d'/><feTurbulence type='fractalNoise' baseFrequency='.07' numOctaves='2' seed='11' result='b'/><feColorMatrix in='b' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 .12' result='m'/><feComposite in='d' in2='m' operator='in'/></filter></svg>#i");
+  }
+}
