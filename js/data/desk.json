@@ -1,22 +1,9 @@
 {
   "items": [
     {
-      "title": "Dear Mothership",
-      "author": "Marcus Wicker",
-      "cover": "dear-mothership.jpg",
-      "link": ""
-    },
-    {
-      "title": "Black Lake",
-      "author": "Emily Skaja",
-      "cover": "black-lake.jpg",
-      "link": ""
-    },
-    {
-      "title": "Help Wanted: Female",
-      "author": "Moira Logan",
-      "cover": "",
-      "link": ""
+      "title": "Modern Poetry from Africa",
+      "author": "Edited by Gerald Moore & Ulli Beier",
+      "cover": "images/books/IMG_4542.jpeg"
     }
   ]
 }
