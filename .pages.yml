@@ -11,6 +11,9 @@ media:
   - name: portrait
     input: images/portrait
     output: images/portrait
+  - name: books
+    input: images/books
+    output: images/books
 
 content:
   - name: artwork
@@ -159,7 +162,7 @@ content:
         fields:
           - { name: title, label: Title, type: string }
           - { name: author, label: Author, type: string }
-          - { name: cover, label: "Cover (file name in images/books, or a web link; optional)", type: string }
+          - { name: cover, label: "Cover (upload a picture, optional)", type: image, options: { media: books } }
           - { name: link, label: "Link (optional)", type: string }
 
   - name: poems
