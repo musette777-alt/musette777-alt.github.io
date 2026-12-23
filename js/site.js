@@ -78,7 +78,7 @@ var ICONS = {
     var books = (READING.books || []).filter(function (b) { return b && b.title; });
     el.innerHTML = books.length ? books.map(function (b) {
       var inner = '<span class="cover" aria-hidden="true"><span class="cover-text">' + esc(b.title) + '</span>' +
-          (b.cover ? '<img src="' + base + 'images/books/' + encodeURIComponent(b.cover) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
+          (b.cover ? '<img src="' + (/^images\//.test(b.cover) ? base + b.cover.split("/").map(encodeURIComponent).join("/") : base + 'images/books/' + encodeURIComponent(b.cover)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
         '<span class="book"><span class="t">' + esc(b.title) + '</span>' + (b.author ? '<span class="pub">' + esc(b.author) + '</span>' : '') + '</span>';
       return '<li>' + (b.url ? '<a class="row" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="row">' + inner + '</div>') + '</li>';
     }).join("") : '<li class="empty-note">Keep an eye out.</li>';
