@@ -1563,3 +1563,5 @@ html body #footer-links a:not(:hover):not(:focus-visible):not(.md-tap) svg * { s
 
 /* 6. other small editorial labels and interface accents */
 html body .listen-btn, html body .car-btn { color: #3E5B46; }
+/* ===== Step 66: the egg is sage green ===== */
+html body #egg, html body .welcome #egg { fill: #879B74 !important; }
