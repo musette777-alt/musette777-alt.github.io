@@ -1,5 +1,20 @@
 [
   {
+    "file": "images/art/A bird in hand.jpeg",
+    "title": "A Bird in the Hand",
+    "alt": "An unspecified bird perched on a left hand",
+    "year": "2023",
+    "medium": "Digital Painting | Autodesk Sketchbook ",
+    "description": "“proverbial saying used to say that it is better to hold onto something one has than to risk losing it by trying to get something better.” —Merriam-Webster"
+  },
+  {
+    "file": "images/art/Freedom.jpeg",
+    "title": "Flyboi",
+    "year": "2022",
+    "medium": "Digital Painting, Autodesk Sketchbook ",
+    "description": "My first digital painting. I’m grateful to see it featured in New Ohio Review."
+  },
+  {
     "file": "images/art/aed0b088-ef21-469a-96e3-03d114811437.png",
     "title": "Levitation ",
     "year": "2023",
@@ -11,13 +26,6 @@
     "year": "2022",
     "medium": "Digital Painting, Autodesk Sketchbook ",
     "description": "This piece references a photograph I took in Benin, Edo State. It’s an attempt at trying to visually articulate the trials of being a firstborn. "
-  },
-  {
-    "file": "images/art/Freedom.jpeg",
-    "title": "Flyboi",
-    "year": "2022",
-    "medium": "Digital Painting, Autodesk Sketchbook ",
-    "description": "My first digital painting. I’m grateful to see it featured in New Ohio Review."
   },
   {
     "file": "images/art/guitarboi.jpeg",
