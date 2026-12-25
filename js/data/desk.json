@@ -1,9 +1,10 @@
 {
   "items": [
     {
-      "title": "Black Skin, White Masks",
-      "author": "Frantz Fanon",
-      "cover": "images/books/IMG_4543.jpeg"
+      "title": "20.35 Africa: An Anthology of Contemporary Poetry",
+      "author": "Guest-edited by Nadra Mabrouk and K. Eltinaé",
+      "cover": "images/books/IMG_4570.jpeg",
+      "link": "https://2035africa.org/anthology/volume-4/"
     },
     {
       "title": "let the dead in",
@@ -16,10 +17,9 @@
       "cover": "images/books/IMG_4542.jpeg"
     },
     {
-      "title": "20.35 Africa: An Anthology of Contemporary Poetry",
-      "author": "Guest-edited by Nadra Mabrouk and K. Eltinaé",
-      "cover": "images/books/IMG_4570.jpeg",
-      "link": "https://2035africa.org/anthology/volume-4/"
+      "title": "Black Skin, White Masks",
+      "author": "Frantz Fanon",
+      "cover": "images/books/IMG_4543.jpeg"
     }
   ]
 }
