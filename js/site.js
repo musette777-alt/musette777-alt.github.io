@@ -989,3 +989,38 @@ setTimeout(function () {
     sync();
   });
 })();
+/* Step 86: the Reading cards turn like pages. Flick left, right, up or down on a card and the page flips to the next or previous piece. */
+setTimeout(function () {
+  if (!Element.prototype.animate) return;
+  ["reading-books", "reading-poem"].forEach(function (id) {
+    var box = document.getElementById(id); if (!box) return;
+    var col = Array.prototype.filter.call(box.children, function (c) { return c.tagName === "DIV" && c.querySelector('[aria-label^="Show item"]'); })[0]; if (!col) return;
+    var btns = Array.prototype.slice.call(col.querySelectorAll('[aria-label^="Show item"]')), n = btns.length, busy = false;
+    box.classList.add("lt-view"); box.style.touchAction = "none"; /* tells the site's page-to-page swipes to leave these cards alone */
+    function cur() { var a = 0; btns.forEach(function (b, i) { if ((b.getAttribute("style") || "").indexOf("137, 157, 118") > -1) a = i; }); return a; }
+    function vis() { return Array.prototype.filter.call(box.children, function (c) { return c !== col && !c.classList.contains("empty-note") && c.style.display !== "none"; })[0]; }
+    function flip(dir, axis) {
+      if (busy) return; busy = true;
+      var out = vis(), rot = axis === "x" ? "rotateX" : "rotateY", org = axis === "x" ? (dir > 0 ? "50% 0" : "50% 100%") : (dir > 0 ? "0 50%" : "100% 50%"), s = dir > 0 ? -1 : 1;
+      var done = function () { busy = false; };
+      if (!out) return done();
+      out.style.transformOrigin = org;
+      var a = out.animate([{ transform: "perspective(1100px) " + rot + "(0)", opacity: 1, filter: "brightness(1)" }, { transform: "perspective(1100px) " + rot + "(" + (s * 82) + "deg)", opacity: .15, filter: "brightness(.82)" }], { duration: 230, easing: "ease-in", fill: "forwards" });
+      a.onfinish = function () {
+        btns[(cur() + (dir > 0 ? 1 : n - 1)) % n].click(); a.cancel();
+        var nw = vis(); if (!nw) return done();
+        nw.style.transformOrigin = org;
+        var b = nw.animate([{ transform: "perspective(1100px) " + rot + "(" + (-s * 82) + "deg)", opacity: .15, filter: "brightness(.82)" }, { transform: "perspective(1100px) " + rot + "(0)", opacity: 1, filter: "brightness(1)" }], { duration: 300, easing: "cubic-bezier(.2,.9,.3,1)" });
+        b.onfinish = function () { nw.style.transformOrigin = ""; done(); };
+      };
+    }
+    var sx = 0, sy = 0, st = 0, mode = "";
+    box.addEventListener("touchstart", function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); mode = ""; e.stopPropagation(); }, { capture: true, passive: true });
+    box.addEventListener("touchend", function (e) {
+      e.stopPropagation(); var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy, fast = Date.now() - st < 420;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) flip(dx < 0 ? 1 : -1, "y");
+      else if (fast && Math.abs(dy) > 46 && Math.abs(dy) > Math.abs(dx) * 1.2) flip(dy < 0 ? 1 : -1, "x");
+      mode = "";
+    }, { capture: true, passive: true });
+  });
+}, 900);
