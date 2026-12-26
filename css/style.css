@@ -1597,3 +1597,19 @@ html:root body .tiles .tile:is(:hover, :focus-visible, :active) .name, html:root
 html:root body .tiles .tile:is(:hover, :focus-visible, :active) .name { transform: translateY(2px) scale(.985); }
 html:root body .tiles .tile.md-tap .name { animation: md-key-tap .6s ease-out both !important; }
 @media (prefers-reduced-motion: reduce) { html:root body .site-nav a:is(:hover, :focus-visible, :active), html:root body .tiles .tile:is(:hover, :focus-visible, :active) .name { transform: none !important; } }
+/* ===== Step 75: the section label sits engraved inside the glass, and the book sits in a little recessed hole ===== */
+html:root:root body .reading-col .section-head { height: 22px; }
+html:root:root body .reading-col .section-head h2 {
+  top: 24px; left: 4px; height: 32px !important; line-height: 31px !important; padding: 0 20px !important; font-size: 17px !important; border-radius: 16px !important;
+  color: #3E5B46 !important; letter-spacing: .01em;
+  background: linear-gradient(180deg, rgba(104,124,86,.22), rgba(255,255,255,.26) 55%, rgba(255,255,255,.5)) !important;
+  box-shadow: inset 0 2px 4px rgba(64,80,52,.34), inset 1.5px 0 3px rgba(64,80,52,.2), inset 0 -1px 0 rgba(255,255,255,.95), 0 1px 0 rgba(255,255,255,.75) !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.85), 0 -.5px 0 rgba(40,62,46,.28) !important; }
+html:root:root body .reading-col .section-head h2::after { display: none !important; }
+html:root:root body .reading-col :is(#reading-books li, .fav-poem) { padding-top: 48px; }
+html:root:root body #reading-books .cover { overflow: visible !important; z-index: 0; box-shadow: none !important; margin: 7px; }
+html:root:root body #reading-books .cover::before { content: ""; position: absolute; z-index: -1; inset: -7px; border-radius: 9px;
+  background: linear-gradient(135deg, rgba(104,124,86,.34), rgba(255,255,255,.22) 60%, rgba(255,255,255,.5));
+  box-shadow: inset 0 3px 6px rgba(64,80,52,.5), inset 2px 0 4px rgba(64,80,52,.32), inset 0 -1px 0 rgba(255,255,255,.95), inset -1px 0 0 rgba(255,255,255,.6), 0 1px 0 rgba(255,255,255,.8); }
+html:root:root body #reading-books .cover img { z-index: 1; box-shadow: 0 0 0 1px rgba(36,48,32,.45); filter: brightness(.97) saturate(.98); }
+html:root:root body #reading-books .cover-text { position: relative; z-index: 1; }
