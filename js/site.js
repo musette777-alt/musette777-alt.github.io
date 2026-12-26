@@ -902,3 +902,21 @@ setTimeout(function () {
     ".md-dw-tab:not(.new) .md-dw-vines .sh{opacity:0 !important}";
   document.head.appendChild(st);
 })();
+/* Step 74: calmer gestures. Page-flip swipes now need a clearly deliberate sideways movement, so scrolling and touching pictures no longer flips to the next page by accident. */
+(function () {
+  var st = null;
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey) return;
+    var ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
+    if (ax > ay * 1.4 && ax <= ay * 3.2 && !e.target.closest(".track,.carousel,.gallery,.lt-view,.latest-strip,.portrait-carousel")) e.stopImmediatePropagation();
+  }, { capture: true, passive: true });
+  window.addEventListener("touchstart", function (e) { st = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false } : null; }, { capture: true, passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (!st) return;
+    if (!st.on) {
+      var dx = e.touches[0].clientX - st.x, dy = e.touches[0].clientY - st.y;
+      if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy) * 2.8) st.on = true; else { e.stopImmediatePropagation(); return; }
+    }
+  }, { capture: true, passive: true });
+  window.addEventListener("mousedown", function (e) { e.stopImmediatePropagation(); }, true);
+})();
