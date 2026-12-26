@@ -1798,3 +1798,6 @@ html:root:root body :is(.reading-col .section-head h2, .pub-split > .section > .
     0 1px 0 rgba(88,108,74,.30),
     0 6px 8px -4px rgba(50,58,44,.34) !important;
   text-shadow: 0 1px 0 rgba(255,255,255,.95), 0 -.5px 0 rgba(40,60,40,.28) !important; }
+/* Step 105: the vine bookmark is removed from the two Reading cards. */
+html:root:root body .reading-col .section-head::before,
+html:root:root body .reading-col .section-head::after { display: none !important; content: none !important; }
