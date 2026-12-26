@@ -1814,3 +1814,8 @@ html { overflow-x: clip; }
 html:root:root body .listen-btn { border-radius: 10px !important; border-color: rgba(115,134,96,.55) !important; }
 /* On tablets the Photography picture fills the whole width, so the arrows that normally sit just outside it were pushed off the edges of the screen. They now sit on the picture's own left and right edges. */
 @media (min-width: 701px) and (max-width: 1240px) { html:root body #photo-gallery .car-nav { left: 0 !important; width: 100% !important; right: auto !important; } }
+/* Step 108: on a laptop the Reading panel now spans the same width as the Selected publications panel above it, so both share the same left and right edges, and the video sits centred inside it at a comfortable size. Phones and tablets are unchanged. */
+@media (min-width: 641px) {
+  html:root:root body .pub-split.pub-one { grid-template-columns: minmax(0, 1fr) !important; }
+  html:root:root body .pub-split.pub-one .section > div:not(.section-head) { max-width: 640px !important; margin-left: auto; margin-right: auto; }
+}
