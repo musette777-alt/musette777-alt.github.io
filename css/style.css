@@ -1763,3 +1763,5 @@ html:root:root body .pub-split > .section .section-head h2 {
   background: linear-gradient(180deg, #FFFFFF 0%, #F6EEDF 60%, #EDE2CF 100%) !important;
   box-shadow: inset 0 1.5px 0 #fff, inset 0 -2px 3px rgba(150,128,96,.28), 0 1px 0 rgba(255,255,255,.9), 0 5px 8px -2px rgba(50,55,45,.38) !important;
   text-shadow: 0 1px 0 rgba(255,255,255,.95), 0 -.5px 0 rgba(60,80,60,.25) !important; }
+/* Step 99: the four section capsules under the heading are hidden by the stylesheet itself, so they can no longer flash for a moment before the script hides them. */
+html body .tiles { display: none !important; }
