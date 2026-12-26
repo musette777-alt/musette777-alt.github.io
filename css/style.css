@@ -1587,3 +1587,13 @@ html:root body .an-paper .s, html:root body .an-card .s, html:root body .an-slot
 html:root body .an-paper .s { width: 50px !important; height: 50px !important; }
 html:root body .an-card .s { width: 40px !important; height: 40px !important; }
 html:root body .an-slot .s { width: 56px !important; height: 56px !important; }
+/* Step 73 - menu words and section tiles press in like a typewriter key (dark ink, no glow) */
+@keyframes md-key-tap{0%{transform:translateY(0)}35%{transform:translateY(2px) scale(.985);color:#18221B;text-shadow:0 -.5px 0 rgba(0,0,0,.4),0 .8px 0 rgba(255,255,255,.6)}100%{transform:translateY(0)}}
+html:root body .site-nav a { transition: transform .12s ease, color .12s ease, text-shadow .12s ease !important; }
+html:root body .site-nav a:is(:hover, :focus-visible, :active) { color: #18221B !important; text-shadow: 0 -.5px 0 rgba(0,0,0,.4), 0 .8px 0 rgba(255,255,255,.6) !important; transform: translateY(2px) scale(.985) !important; }
+html:root body .site-nav a[aria-current="page"] { color: #2F4A38 !important; text-shadow: none !important; }
+html:root body .tiles .tile .name { transition: transform .12s ease, color .12s ease, text-shadow .12s ease !important; }
+html:root body .tiles .tile:is(:hover, :focus-visible, :active) .name, html:root body .tiles .tile:is(:hover, :focus-visible, :active) { color: #18221B !important; text-shadow: 0 -.5px 0 rgba(0,0,0,.4), 0 .8px 0 rgba(255,255,255,.6) !important; }
+html:root body .tiles .tile:is(:hover, :focus-visible, :active) .name { transform: translateY(2px) scale(.985); }
+html:root body .tiles .tile.md-tap .name { animation: md-key-tap .6s ease-out both !important; }
+@media (prefers-reduced-motion: reduce) { html:root body .site-nav a:is(:hover, :focus-visible, :active), html:root body .tiles .tile:is(:hover, :focus-visible, :active) .name { transform: none !important; } }
