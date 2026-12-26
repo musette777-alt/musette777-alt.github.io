@@ -1672,3 +1672,5 @@ html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-btn:active:n
 
 /* Step 90: on phones there are no arrows at all; you swipe the picture. */
 @media (max-width: 700px) { html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-nav { display: none !important; } }
+/* Step 91: the round seal is gone from the caption papers. */
+html:root body :is(.an-paper, .an-card, .an-slot) .s { display: none !important; }
