@@ -1096,3 +1096,19 @@ setTimeout(function () {
     setTimeout(function () { box.classList.remove("md-instant"); }, 60);
   }, true);
 })();
+/* Step 102: tapping a Reading card now changes the piece instantly, with no turning or sliding. */
+(function () {
+  var st = document.createElement("style");
+  st.textContent = ".md-instant, .md-instant * { animation: none !important; transition: none !important; }";
+  document.head.appendChild(st);
+  window.addEventListener("click", function (e) {
+    var box = e.target.closest && e.target.closest("#reading-books, #reading-poem");
+    if (!box || (e.target.closest("a, button"))) return;
+    e.stopImmediatePropagation();
+    var btns = box.querySelectorAll('[aria-label^="Show item"]'), n = btns.length; if (n < 2) return;
+    var cur = 0; Array.prototype.forEach.call(btns, function (b, i) { if ((b.getAttribute("style") || "").indexOf("137, 157, 118") > -1) cur = i; });
+    box.classList.add("md-instant");
+    btns[(cur + 1) % n].click();
+    setTimeout(function () { box.classList.remove("md-instant"); }, 60);
+  }, true);
+})();
