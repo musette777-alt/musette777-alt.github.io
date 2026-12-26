@@ -1819,3 +1819,6 @@ html:root:root body .listen-btn { border-radius: 10px !important; border-color: 
   html:root:root body .pub-split.pub-one { grid-template-columns: minmax(0, 1fr) !important; }
   html:root:root body .pub-split.pub-one .section > div:not(.section-head) { max-width: 640px !important; margin-left: auto; margin-right: auto; }
 }
+/* Step 109: the "On my desk" card always fills its whole slot. When a shorter book comes round, the card used to shrink and leave a gap before "Poems I can't put down"; now every book keeps the card the same height, so the two cards stay close together. */
+html:root:root body #reading-books { align-items: stretch !important; flex-direction: column; }
+html:root:root body #reading-books > li:not([style*="display: none"]) { flex: 1 1 auto !important; align-self: stretch !important; }
