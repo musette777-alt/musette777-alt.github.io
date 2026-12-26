@@ -935,3 +935,57 @@ setTimeout(function () {
     p.addEventListener("pointerup", up, true); p.addEventListener("pointercancel", up, true);
   });
 }, 600);
+/* Step 83: the two arrows and the counter under the galleries are replaced by a sunken strip of small pictures above each gallery. Tap one to go to it. */
+(function () {
+  var st = document.createElement("style");
+  st.textContent =
+    ".carousel .car-nav{display:none !important}" +
+    ".md-strip{display:flex;gap:8px;align-items:flex-end;width:fit-content;max-width:calc(100% - 8px);margin:4px auto 18px;padding:10px 11px 8px;border-radius:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;" +
+    "background:linear-gradient(180deg,rgba(104,124,86,.22),rgba(255,255,255,.26) 55%,rgba(255,255,255,.5));" +
+    "box-shadow:inset 0 2px 4px rgba(64,80,52,.34),inset 1.5px 0 3px rgba(64,80,52,.2),inset 0 -1px 0 rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.75)}" +
+    ".md-strip::-webkit-scrollbar{display:none}" +
+    ".md-strip{cursor:grab;overscroll-behavior-x:contain;-webkit-user-select:none;user-select:none}.md-strip.md-drag{cursor:grabbing}.md-strip.md-drag button{pointer-events:none}.md-strip.md-fade{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}" +
+    ".md-strip button{flex:0 0 auto;width:32px;height:42px;padding:0;border:0;border-radius:5px;overflow:hidden;background:#d9d1c1;cursor:pointer;opacity:.6;filter:saturate(.75);transition:transform .22s ease,opacity .22s ease,filter .22s ease,box-shadow .22s ease;box-shadow:inset 0 0 0 1px rgba(64,80,52,.25)}" +
+    ".md-strip button img{display:block;width:100%;height:100%;object-fit:cover}" +
+    ".md-strip button.on{opacity:1;filter:none;transform:translateY(-4px);box-shadow:0 0 0 2px #D4AF78,0 4px 6px -2px rgba(50,55,45,.4)}" +
+    ".md-strip button:focus-visible{outline:2px solid #3E5B46;outline-offset:2px}" +
+    "@media (prefers-reduced-motion:reduce){.md-strip button{transition:none}}";
+  document.head.appendChild(st);
+  document.querySelectorAll(".carousel").forEach(function (box) {
+    var track = box.querySelector(".track"), imgs = box.querySelectorAll(".slide img"), nav = box.querySelector(".car-nav"), count = box.querySelector(".car-count");
+    if (!track || imgs.length < 2 || !nav || box.querySelector(".md-strip")) return;
+    var strip = document.createElement("div"); strip.className = "md-strip"; strip.setAttribute("role", "group"); strip.setAttribute("aria-label", "Choose a piece");
+    var btns = [];
+    Array.prototype.forEach.call(imgs, function (im, i) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Go to " + (i + 1) + " of " + imgs.length);
+      var t = document.createElement("img"); t.alt = ""; t.loading = "lazy"; t.decoding = "async"; t.src = im.currentSrc || im.src; b.appendChild(t);
+      b.addEventListener("click", function () { track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); });
+      strip.appendChild(b); btns.push(b);
+    });
+    track.parentNode.insertBefore(strip, track);
+    function sync() {
+      var n = Math.max(0, Math.min(btns.length - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+      btns.forEach(function (b, i) { b.classList.toggle("on", i === n); if (i === n) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      var b = btns[n], l = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2; if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: l, behavior: "smooth" });
+    }
+
+    /* drag with the mouse or a finger; it glides on after you let go */
+    var x0 = null, s0 = 0, moved = false, v = 0, lx = 0, lt = 0, glide = 0;
+    function fade() { strip.classList.toggle("md-fade", strip.scrollWidth > strip.clientWidth + 2); }
+    fade(); window.addEventListener("resize", fade);
+    function stop() { if (glide) { cancelAnimationFrame(glide); glide = 0; } }
+    strip.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button) return; stop(); x0 = e.clientX; s0 = strip.scrollLeft; moved = false; v = 0; lx = e.clientX; lt = performance.now(); });
+    window.addEventListener("pointermove", function (e) {
+      if (x0 === null || e.pointerType !== "mouse") return; var dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 4) { moved = true; strip.classList.add("md-drag"); }
+      if (moved) { strip.scrollLeft = s0 - dx; var n = performance.now(), dt = Math.max(1, n - lt); v = .8 * v + .2 * ((lx - e.clientX) / dt); lx = e.clientX; lt = n; }
+    });
+    window.addEventListener("pointerup", function () {
+      if (x0 === null) return; x0 = null; strip.classList.remove("md-drag");
+      if (moved && Math.abs(v) > .05) { var last = performance.now(); glide = requestAnimationFrame(function step(now) { var dt = Math.min(40, now - last); last = now; strip.scrollLeft += v * dt; v *= Math.pow(.94, dt / 16.7); if (Math.abs(v) > .02) glide = requestAnimationFrame(step); else glide = 0; }); }
+    });
+    strip.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    track.addEventListener("scroll", function () { requestAnimationFrame(sync); }, { passive: true });
+    sync();
+  });
+})();
