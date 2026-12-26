@@ -838,3 +838,58 @@ setTimeout(function () {
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
   }).catch(function () {});
 })();
+/* ===== Step 69: the news tab is glassy sage, and three gold vines run around it when there is something new ===== */
+(function () {
+  var css = ":root:root body .md-dw-tab{width:32px !important;border-radius:16px 0 0 16px !important;overflow:visible;" +
+    "background:radial-gradient(130% 46% at 55% -6%,rgba(255,255,255,.95),rgba(255,255,255,.42) 48%,rgba(255,255,255,0) 72%),linear-gradient(108deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.34) 27%,rgba(255,255,255,.05) 38%,rgba(255,255,255,0) 40%),radial-gradient(100% 38% at 50% 106%,rgba(222,242,198,.7),rgba(222,242,198,0) 72%),linear-gradient(180deg,#CFE0BC 0%,#A9C092 28%,#88A173 62%,#6F8A5D 100%) !important;" +
+    "-webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.4);" +
+    "box-shadow:inset 0 1.5px 0 rgba(255,255,255,1),inset 1.5px 0 0 rgba(255,255,255,.75),inset 0 -1.5px 0 rgba(48,72,40,.55),inset 0 -11px 14px -9px rgba(52,78,42,.6),inset 0 0 0 1px rgba(255,255,255,.18),0 0 0 .5px rgba(255,255,255,.5),-5px 9px 16px -8px rgba(40,52,36,.5) !important}" +
+    ":root:root body .md-dw-tab.new{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 1.5px 0 0 rgba(255,255,255,.6),inset 0 -9px 12px -8px rgba(62,86,52,.55),-4px 8px 14px -8px rgba(50,55,45,.4),0 0 6px 0 rgba(150,178,120,.25) !important;animation:mdTabGlow 11s ease-in-out infinite}" +
+    ".md-dw-tab:hover{width:36px !important}" +
+    ":root:root body .md-dw-tab i{z-index:2;width:10px;height:10px;background:radial-gradient(circle at 35% 30%,#fff 0 14%,#F4EEDF 38%,#CFC6AE 100%);box-shadow:0 0 0 1.5px rgba(212,175,120,.9),0 1px 2px rgba(50,60,40,.45);opacity:.9}" +
+    "@keyframes mdDwPearl{0%,100%{box-shadow:0 0 0 1.5px rgba(212,175,120,.9),0 0 5px 1px rgba(255,248,225,.6),0 1px 2px rgba(50,60,40,.45)}50%{box-shadow:0 0 0 1.5px rgba(226,190,128,1),0 0 13px 4px rgba(255,244,210,.95),0 1px 2px rgba(50,60,40,.45)}}" +
+    ":root:root body .md-dw-tab i{display:none !important}" +
+    ".md-dw-vines{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .6s ease}" +
+    ".md-dw-tab.new .md-dw-vines{opacity:1}" +
+    ".md-dw-vines .v{fill:none;stroke:#EBD39A;stroke-linecap:round;stroke-linejoin:round}" +
+    ".md-dw-vines .st{stroke-width:.7;stroke-dasharray:1;stroke-dashoffset:1}" +
+    ".md-dw-vines .lf{stroke-width:.4;fill:#EBD39A;fill-opacity:.35;opacity:0;transform-box:fill-box;transform-origin:var(--ox) var(--oy);transform:scale(.2)}" +
+    ".md-dw-vines .tn{stroke-width:.4;stroke-dasharray:1;stroke-dashoffset:1}" +
+    ".md-dw-tab.new .md-dw-vines .st,.md-dw-tab.new .md-dw-vines .tn{animation:mdDraw 1.9s cubic-bezier(.4,.1,.3,1) both}" +
+    ".md-dw-tab.new .md-dw-vines .lf{animation:mdPop .6s ease-out both,mdLeafShim 11s linear infinite;animation-delay:var(--pd),var(--sd)}" +
+    "@keyframes mdDraw{to{stroke-dashoffset:0}}@keyframes mdPop{to{opacity:1;transform:scale(1)}}" +
+    ".md-dw-vines .sh{fill:none;stroke:#FFF4D0;stroke-width:1.15;stroke-linecap:round;stroke-dasharray:.13 1.3;stroke-dashoffset:.13;opacity:0;filter:drop-shadow(0 0 2px #FFF0B8) drop-shadow(0 0 5px rgba(255,236,170,.9))}" +
+    ".md-dw-tab.new .md-dw-vines .sh{opacity:1;animation:mdShim 11s linear infinite}" +
+    "@keyframes mdShim{0%{stroke-dashoffset:.13}11%{stroke-dashoffset:-1}11.1%,17%{stroke-dashoffset:.13}28%{stroke-dashoffset:-1}28.1%,34%{stroke-dashoffset:.13}45%,100%{stroke-dashoffset:-1}}" +
+    "@keyframes mdLeafShim{0%,100%{fill-opacity:.35;stroke:#EBD39A}2%{fill-opacity:1;stroke:#FFF4D0}5%{fill-opacity:.35;stroke:#EBD39A}17%{fill-opacity:.35}19%{fill-opacity:1;stroke:#FFF4D0}22%{fill-opacity:.35;stroke:#EBD39A}34%{fill-opacity:.35}36%{fill-opacity:1;stroke:#FFF4D0}39%{fill-opacity:.35;stroke:#EBD39A}}" +
+    "@keyframes mdTabGlow{0%,100%{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 1.5px 0 0 rgba(255,255,255,.6),inset 0 -9px 12px -8px rgba(62,86,52,.55),-4px 8px 14px -8px rgba(50,55,45,.4),0 0 4px 0 rgba(150,178,120,.2)}6%,23%,40%{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 1.5px 0 0 rgba(255,255,255,.6),inset 0 0 14px 1px rgba(255,246,205,.45),-4px 8px 14px -8px rgba(50,55,45,.4),0 0 16px 3px rgba(170,200,130,.7)}12%,29%,46%{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 1.5px 0 0 rgba(255,255,255,.6),inset 0 -9px 12px -8px rgba(62,86,52,.55),-4px 8px 14px -8px rgba(50,55,45,.4),0 0 4px 0 rgba(150,178,120,.2)}}" +
+    "@media (prefers-reduced-motion:reduce){.md-dw-tab.new,.md-dw-tab.new .md-dw-vines,.md-dw-tab.new .md-dw-vines *{animation:none !important}.md-dw-vines .st,.md-dw-vines .tn{stroke-dashoffset:0}.md-dw-vines .lf{opacity:1;transform:none}}";
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  function f(n) { return n.toFixed(2); }
+  function wreath(R, sc, rot, dly, N, step, shd) {
+    var cx = 16, cy = 35, out = "", k, j;
+    for (k = 0; k < 3; k++) {
+      var a0 = k * 2.0944 + rot, span = 1.82, pts = [], leaves = "", d, delay = dly + k * .55;
+      for (j = 0; j <= N; j++) {
+        var t = j / N, a = a0 + span * t, r = R + 1.0 * sc * Math.sin(t * 15 + k * 2) * (1 - .3 * t);
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, a, r]);
+      }
+      d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+      for (j = 1; j < pts.length - 1; j++) d += "Q" + f(pts[j][0]) + " " + f(pts[j][1]) + " " + f((pts[j][0] + pts[j + 1][0]) / 2) + " " + f((pts[j][1] + pts[j + 1][1]) / 2);
+      for (j = 4; j < N - 2; j += step) {
+        var p = pts[j], side = sc < 1 ? 1 : (((j / step) | 0) % 2 ? 1 : -1), ta = p[2] + Math.PI / 2, nx = Math.cos(p[2]) * side, ny = Math.sin(p[2]) * side, tx = Math.cos(ta), ty = Math.sin(ta), L = 3.6 * sc, W = 1.3 * sc;
+        var ex = p[0] + nx * L * .8 + tx * L * .6, ey = p[1] + ny * L * .8 + ty * L * .6;
+        leaves += '<path class="lf" d="M' + f(p[0]) + " " + f(p[1]) + "C" + f(p[0] + nx * W * 1.6 + tx * 0) + " " + f(p[1] + ny * W * 1.6) + " " + f(ex - nx * 1.1 * sc - tx * 2 * sc) + " " + f(ey - ny * 1.1 * sc - ty * 2 * sc) + " " + f(ex) + " " + f(ey) + "C" + f(ex - nx * 2.2 + tx * .4) + " " + f(ey - ny * 2.2 + ty * .4) + " " + f(p[0] - nx * .2 + tx * 1.4) + " " + f(p[1] - ny * .2 + ty * 1.4) + " " + f(p[0]) + " " + f(p[1]) + 'Z" style="--ox:' + f(p[0]) + "px;--oy:" + f(p[1]) + "px;--pd:" + f(delay + 1.9 * j / N + .1) + "s;--sd:" + f(shd + k * .1 + 1.0 * j / N) + 's"/>';
+      }
+      var e = pts[N], ca = e[2] + Math.PI / 2, curl = "M" + f(e[0]) + " " + f(e[1]) + "C" + f(e[0] + Math.cos(ca) * 2.2 * sc) + " " + f(e[1] + Math.sin(ca) * 2.2 * sc) + " " + f(e[0] + (Math.cos(ca) * 2.6 + Math.cos(e[2]) * 2) * sc) + " " + f(e[1] + (Math.sin(ca) * 2.6 + Math.sin(e[2]) * 2) * sc) + " " + f(e[0] + (Math.cos(ca) * 1.2 + Math.cos(e[2]) * 1.8) * sc) + " " + f(e[1] + (Math.sin(ca) * 1.2 + Math.sin(e[2]) * 1.8) * sc);
+      out += '<g class="v"><path class="st" pathLength="1" d="' + d + '" style="animation-delay:' + f(delay) + 's"/>' + leaves + '<path class="tn" pathLength="1" d="' + curl + '" style="animation-delay:' + f(delay + 1.7) + 's"/><path class="sh" pathLength="1" d="' + d + '" style="animation-delay:' + f(shd + k * .1) + 's"/></g>';
+    }
+    return out;
+  }
+  function dress(tab) {
+    if (tab.querySelector(".md-dw-vines")) return;
+    tab.insertAdjacentHTML("beforeend", '<svg class="md-dw-vines" viewBox="0 0 32 70" aria-hidden="true">' + wreath(11, 1, .12, 0, 46, 7, 1.0) + wreath(6.9, .5, .9, .35, 32, 6, .5) + wreath(3.1, .24, 2.1, .7, 20, 5, 0) + "</svg>");
+  }
+  function look() { var t = document.querySelector(".md-dw-tab"); if (t) { dress(t); return true; } return false; }
+  if (!look()) { var mo = new MutationObserver(function () { if (look()) mo.disconnect(); }); mo.observe(document.documentElement, { childList: true, subtree: true }); }
+})();
