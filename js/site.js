@@ -920,3 +920,18 @@ setTimeout(function () {
   }, { capture: true, passive: true });
   window.addEventListener("mousedown", function (e) { e.stopImmediatePropagation(); }, true);
 })();
+/* Step 79: the handle on Selected publications stays exactly where you leave it, and the list stays put so you can read it. */
+setTimeout(function () {
+  document.querySelectorAll(".md-pull").forEach(function (p) {
+    var sec = p.parentNode, list = sec.querySelector(".list"), vp = list && list.parentNode, anim = list && list.getAnimations ? list.getAnimations()[0] : null, grip = p.querySelector(".grip");
+    if (!anim || !vp || !grip) return;
+    var kf = anim.effect.getKeyframes(), from = new DOMMatrixReadOnly(kf[0].transform).m42, to = new DOMMatrixReadOnly(kf[kf.length - 1].transform).m42;
+    var dur = anim.effect.getTiming().duration, pxPerMs = (to - from) / dur, off = 0, base = 0, y0 = null, t0 = 0;
+    function lim() { return vp.offsetHeight / 2 - 30; }
+    function put(v) { off = Math.max(-lim(), Math.min(lim(), v)); grip.style.transform = "translateY(" + off + "px)"; }
+    p.addEventListener("pointerdown", function (e) { e.stopImmediatePropagation(); e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch (x) {} anim.pause(); t0 = anim.currentTime || 0; y0 = e.clientY; base = off; p.classList.add("on"); }, true);
+    p.addEventListener("pointermove", function (e) { if (y0 === null) return; e.stopImmediatePropagation(); var dy = e.clientY - y0; anim.currentTime = (((t0 + dy / pxPerMs) % dur) + dur) % dur; put(base + dy); }, true);
+    function up(e) { if (y0 === null) return; e.stopImmediatePropagation(); y0 = null; p.classList.remove("on"); }
+    p.addEventListener("pointerup", up, true); p.addEventListener("pointercancel", up, true);
+  });
+}, 600);
