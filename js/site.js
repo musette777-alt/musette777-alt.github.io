@@ -1024,3 +1024,18 @@ setTimeout(function () {
     }, { capture: true, passive: true });
   });
 }, 900);
+/* Step 89: keep the side arrows level with the middle of the picture, whatever its size. */
+(function () {
+  function place() {
+    ["art-gallery", "photo-gallery", "off-gallery"].forEach(function (id) {
+      var box = document.getElementById(id), nav = box && box.querySelector(".car-nav"), fr = box && box.querySelector(".slide-frame");
+      if (!nav || !fr) return;
+      var b = box.getBoundingClientRect(), f = fr.getBoundingClientRect(), tr = box.querySelector(".track"), im = box.querySelectorAll(".slide img"), pic = tr && im.length ? im[Math.min(im.length - 1, Math.max(0, Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth))))] : null, p = pic ? pic.getBoundingClientRect() : f;
+      if (f.height) nav.style.top = Math.round(f.top - b.top + f.height / 2) + "px";
+      if (window.innerWidth > 700) { nav.style.left = Math.round(p.left - b.left - 80) + "px"; nav.style.right = "auto"; nav.style.width = Math.round(p.width + 160) + "px"; } else { nav.style.left = nav.style.width = nav.style.right = ""; }
+    });
+  }
+  [400, 1200, 2800].forEach(function (t) { setTimeout(place, t); });
+  window.addEventListener("resize", place); window.addEventListener("load", place);
+  document.addEventListener("scroll", function (e) { if (e.target && e.target.classList && e.target.classList.contains("track")) place(); }, true);
+})();
