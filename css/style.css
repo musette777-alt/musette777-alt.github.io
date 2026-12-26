@@ -1801,3 +1801,11 @@ html:root:root body :is(.reading-col .section-head h2, .pub-split > .section > .
 /* Step 105: the vine bookmark is removed from the two Reading cards. */
 html:root:root body .reading-col .section-head::before,
 html:root:root body .reading-col .section-head::after { display: none !important; content: none !important; }
+/* Step 106: a thin black line sits under the menu item for the page you are on, and appears as soon as a menu item is pressed. It is drawn as its own 1px line, so nothing in the menu moves. */
+html:root:root body .site-nav a { position: relative; }
+html:root:root body .site-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #111;
+  transform: scaleX(0); transform-origin: 50% 50%; transition: transform .22s ease; pointer-events: none; }
+html:root:root body .site-nav a[aria-current="page"]::after,
+html:root:root body .site-nav a:is(:active, :focus-visible)::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { html:root:root body .site-nav a::after { transition: none; } }
