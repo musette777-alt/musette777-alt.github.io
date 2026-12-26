@@ -893,3 +893,12 @@ setTimeout(function () {
   function look() { var t = document.querySelector(".md-dw-tab"); if (t) { dress(t); return true; } return false; }
   if (!look()) { var mo = new MutationObserver(function () { if (look()) mo.disconnect(); }); mo.observe(document.documentElement, { childList: true, subtree: true }); }
 })();
+/* ===== Step 70: the gold vines always stay on the tab; they only glow while something is unread ===== */
+(function () {
+  var st = document.createElement("style");
+  st.textContent = ".md-dw-vines{opacity:1 !important;transition:none !important}" +
+    ".md-dw-vines .st,.md-dw-vines .tn{stroke-dashoffset:0 !important}" +
+    ".md-dw-vines .lf{opacity:1 !important;transform:none !important}" +
+    ".md-dw-tab:not(.new) .md-dw-vines .sh{opacity:0 !important}";
+  document.head.appendChild(st);
+})();
