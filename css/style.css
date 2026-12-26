@@ -1871,3 +1871,7 @@ html.md-dusk:root:root body :is(.reading-col #reading-books > li:not(.empty-note
 html:root:root body :is(.reading-col .section-head h2, .pub-split > .section > .section-head h2):not(#md-x) { border-radius: 14px 0 20px 0 !important; }
 html:root:root body .reading-col .section-head h2:not(#md-x) { margin-left: -29px !important; margin-top: -2px !important; padding-left: 26px !important; }
 html:root:root body .pub-split > .section > .section-head h2:not(#md-x) { left: 1px !important; top: 1px !important; padding-left: 24px !important; }
+/* Step 116: the soft reflection across the top of the footer had the same crisp upper edge the header had, which read as a thin grey line. It now fades in from nothing, exactly like the header, so the glass keeps its sheen with no edge to see. */
+html:root:root body .site-footer .wrap::before {
+  top: 2px !important; height: 52% !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.34) 34%, rgba(255,255,255,.12) 70%, rgba(255,255,255,0) 100%) !important; }
