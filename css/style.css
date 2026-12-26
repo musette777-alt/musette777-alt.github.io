@@ -1765,3 +1765,5 @@ html:root:root body .pub-split > .section .section-head h2 {
   text-shadow: 0 1px 0 rgba(255,255,255,.95), 0 -.5px 0 rgba(60,80,60,.25) !important; }
 /* Step 99: the four section capsules under the heading are hidden by the stylesheet itself, so they can no longer flash for a moment before the script hides them. */
 html body .tiles { display: none !important; }
+/* Step 99: the four section capsules under the heading are hidden by the stylesheet itself, so they can no longer flash for a moment before the script hides them. */
+html body .tiles { display: none !important; }
