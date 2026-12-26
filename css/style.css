@@ -1822,3 +1822,7 @@ html:root:root body .listen-btn { border-radius: 10px !important; border-color: 
 /* Step 109: the "On my desk" card always fills its whole slot. When a shorter book comes round, the card used to shrink and leave a gap before "Poems I can't put down"; now every book keeps the card the same height, so the two cards stay close together. */
 html:root:root body #reading-books { align-items: stretch !important; flex-direction: column; }
 html:root:root body #reading-books > li:not([style*="display: none"]) { flex: 1 1 auto !important; align-self: stretch !important; }
+/* Step 110: on phones and tablets the caption paper's title no longer sits hard against the bottom edge of the glass frame (it touched it at 2px on phones and slipped 2px under it on tablets). The paper now begins its text a little lower so the title has room to breathe. Laptop is unchanged. */
+@media (max-width: 1000px) { html:root:root body .an-paper { padding-top: 42px !important; } }
+/* The Photography page on a laptop had the same tight fit (3px under the frame), so it gets the same room. */
+html:root:root body #photo-gallery .an-paper { padding-top: 42px !important; }
