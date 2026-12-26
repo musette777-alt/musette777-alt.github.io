@@ -1782,3 +1782,6 @@ html:root:root body .write-to:not(#md-x) {
     inset 0 -12px 18px -14px rgba(112,136,92,.42),
     0 1px 1px rgba(50,55,45,.22),
     0 16px 24px -12px rgba(50,55,45,.42) !important; }
+/* Step 101: on the About page the email no longer glows green once it has typed; the cursor keeps blinking between black and sage, like the one on Home. */
+body .write-to.wt-glow a, body .write-to a { animation: none !important; text-shadow: none !important; -webkit-text-fill-color: #111 !important; color: #111 !important; }
+html body .write-to .cur { width: 2px !important; height: 1.1em !important; margin: 0 -2px 0 1px !important; background: var(--md-cur) !important; animation: none !important; opacity: 1 !important; }
