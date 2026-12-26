@@ -1867,3 +1867,7 @@ html.md-dusk:root:root body :is(.reading-col #reading-books > li:not(.empty-note
     linear-gradient(180deg, #FAF5EA 0%, #F1E9D8 100%) !important;
   background-blend-mode: multiply, normal, normal, normal, normal !important;
 }
+/* Step 115: the label's raised glass slab (the one from step 103, with its see-through glass, fine texture and bevelled light) now stretches left to the card's own edge and sits in the card's top-left corner, so its top edge carries the same white highlight as the card's top edge and runs on from it. Only its lower right corner curves; its right side then rises straight up. Day and night use the same shape. */
+html:root:root body :is(.reading-col .section-head h2, .pub-split > .section > .section-head h2):not(#md-x) { border-radius: 14px 0 20px 0 !important; }
+html:root:root body .reading-col .section-head h2:not(#md-x) { margin-left: -29px !important; margin-top: -2px !important; padding-left: 26px !important; }
+html:root:root body .pub-split > .section > .section-head h2:not(#md-x) { left: 1px !important; top: 1px !important; padding-left: 24px !important; }
