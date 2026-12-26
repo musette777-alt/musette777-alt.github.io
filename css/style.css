@@ -1653,3 +1653,22 @@ html:root:root body #reading-books .cover-text { position: static !important; z-
 :root:root body .reading-col :is(#reading-books > div, #reading-poem > div:not(.fav-poem)) { display: none !important; }
 :root:root body .reading-col :is(#reading-books, #reading-poem) { padding-left: 0 !important; }
 :root:root body .reading-col :is(#reading-books > li:not(.empty-note), #reading-poem > .fav-poem) { padding: 52px 36px 30px 36px !important; min-height: 250px !important; box-sizing: border-box !important; }
+/* Step 88: the thumbnail strip is gone; the two arrows and the counter are back under each gallery. */
+html:root body .md-strip { display: none !important; }
+html:root body .carousel .car-nav { display: flex !important; }
+html:root body .portrait-carousel .car-nav { display: none !important; }
+
+/* Step 89: the arrows sit on the left and right edges of the picture, as small clear glass buttons. */
+html:root body :is(#art-gallery, #photo-gallery, #off-gallery) { position: relative; }
+html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-nav {
+  position: absolute !important; left: 0; right: 0; top: 240px; height: 0; padding: 0 !important; gap: 0 !important; justify-content: space-between !important; pointer-events: none; z-index: 5; }
+html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-count { display: none !important; }
+html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-btn {
+  pointer-events: auto; position: relative; top: -21px; width: 42px !important; height: 42px !important; margin: 0 6px; padding: 0; font-size: 19px; line-height: 1; color: #3E5B46 !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.3)) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,.85) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 8px rgba(50,55,45,.22) !important; }
+html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-btn:hover:not(:disabled) { background: rgba(255,255,255,.85) !important; color: #2F4636 !important; }
+html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-btn:active:not(:disabled) { transform: scale(.93); }
+
+/* Step 90: on phones there are no arrows at all; you swipe the picture. */
+@media (max-width: 700px) { html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-nav { display: none !important; } }
