@@ -1836,3 +1836,34 @@ html:root:root body .an-paper :is(.d, .m) { font-size: 11px !important; line-hei
 html:root:root body .md-glass-light::before {
   top: 2px !important; height: 34% !important;
   background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.34) 34%, rgba(255,255,255,.12) 70%, rgba(255,255,255,0) 100%) !important; }
+/* Step 114: the night look. From evening on, all the raised glass (header, footer, On my desk, Poems I can't put down, Latest, the Spotify card, the two Poetry panels and the About panel) carries a quiet two-colour blend, so each pane reads as one piece of real glass lit by a sunset: a dim warm gold (the palette's Antique Gold) gathers toward the top left, soft sage green gathers toward the bottom, and they melt into each other with no edge between. The daytime look is untouched: cream and sage, as it is now. */
+html.md-dusk:root:root body .md-glass-light {
+  background:
+    radial-gradient(62% 150% at 12% -18%, rgba(212,175,120,.22), rgba(212,175,120,.08) 48%, transparent 74%),
+    radial-gradient(72% 150% at 90% 122%, rgba(137,155,116,.24), rgba(137,155,116,.08) 50%, transparent 76%),
+    radial-gradient(75% 130% at 50% 118%, color-mix(in srgb, rgba(153,170,137,.62) var(--dk), transparent), transparent 70%),
+    radial-gradient(40% 90% at 8% 115%, color-mix(in srgb, rgba(176,204,146,.32) var(--dk), transparent), transparent 70%) !important;
+}
+html.md-dusk:root:root body .site-footer .wrap {
+  background-image:
+    radial-gradient(60% 170% at 10% -25%, rgba(212,175,120,.22), rgba(212,175,120,.07) 50%, transparent 76%),
+    radial-gradient(70% 170% at 92% 130%, rgba(137,155,116,.26), rgba(137,155,116,.08) 52%, transparent 78%),
+    linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0)),
+    linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,.18)) !important;
+}
+html.md-dusk:root:root body .listen-card:not(#md-x) {
+  background-image:
+    radial-gradient(60% 150% at 8% -20%, rgba(212,175,120,.24), rgba(212,175,120,.08) 50%, transparent 76%),
+    radial-gradient(70% 150% at 92% 125%, rgba(137,155,116,.26), rgba(137,155,116,.08) 52%, transparent 78%),
+    linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0)),
+    linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,.18)) !important;
+}
+html.md-dusk:root:root body :is(.reading-col #reading-books > li:not(.empty-note), .reading-col #reading-poem > .fav-poem, .latest-strip, .pub-split > .section, .write-to):not(#md-x) {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .33  0 0 0 0 .28  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
+    radial-gradient(62% 120% at 10% -12%, rgba(212,175,120,.26), rgba(212,175,120,.09) 50%, rgba(212,175,120,0) 76%),
+    radial-gradient(75% 130% at 50% 120%, rgba(160,178,142,.50), rgba(160,178,142,0) 70%),
+    radial-gradient(40% 90% at 8% 115%, rgba(176,204,146,.30), rgba(176,204,146,0) 70%),
+    linear-gradient(180deg, #FAF5EA 0%, #F1E9D8 100%) !important;
+  background-blend-mode: multiply, normal, normal, normal, normal !important;
+}
