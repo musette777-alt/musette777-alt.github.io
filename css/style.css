@@ -1649,3 +1649,7 @@ html:root:root body #reading-books .cover { overflow: hidden !important; margin:
 html:root:root body #reading-books .cover::before { content: none !important; display: none !important; }
 html:root:root body #reading-books .cover img { z-index: auto; box-shadow: none !important; filter: none !important; }
 html:root:root body #reading-books .cover-text { position: static !important; z-index: auto !important; }
+/* Step 87: the dots and the tube are gone from the two Reading cards. (Flipping still works by swipe.) */
+:root:root body .reading-col :is(#reading-books > div, #reading-poem > div:not(.fav-poem)) { display: none !important; }
+:root:root body .reading-col :is(#reading-books, #reading-poem) { padding-left: 0 !important; }
+:root:root body .reading-col :is(#reading-books > li:not(.empty-note), #reading-poem > .fav-poem) { padding: 52px 36px 30px 36px !important; min-height: 250px !important; box-sizing: border-box !important; }
