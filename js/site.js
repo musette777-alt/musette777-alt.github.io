@@ -1039,3 +1039,34 @@ setTimeout(function () {
   window.addEventListener("resize", place); window.addEventListener("load", place);
   document.addEventListener("scroll", function (e) { if (e.target && e.target.classList && e.target.classList.contains("track")) place(); }, true);
 })();
+/* Step 94: the Reading cards no longer flip on swipes; a simple tap turns the page, and the page scrolls normally under your finger. */
+(function () {
+  var ids = ["reading-books", "reading-poem"];
+  function inCard(t) { return t && t.closest && t.closest("#reading-books, #reading-poem"); }
+  /* swallow the swipe handler from Step 86 before it can see the finger lift */
+  window.addEventListener("touchend", function (e) { if (inCard(e.target)) e.stopImmediatePropagation(); }, true);
+  setTimeout(function () {
+    ids.forEach(function (id) {
+      var box = document.getElementById(id); if (!box) return;
+      box.style.touchAction = "";
+      var col = Array.prototype.filter.call(box.children, function (c) { return c.tagName === "DIV" && c.querySelector('[aria-label^="Show item"]'); })[0]; if (!col) return;
+      var btns = Array.prototype.slice.call(col.querySelectorAll('[aria-label^="Show item"]')), n = btns.length, busy = false;
+      function cur() { var a = 0; btns.forEach(function (b, i) { if ((b.getAttribute("style") || "").indexOf("137, 157, 118") > -1) a = i; }); return a; }
+      function vis() { return Array.prototype.filter.call(box.children, function (c) { return c !== col && !c.classList.contains("empty-note") && c.style.display !== "none"; })[0]; }
+      box.addEventListener("click", function (e) {
+        if (busy || n < 2 || (e.target.closest && e.target.closest("a, button"))) return;
+        busy = true;
+        var out = vis(); if (!out || !out.animate) { btns[(cur() + 1) % n].click(); busy = false; return; }
+        out.style.transformOrigin = "0 50%";
+        var a = out.animate([{ transform: "perspective(1100px) rotateY(0)", opacity: 1, filter: "brightness(1)" }, { transform: "perspective(1100px) rotateY(-82deg)", opacity: .15, filter: "brightness(.82)" }], { duration: 230, easing: "ease-in", fill: "forwards" });
+        a.onfinish = function () {
+          btns[(cur() + 1) % n].click(); a.cancel();
+          var nw = vis(); if (!nw) { busy = false; return; }
+          nw.style.transformOrigin = "0 50%";
+          var b = nw.animate([{ transform: "perspective(1100px) rotateY(82deg)", opacity: .15, filter: "brightness(.82)" }, { transform: "perspective(1100px) rotateY(0)", opacity: 1, filter: "brightness(1)" }], { duration: 300, easing: "cubic-bezier(.2,.9,.3,1)" });
+          b.onfinish = function () { nw.style.transformOrigin = ""; busy = false; };
+        };
+      });
+    });
+  }, 1400);
+})();
