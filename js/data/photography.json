@@ -1,11 +1,29 @@
 [
   {
-    "file": "images/photography/IMG_20240725_205452.jpeg"
+    "file": "images/photography/IMG_20240725_205452.jpeg",
+    "title": "Shanu",
+    "year": "2023"
   },
   {
     "file": "images/photography/IMG_20240724_213233.jpeg"
   },
   {
-    "file": "images/photography/IMG_20240723_205000.jpeg"
+    "file": "images/photography/IMG_20240723_205000.jpeg",
+    "title": "Lark"
+  },
+  {
+    "file": "images/photography/IMG_20240723_204051.jpeg",
+    "title": "Haske",
+    "year": "2023",
+    "place": "Zaria"
+  },
+  {
+    "file": "images/photography/IMG_20240723_143046_893.jpeg"
+  },
+  {
+    "file": "images/photography/IMG_20240723_153645.jpeg",
+    "title": "My late father’s bible & notes",
+    "year": "2023",
+    "place": "Kaduna"
   }
 ]
