@@ -1830,3 +1830,5 @@ html:root:root body #photo-gallery .an-paper { padding-top: 42px !important; }
 html:root:root body .an-paper .t { font-size: 20px !important; line-height: 1.15 !important; letter-spacing: .2px !important; }
 html:root:root body .an-paper :is(.d, .m) { font-size: 11px !important; line-height: 1.5 !important; letter-spacing: 1.5px !important; }
 @media (max-width: 640px) { html:root:root body .site-footer .copyright { font-size: 11px !important; } }
+/* Step 112: on a laptop the "Write to me at" panel no longer swells for a moment while the email is typed and then shrinks back. The email is now held on a single line, so the panel stays at its slim size the whole time. */
+@media (min-width: 641px) { html:root:root body .write-to, html:root:root body .write-to a { white-space: nowrap !important; } }
