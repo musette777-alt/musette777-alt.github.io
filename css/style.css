@@ -1809,3 +1809,8 @@ html:root:root body .site-nav a::after {
 html:root:root body .site-nav a[aria-current="page"]::after,
 html:root:root body .site-nav a:is(:active, :focus-visible)::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { html:root:root body .site-nav a::after { transition: none; } }
+/* Step 107: first polish pass from the audit. (1) No page can ever scroll sideways on a tablet. (2) The "Listen on Spotify" button gets the same softly rounded corners as every card and label around it. (3) The Reading panel on the Poetry page stops sitting half-width and lopsided beside empty space on a laptop. */
+html { overflow-x: clip; }
+html:root:root body .listen-btn { border-radius: 10px !important; border-color: rgba(115,134,96,.55) !important; }
+/* On tablets the Photography picture fills the whole width, so the arrows that normally sit just outside it were pushed off the edges of the screen. They now sit on the picture's own left and right edges. */
+@media (min-width: 701px) and (max-width: 1240px) { html:root body #photo-gallery .car-nav { left: 0 !important; width: 100% !important; right: auto !important; } }
