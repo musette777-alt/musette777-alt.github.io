@@ -1070,3 +1070,13 @@ setTimeout(function () {
     });
   }, 1400);
 })();
+/* Step 101: after the About page email has typed itself, the cursor stays and keeps blinking between black and sage. */
+(function () {
+  var n = 0, t = setInterval(function () {
+    var p = document.querySelector(".write-to"); n++;
+    if (n > 120) return clearInterval(t);
+    if (!p || !p.classList.contains("wt-glow")) return;
+    clearInterval(t);
+    if (!p.querySelector(".cur")) { var c = document.createElement("span"); c.className = "cur"; c.setAttribute("aria-hidden", "true"); p.appendChild(c); }
+  }, 500);
+})();
