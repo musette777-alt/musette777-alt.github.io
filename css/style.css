@@ -1674,3 +1674,9 @@ html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-btn:active:n
 @media (max-width: 700px) { html:root body :is(#art-gallery, #photo-gallery, #off-gallery) .car-nav { display: none !important; } }
 /* Step 91: the round seal is gone from the caption papers. */
 html:root body :is(.an-paper, .an-card, .an-slot) .s { display: none !important; }
+/* Step 95: bigger, sharper book cover (true cover proportions, no cropping), and "Read it here" sits at the bottom of its card. */
+html:root:root body #reading-books .cover { width: 112px !important; height: auto !important; aspect-ratio: 1179 / 1558; flex: 0 0 112px !important; }
+html:root:root body #reading-books .cover img { object-fit: cover; width: 100% !important; height: 100% !important; image-rendering: auto; filter: contrast(1.04) saturate(1.04) !important; }
+html:root:root body #reading-poem .fav-poem:not([style*="display: none"]) { display: flex !important; flex-direction: column !important; align-items: flex-start !important; }
+html:root:root body #reading-poem .fav-poem .more { margin-top: auto !important; align-self: flex-start; }
+html:root:root body #reading-poem .fav-poem .by { margin-bottom: 18px; }
