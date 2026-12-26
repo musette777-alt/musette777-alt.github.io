@@ -1112,3 +1112,17 @@ setTimeout(function () {
     setTimeout(function () { box.classList.remove("md-instant"); }, 60);
   }, true);
 })();
+/* Step 104: the blinking cursor on the About page now sits inside the email line, right after ".com", so on a phone it can no longer drop onto a new line. */
+(function () {
+  var n = 0, t = setInterval(function () {
+    var p = document.querySelector(".write-to"); n++;
+    if (n > 240) return clearInterval(t);
+    if (!p || !p.classList.contains("wt-glow")) return;
+    var a = p.querySelector("a"), c = p.querySelector(".cur");
+    if (!a) return;
+    if (!c) return;
+    clearInterval(t);
+    c.style.display = "inline-block"; c.style.verticalAlign = "text-bottom"; c.style.margin = "0 0 0 2px";
+    a.appendChild(c);
+  }, 250);
+})();
