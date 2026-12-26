@@ -1826,3 +1826,7 @@ html:root:root body #reading-books > li:not([style*="display: none"]) { flex: 1 
 @media (max-width: 1000px) { html:root:root body .an-paper { padding-top: 42px !important; } }
 /* The Photography page on a laptop had the same tight fit (3px under the frame), so it gets the same room. */
 html:root:root body #photo-gallery .an-paper { padding-top: 42px !important; }
+/* Step 111: one type scale for the captions. The title on every caption paper is now 20px and the small line under it is 11px on every page and screen (before, the Visual Art, Photography and phone versions each used a different size: 18, 22 and 20 for the title). The copyright line in the footer on phones was 9.5px, which is too small to read comfortably, so it is now 11px. */
+html:root:root body .an-paper .t { font-size: 20px !important; line-height: 1.15 !important; letter-spacing: .2px !important; }
+html:root:root body .an-paper :is(.d, .m) { font-size: 11px !important; line-height: 1.5 !important; letter-spacing: 1.5px !important; }
+@media (max-width: 640px) { html:root:root body .site-footer .copyright { font-size: 11px !important; } }
