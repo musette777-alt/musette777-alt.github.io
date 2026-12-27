@@ -1886,3 +1886,5 @@ html.md-lb-open, html.md-lb-open body { overflow: hidden; }
 .md-lb-x { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 42px; height: 42px; border: 0; border-radius: 50%; cursor: pointer; font-size: 26px; line-height: 40px; color: #3E5B46; background: linear-gradient(180deg, #FAF5EA, #EDE5D5); box-shadow: inset 0 1.5px 0 #fff, 0 4px 12px -4px rgba(0,0,0,.5); }
 @media (prefers-reduced-motion: reduce) { .md-lb { transition: none; } }
 .md-lb-x:focus-visible { outline: 2px solid #879B74; outline-offset: 2px; }
+/* Step 118: on a phone the space between "Poems I can't put down" and "Latest" now matches the space between "On my desk" and "Poems I can't put down". */
+@media (max-width: 640px) { html:root:root body .latest-strip:not(#md-x) { margin-top: 28px !important; } }
