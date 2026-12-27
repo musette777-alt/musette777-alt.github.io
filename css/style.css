@@ -1888,3 +1888,6 @@ html.md-lb-open, html.md-lb-open body { overflow: hidden; }
 .md-lb-x:focus-visible { outline: 2px solid #879B74; outline-offset: 2px; }
 /* Step 118: on a phone the space between "Poems I can't put down" and "Latest" now matches the space between "On my desk" and "Poems I can't put down". */
 @media (max-width: 640px) { html:root:root body .latest-strip:not(#md-x) { margin-top: 28px !important; } }
+/* Step 119: the X icon in the footer was a solid shape while the other four are drawn as fine outlines, so it looked heavier. It is now drawn as an outline in the same line weight and size as the rest. */
+html:root:root body #footer-links svg[fill="currentColor"] { width: 19px !important; height: 19px !important; fill: none !important; }
+html:root:root body #footer-links svg[fill="currentColor"] path { fill: none !important; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
