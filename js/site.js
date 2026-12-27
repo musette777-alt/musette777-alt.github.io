@@ -1126,3 +1126,43 @@ setTimeout(function () {
     a.appendChild(c);
   }, 250);
 })();
+/* Step 117: a poem on the home page can now carry a picture (a screenshot or photo of the page it lives on). When it does, "Read it here" opens that picture full screen, with no link out to a site. */
+(function () {
+  var box = document.getElementById("reading-poem");
+  if (!box) return;
+  var pics = null, lb = null, opener = null;
+  function src(p) { p = String(p || "").trim(); if (!p) return ""; if (/^https?:/i.test(p)) return p; return "/" + p.replace(/^\/+/, "").split("/").map(function (s) { return encodeURIComponent(decodeURIComponent(s)); }).join("/"); }
+  function close() { if (!lb) return; lb.classList.remove("on"); var l = lb; lb = null; document.documentElement.classList.remove("md-lb-open"); document.removeEventListener("keydown", key, true); setTimeout(function () { l.remove(); }, 220); if (opener && opener.focus) opener.focus(); }
+  function key(e) { if (e.key === "Escape") { e.preventDefault(); close(); } }
+  function open(url, title, by, from) {
+    if (lb) return; opener = from;
+    lb = document.createElement("div"); lb.className = "md-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", title);
+    var img = document.createElement("img"); img.src = url; img.alt = title + (by ? ", by " + by : "");
+    var cap = document.createElement("p"); cap.className = "md-lb-cap"; cap.textContent = title + (by ? " · " + by : "");
+    var x = document.createElement("button"); x.type = "button"; x.className = "md-lb-x"; x.setAttribute("aria-label", "Close"); x.innerHTML = "&times;";
+    var fig = document.createElement("div"); fig.className = "md-lb-fig"; fig.appendChild(img); fig.appendChild(cap);
+    lb.appendChild(fig); lb.appendChild(x);
+    lb.addEventListener("click", function (e) { if (e.target !== img) close(); });
+    document.body.appendChild(lb); document.documentElement.classList.add("md-lb-open"); document.addEventListener("keydown", key, true);
+    requestAnimationFrame(function () { lb.classList.add("on"); x.focus(); });
+  }
+  function enhance() {
+    if (!pics) return;
+    Array.prototype.forEach.call(box.querySelectorAll(".fav-poem"), function (c) {
+      if (c.querySelector(".md-pic")) return;
+      var h = c.querySelector("h3"); if (!h) return;
+      var t = h.textContent.trim(), url = pics[t]; if (!url) return;
+      var old = c.querySelector("a.more"); if (old) old.remove();
+      var by = c.querySelector(".by span"), a = document.createElement("a");
+      a.className = "more md-pic"; a.href = url; a.textContent = "Read it here"; a.setAttribute("role", "button");
+      a.addEventListener("click", function (e) { e.preventDefault(); open(url, t, by ? by.textContent : "", a); });
+      c.appendChild(a);
+    });
+  }
+  fetch("/js/data/poems.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var it = (d && d.items) || []; pics = {};
+    it.forEach(function (o) { if (o && o.title && o.image) pics[String(o.title).trim()] = src(o.image); });
+    if (!Object.keys(pics).length) return;
+    enhance(); new MutationObserver(enhance).observe(box, { childList: true, subtree: true });
+  }).catch(function () {});
+})();
