@@ -1,7 +1,10 @@
 [
   {
-    "file": "images/off-the-page/IMG_4541.jpeg",
-    "description": "Probably the best mirror selfie I’ve ever taken. \n😎"
+    "file": "images/off-the-page/FB_IMG_1718139411199.jpeg",
+    "alt": "Black and white photograph of a boy wearing a jean jacket, hands spread out, with a smile on his face. ",
+    "date": "2013",
+    "place": "Jan Ruwa",
+    "description": "Photo shot by my friend, Godswill while I was standing beside my childhood river. "
   },
   {
     "file": "images/off-the-page/IMG_2436.jpeg",
@@ -16,8 +19,5 @@
   },
   {
     "file": "images/off-the-page/IMG_4473.jpeg"
-  },
-  {
-    "file": "images/off-the-page/IMG_3503.jpeg"
   }
 ]
