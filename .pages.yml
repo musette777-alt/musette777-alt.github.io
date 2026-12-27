@@ -179,6 +179,7 @@ content:
           - { name: poet, label: Poet, type: string }
           - { name: journal, label: "Where it appeared", type: string }
           - { name: link, label: "Link to read it", type: string }
+          - { name: image, label: "Picture of the poem (optional, shows instead of a link)", type: image, options: { path: images/poems } }
 
   - name: selected
     label: Selected publications (Poetry page)
