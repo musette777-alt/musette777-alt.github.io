@@ -1907,3 +1907,7 @@ html:root:root body .latest-strip .lt-sep:not(#md-x) {
 html:root:root body .latest-strip .lt-sep:not(#md-x) {
   width: 9px !important; height: 9px !important; top: -10px !important; margin: 0 11px !important;
   box-shadow: inset 1.3px 1.6px 2px -.4px rgba(40,54,34,.7), inset 0 .8px 1.5px rgba(40,54,34,.32), inset -.7px -1px 1.2px -.4px rgba(255,255,255,.7), 0 1px 0 rgba(255,255,255,.95), 0 -.4px 0 rgba(60,76,50,.16) !important; }
+/* Step 122: the X icon in the footer now takes up the same visible space as the other four icons. */
+html:root:root body #footer-links svg[fill="currentColor"] { width: 16px !important; height: 16px !important; }
+html:root:root body #footer-links svg[fill="currentColor"] path { stroke-width: 1.7; }
+@media (max-width: 640px) { html:root:root body #footer-links svg[fill="currentColor"] { width: 13px !important; height: 13px !important; } }
