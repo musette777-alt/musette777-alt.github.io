@@ -1903,3 +1903,7 @@ html:root:root body .latest-strip .lt-sep:not(#md-x) {
     inset -1px -1.5px 1.5px -.5px rgba(255,255,255,.75),
     0 1.2px 0 rgba(255,255,255,.95),
     0 -.5px 0 rgba(60,76,50,.18) !important; }
+/* Step 121: the hollow between the items in "Latest" is smaller, a little over two thirds of its former size, with its shading scaled down to match, and still level with the middle of the lettering. */
+html:root:root body .latest-strip .lt-sep:not(#md-x) {
+  width: 9px !important; height: 9px !important; top: -10px !important; margin: 0 11px !important;
+  box-shadow: inset 1.3px 1.6px 2px -.4px rgba(40,54,34,.7), inset 0 .8px 1.5px rgba(40,54,34,.32), inset -.7px -1px 1.2px -.4px rgba(255,255,255,.7), 0 1px 0 rgba(255,255,255,.95), 0 -.4px 0 rgba(60,76,50,.16) !important; }
