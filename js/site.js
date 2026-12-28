@@ -1255,3 +1255,90 @@ setTimeout(function () {
     });
   }).catch(function () {});
 })();
+/* Step 126: the About portraits and the Visual Art, Photography and Off the Page galleries loop endlessly in one direction. A copy of the last picture sits before the first and a copy of the first after the last. Landing on a copy quietly swaps to the real one, so nothing visibly jumps. */
+(function () {
+  var IDS = ["portrait-carousel", "art-gallery", "photo-gallery", "off-gallery"], loops = [];
+  var st = document.createElement("style");
+  st.textContent = ".md-loop-skip .an-hanger,.md-loop-skip .an-tag .g,.md-loop-skip .an-tag .b,.md-loop-skip .an-slot .an-paper{animation-delay:-30s !important}";
+  document.head.appendChild(st);
+  IDS.forEach(function (id) {
+    var box = document.getElementById(id); if (!box) return;
+    var tries = 0, wait = setInterval(function () {
+      tries++; var t = box.querySelector(".track"), fr = box.querySelectorAll(".slide-frame"), many = fr.length > 1, ready = false;
+      if (t && many) {
+        if (id === "portrait-carousel") ready = Array.prototype.every.call(fr, function (f) { return f.querySelector(".hook") && f.querySelector(".pen"); });
+        else ready = !box.querySelector(".car-nav") || !!box.querySelector(".md-strip");
+      }
+      if ((ready && tries > 12) || tries > 60) { clearInterval(wait); if (t && many) setup(box, t); }
+    }, 200);
+  });
+  function setup(box, t) {
+    var real = Array.prototype.slice.call(t.querySelectorAll(".slide")), n = real.length; if (n < 2 || t._loop) return; t._loop = true;
+    function copy(s) { var k = s.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.setAttribute("data-loop-copy", "1"); k.classList.remove("an-on"); Array.prototype.forEach.call(k.querySelectorAll("button,a"), function (b) { b.tabIndex = -1; }); return k; }
+    var head = copy(real[n - 1]), tail = copy(real[0]);
+    t.insertBefore(head, real[0]); t.appendChild(tail);
+    var orig = t.scrollTo.bind(t);
+    var strip = box.querySelector(".md-strip"), sbtns = strip ? Array.prototype.slice.call(strip.querySelectorAll("button")) : [], count = box.querySelector(".car-count");
+    function w() { return Math.max(1, t.clientWidth); }
+    function idx() { return Math.round(t.scrollLeft / w()); }
+    function jump(i) { var pb = t.style.scrollBehavior, ps = t.style.scrollSnapType; t.style.scrollBehavior = "auto"; t.style.scrollSnapType = "none"; t.scrollLeft = i * w(); void t.offsetWidth; t.style.scrollSnapType = ps; t.style.scrollBehavior = pb; }
+    function realIdx() { var i = idx(); return ((i - 1) % n + n) % n; }
+    var skipEl = null;
+    function mark() {
+      var r = realIdx();
+      if (skipEl && skipEl !== real[r]) { skipEl.classList.remove("md-loop-skip"); skipEl = null; }
+      if (count) { count.textContent = (r + 1) + " / " + n; count.style.setProperty("--p", ((r + 1) / n * 100) + "%"); }
+      sbtns.forEach(function (b, i) { b.classList.toggle("on", i === r); if (i === r) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      var b = sbtns[r]; if (strip && b && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+    }
+    function swapNow() {
+      var i = idx(), target = i === 0 ? n : i === n + 1 ? 1 : 0; if (!target) return false;
+      if (skipEl) skipEl.classList.remove("md-loop-skip");
+      skipEl = real[target - 1]; skipEl.classList.add("md-loop-skip");
+      jump(target); mark(); return true;
+    }
+    jump(1); mark();
+    /* the copies play the same entrance as the real slides */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var f = e.target; if (e.isIntersecting) { f.classList.remove("an-on"); void f.offsetWidth; f.classList.add("an-on"); } else f.classList.remove("an-on"); }); }, { root: t, threshold: 0.6 });
+      io.observe(head); io.observe(tail);
+    }
+    var timer = null, token = 0;
+    function settle() {
+      mark(); var i = idx(); if (i !== 0 && i !== n + 1) return;
+      var my = ++token, cp = i === 0 ? head : tail;
+      setTimeout(function () {
+        if (my !== token) return;
+        var an = cp.getAnimations ? cp.getAnimations({ subtree: true }) : [];
+        if (!an.length) { swapNow(); return; }
+        var done = false; function go() { if (done || my !== token) return; done = true; swapNow(); }
+        setTimeout(go, 4500);
+        Promise.all(an.map(function (a) { return a.finished.catch(function () {}); })).then(go);
+      }, 260);
+    }
+    t.addEventListener("scroll", function () { requestAnimationFrame(mark); clearTimeout(timer); timer = setTimeout(settle, 90); }, { passive: true });
+    if ("onscrollend" in window) t.addEventListener("scrollend", function () { clearTimeout(timer); settle(); });
+    ["touchstart", "pointerdown", "wheel"].forEach(function (ev) { t.addEventListener(ev, function () { token++; swapNow(); }, { passive: true }); });
+    window.addEventListener("resize", function () { var i = Math.min(n, Math.max(1, idx())); setTimeout(function () { jump(i); mark(); }, 0); });
+    /* scrolls requested by the old auto-flip: keep the direction, whichever copy we sit on */
+    t.scrollTo = function (a, b) {
+      if (a && typeof a === "object" && typeof a.left === "number") { var i = idx(), d = Math.round(a.left / w()) - i; if (i === 0 || i === n + 1) { token++; swapNow(); } if (Math.abs(d) <= 1) return orig({ left: (idx() + d) * w(), behavior: a.behavior || "auto" }); }
+      return orig(a, b);
+    };
+    function step(d) { token++; swapNow(); orig({ left: (idx() + d) * w(), behavior: "smooth" }); }
+    box.addEventListener("click", function (e) {
+      var p = e.target.closest && e.target.closest(".car-prev, .car-next");
+      if (p) { e.stopImmediatePropagation(); e.preventDefault(); step(p.classList.contains("car-next") ? 1 : -1); return; }
+      var sb = e.target.closest && e.target.closest(".md-strip button");
+      if (sb) { var k = sbtns.indexOf(sb); if (k > -1) { e.stopImmediatePropagation(); e.preventDefault(); token++; swapNow(); orig({ left: (k + 1) * w(), behavior: "smooth" }); } }
+    }, true);
+    loops.push({ t: t, step: step });
+  }
+  window.addEventListener("keydown", function (e) {
+    if (!loops.length || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    var tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
+    if (document.body.classList.contains("lightbox-open")) return;
+    var d = e.key === "ArrowRight" ? 1 : -1, own = loops.filter(function (l) { return tg && l.t.contains(tg); });
+    e.stopImmediatePropagation(); e.preventDefault(); (own.length ? own : loops).forEach(function (l) { l.step(d); });
+  }, true);
+})();
