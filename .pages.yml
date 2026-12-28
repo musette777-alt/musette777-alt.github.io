@@ -256,3 +256,19 @@ content:
       - { name: art_heading, label: "Heading above the Visual Art shelf (empty keeps: Art I can't look away from)", type: string }
       - { name: photography_heading, label: "Heading above the Photography shelf (empty keeps: Photographs I keep thinking about)", type: string }
       - { name: offpage_heading, label: "Heading above the Off the Page shelf (empty keeps: Random things)", type: string }
+
+# Headings
+  - name: headings
+    label: "Headings (rename the section titles)"
+    type: file
+    path: js/data/headings.json
+    fields:
+      - { name: home_desk, label: "Home: On my desk", type: string }
+      - { name: home_poems, label: "Home: Poems I can't put down", type: string }
+      - { name: home_latest, label: "Home: Latest", type: string }
+      - { name: poetry_selected, label: "Poetry: Selected publications", type: string }
+      - { name: poetry_forthcoming, label: "Poetry: Forthcoming publications", type: string }
+      - { name: poetry_reading, label: "Poetry: Reading", type: string }
+      - { name: art_forthcoming, label: "Visual Art: Forthcoming", type: string }
+      - { name: photography_forthcoming, label: "Photography: Forthcoming", type: string }
+      - { name: offpage_soundtrack, label: "Off the Page: The Soundtrack Lately", type: string }
