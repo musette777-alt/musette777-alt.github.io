@@ -1236,3 +1236,22 @@ setTimeout(function () {
     var n = 0, w = setInterval(function () { var h = document.getElementById("h-finds"); n++; if (h) { h.textContent = t; clearInterval(w); } else if (n > 60) clearInterval(w); }, 250);
   }).catch(function () {});
 })();
+/* Step 125: every section heading can be renamed in MD Studio (Headings). Empty means the original words stay. */
+(function () {
+  var path = location.pathname.toLowerCase(), pg = /visual-art/.test(path) ? "art" : /photography/.test(path) ? "photography" : /off-the-page/.test(path) ? "offpage" : /poetry/.test(path) ? "poetry" : /about/.test(path) ? "about" : /home/.test(path) ? "home" : "";
+  var MAP = {
+    home: [["home_desk", "#h-reading"], ["home_poems", "#h-poem"], ["home_latest", ".latest-strip .lt-label"]],
+    poetry: [["poetry_selected", "#h-selected"], ["poetry_forthcoming", "#h-forth"], ["poetry_reading", "#h-readings"]],
+    art: [["art_forthcoming", "#h-forth"]],
+    photography: [["photography_forthcoming", "#h-forth"]],
+    offpage: [["offpage_soundtrack", "#h-listen"]]
+  }[pg];
+  if (!MAP) return;
+  fetch("/js/data/headings.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    MAP.forEach(function (m) {
+      var t = String(d[m[0]] || "").trim(); if (!t) return;
+      var n = 0, w = setInterval(function () { var el = document.querySelector(m[1]); n++; if (el) { el.textContent = t; clearInterval(w); } else if (n > 60) clearInterval(w); }, 250);
+    });
+  }).catch(function () {});
+})();
