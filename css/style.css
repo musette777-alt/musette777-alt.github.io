@@ -1912,37 +1912,6 @@ html:root:root body #footer-links svg[fill="currentColor"] { width: 16px !import
 html:root:root body #footer-links svg[fill="currentColor"] path { stroke-width: 1.7; }
 @media (max-width: 640px) { html:root:root body #footer-links svg[fill="currentColor"] { width: 13px !important; height: 13px !important; } }
 - name: finds
-    label: "Finds shelf (Visual Art, Photography, Off the Page)"
-    type: file
-    path: js/data/finds.json
-    fields:
-      - name: art
-        label: "Art I can't look away from (Visual Art page, top one shows first)"
-        type: object
-        list: true
-        fields:
-          - { name: image, label: "Picture (the cover image; also what opens big if there is no link)", type: image, options: { path: images/finds } }
-          - { name: title, label: Title, type: string }
-          - { name: artist, label: "Artist (optional)", type: string }
-          - { name: source, label: "Where I found it, e.g. Pinterest (optional)", type: string }
-          - { name: link, label: "Link to the original (optional)", type: string }
-      - name: photography
-        label: "Photographs I keep thinking about (Photography page, top one shows first)"
-        type: object
-        list: true
-        fields:
-          - { name: image, label: "Picture (the cover image; also what opens big if there is no link)", type: image, options: { path: images/finds } }
-          - { name: title, label: Title, type: string }
-          - { name: artist, label: "Photographer (optional)", type: string }
-          - { name: source, label: "Where I found it, e.g. Instagram (optional)", type: string }
-          - { name: link, label: "Link to the original (optional)", type: string }
-      - name: offpage
-        label: "Random things (Off the Page, top one shows first)"
-        type: object
-        list: true
-        fields:
-          - { name: image, label: "Picture (the cover image; also what opens big if there is no link)", type: image, options: { path: images/finds } }
-          - { name: title, label: Title, type: string }
-          - { name: artist, label: "Who made it (optional)", type: string }
-          - { name: source, label: "Where I found it, e.g. YouTube (optional)", type: string }
-          - { name: link, label: "Link to the original (optional)", type: string }
+/* Step 123: the finds shelf takes the same half-width slot as On my desk. */
+@media (min-width: 641px) { html:root:root body .md-finds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 56px; } }
+@media (max-width: 640px) { html:root:root body .md-finds { margin-top: 40px; } }
