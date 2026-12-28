@@ -253,6 +253,6 @@ content:
           - { name: artist, label: "Who made it (optional)", type: string }
           - { name: source, label: "Where I found it, e.g. YouTube (optional)", type: string }
           - { name: link, label: "Link to the original (optional)", type: string }
-- { name: art_heading, label: "Heading above the Visual Art shelf (empty keeps: Art I can't look away from)", type: string }
+      - { name: art_heading, label: "Heading above the Visual Art shelf (empty keeps: Art I can't look away from)", type: string }
       - { name: photography_heading, label: "Heading above the Photography shelf (empty keeps: Photographs I keep thinking about)", type: string }
       - { name: offpage_heading, label: "Heading above the Off the Page shelf (empty keeps: Random things)", type: string }
