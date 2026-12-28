@@ -1227,3 +1227,12 @@ setTimeout(function () {
     if (items.length) build(items);
   }).catch(function () {});
 })();
+/* Step 124: the finds shelf headings can be changed in MD Studio. Empty means the default words stay. */
+(function () {
+  var path = location.pathname.toLowerCase(), key = /visual-art/.test(path) ? "art" : /photography/.test(path) ? "photography" : /off-the-page/.test(path) ? "offpage" : "";
+  if (!key) return;
+  fetch("/js/data/finds.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var t = d && String(d[key + "_heading"] || "").trim(); if (!t) return;
+    var n = 0, w = setInterval(function () { var h = document.getElementById("h-finds"); n++; if (h) { h.textContent = t; clearInterval(w); } else if (n > 60) clearInterval(w); }, 250);
+  }).catch(function () {});
+})();
