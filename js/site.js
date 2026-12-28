@@ -1166,3 +1166,64 @@ setTimeout(function () {
     enhance(); new MutationObserver(enhance).observe(box, { childList: true, subtree: true });
   }).catch(function () {});
 })();
+/* Step 123: a shelf of finds under the gallery on Visual Art, Photography and Off the Page, built from js/data/finds.json (edited in MD Studio). It uses the same card as On my desk. */
+(function () {
+  var path = location.pathname.toLowerCase(), key = /visual-art/.test(path) ? "art" : /photography/.test(path) ? "photography" : /off-the-page/.test(path) ? "offpage" : "";
+  if (!key) return;
+  var LABEL = { art: "Art I can\u2019t look away from", photography: "Photographs I keep thinking about", offpage: "Random things" };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function src(p) { p = String(p || "").trim(); if (!p) return ""; if (/^https?:/i.test(p)) return p; return "/" + p.replace(/^\/+/, "").split("/").map(function (s) { return encodeURIComponent(decodeURIComponent(s)); }).join("/"); }
+  var lb = null, opener = null;
+  function close() { if (!lb) return; lb.classList.remove("on"); var l = lb; lb = null; document.documentElement.classList.remove("md-lb-open"); document.removeEventListener("keydown", kd, true); setTimeout(function () { l.remove(); }, 220); if (opener && opener.focus) opener.focus(); }
+  function kd(e) { if (e.key === "Escape") { e.preventDefault(); close(); } }
+  function openPic(url, title, by, from) {
+    if (lb) return; opener = from;
+    lb = document.createElement("div"); lb.className = "md-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", title);
+    var img = document.createElement("img"); img.src = url; img.alt = title + (by ? ", by " + by : "");
+    var cap = document.createElement("p"); cap.className = "md-lb-cap"; cap.textContent = title + (by ? " \u00b7 " + by : "");
+    var x = document.createElement("button"); x.type = "button"; x.className = "md-lb-x"; x.setAttribute("aria-label", "Close"); x.innerHTML = "&times;";
+    var fig = document.createElement("div"); fig.className = "md-lb-fig"; fig.appendChild(img); fig.appendChild(cap);
+    lb.appendChild(fig); lb.appendChild(x);
+    lb.addEventListener("click", function (e) { if (e.target !== img) close(); });
+    document.body.appendChild(lb); document.documentElement.classList.add("md-lb-open"); document.addEventListener("keydown", kd, true);
+    requestAnimationFrame(function () { lb.classList.add("on"); x.focus(); });
+  }
+  function build(items) {
+    var main = document.getElementById("main") || document.querySelector("main"); if (!main) return;
+    var sec = document.createElement("section"); sec.className = "section reading md-finds"; sec.setAttribute("aria-labelledby", "h-finds");
+    sec.innerHTML = '<div class="reading-col"><div class="section-head"><h2 id="h-finds">' + esc(LABEL[key]) + '</h2></div><ul class="list small" id="reading-books"></ul></div>';
+    var gal = main.querySelector(".gallery");
+    if (gal && gal.parentNode === main) gal.insertAdjacentElement("afterend", sec);
+    else { var ref = main.querySelector("[data-forthcoming], #listening-section, .portfolio-note"); if (ref) main.insertBefore(sec, ref); else main.appendChild(sec); }
+    var box = sec.querySelector("#reading-books");
+    box.innerHTML = items.map(function (b) {
+      var pic = src(b.image), by = [b.artist, b.source].filter(Boolean).join(" \u00b7 ");
+      var inner = '<span class="cover" aria-hidden="true"><span class="cover-text">' + esc(b.title) + '</span>' + (pic ? '<img src="' + esc(pic) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>' +
+        '<span class="book"><span class="t">' + esc(b.title) + '</span>' + (by ? '<span class="pub">' + esc(by) + '</span>' : '') + '</span>';
+      var link = String(b.link || "").trim();
+      return '<li>' + (link ? '<a class="row" href="' + esc(link) + '" target="_blank" rel="noopener">' : '<a class="row md-find-pic" href="' + esc(pic || "#") + '" data-t="' + esc(b.title) + '" data-by="' + esc(b.artist || "") + '">') + inner + '</a></li>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll(".md-find-pic"), function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); if (a.getAttribute("href") && a.getAttribute("href") !== "#") openPic(a.getAttribute("href"), a.getAttribute("data-t"), a.getAttribute("data-by"), a); });
+    });
+    var lis = Array.prototype.slice.call(box.children);
+    if (lis.length < 2) return;
+    var tall = 0; lis.forEach(function (c) { tall = Math.max(tall, c.offsetHeight); }); box.style.minHeight = tall + "px"; box.style.position = "relative"; box.style.paddingLeft = "22px";
+    var col = document.createElement("div"); col.style.cssText = "position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px";
+    var i = 0, paused = false, dots = lis.map(function (c, k) {
+      var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Show item " + (k + 1));
+      d.style.cssText = "width:15px;height:15px;padding:4px;border:0;border-radius:50%;background:#E8E1D6;background-clip:content-box;cursor:pointer;transition:background-color .3s";
+      d.addEventListener("click", function () { go(k); paused = true; clearTimeout(box._r); box._r = setTimeout(function () { paused = false; }, 8000); }); col.appendChild(d); return d;
+    });
+    box.appendChild(col);
+    function go(n) { i = (n + lis.length) % lis.length; lis.forEach(function (c, k) { c.style.display = k === i ? "" : "none"; }); dots.forEach(function (d, k) { d.style.backgroundColor = k === i ? "#899D76" : "#E8E1D6"; }); }
+    go(0);
+    box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") paused = true; });
+    box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") paused = false; });
+    setInterval(function () { if (!paused && !document.hidden && !lb && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) go(i + 1); }, 6500);
+  }
+  fetch("/js/data/finds.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var items = ((d && d[key]) || []).filter(function (o) { return o && (o.title || o.image); });
+    if (items.length) build(items);
+  }).catch(function () {});
+})();
