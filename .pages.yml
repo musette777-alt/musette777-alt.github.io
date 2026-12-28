@@ -218,3 +218,38 @@ content:
         list: true
         fields:
           - { name: intro, label: "Typed line (no quote marks)", type: text }
+- name: finds
+    label: "Finds shelf (Visual Art, Photography, Off the Page)"
+    type: file
+    path: js/data/finds.json
+    fields:
+      - name: art
+        label: "Art I can't look away from (Visual Art page, top one shows first)"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: "Picture (the cover image; also what opens big if there is no link)", type: image, options: { path: images/finds } }
+          - { name: title, label: Title, type: string }
+          - { name: artist, label: "Artist (optional)", type: string }
+          - { name: source, label: "Where I found it, e.g. Pinterest (optional)", type: string }
+          - { name: link, label: "Link to the original (optional)", type: string }
+      - name: photography
+        label: "Photographs I keep thinking about (Photography page, top one shows first)"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: "Picture (the cover image; also what opens big if there is no link)", type: image, options: { path: images/finds } }
+          - { name: title, label: Title, type: string }
+          - { name: artist, label: "Photographer (optional)", type: string }
+          - { name: source, label: "Where I found it, e.g. Instagram (optional)", type: string }
+          - { name: link, label: "Link to the original (optional)", type: string }
+      - name: offpage
+        label: "Random things (Off the Page, top one shows first)"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: "Picture (the cover image; also what opens big if there is no link)", type: image, options: { path: images/finds } }
+          - { name: title, label: Title, type: string }
+          - { name: artist, label: "Who made it (optional)", type: string }
+          - { name: source, label: "Where I found it, e.g. YouTube (optional)", type: string }
+          - { name: link, label: "Link to the original (optional)", type: string }
