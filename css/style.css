@@ -1911,7 +1911,6 @@ html:root:root body .latest-strip .lt-sep:not(#md-x) {
 html:root:root body #footer-links svg[fill="currentColor"] { width: 16px !important; height: 16px !important; }
 html:root:root body #footer-links svg[fill="currentColor"] path { stroke-width: 1.7; }
 @media (max-width: 640px) { html:root:root body #footer-links svg[fill="currentColor"] { width: 13px !important; height: 13px !important; } }
-- name: finds
 /* Step 123: the finds shelf takes the same half-width slot as On my desk. */
 @media (min-width: 641px) { html:root:root body .md-finds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 56px; } }
 @media (max-width: 640px) { html:root:root body .md-finds { margin-top: 40px; } }
