@@ -1,5 +1,11 @@
 {
-  "art": [],
-  "photography": [],
-  "offpage": []
+  "art": [
+    {
+      "image": "images/art/IMG_4586.jpeg",
+      "title": "Night Work (2012)",
+      "artist": "Ken Currie",
+      "source": "Pinterest ",
+      "link": "https://pin.it/5bcvgCTkK"
+    }
+  ]
 }
